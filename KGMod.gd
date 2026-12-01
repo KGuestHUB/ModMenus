@@ -68,9 +68,123 @@ var sp_item_idx = 0
 var co_item_idx = 0
 var co_item_opt
 var role_label
+var shl
+var sel_uid = 0
+var player_drops = []
+var player_sig = ""
+var co_status
+var tp_status
+var fun_item_opt
+var fun_busy = false
+var hog = false
+var hog_t = 0.0
+var hog_btn = null
+var info_status = null
+var auto_kick = false
+var ak_t = 0.0
+var ak_btn = null
+var dead_since = {}
+var room_status
+var info_label
+var info_last = ""
+var room_round = 0
+var room_ctl = {}
+var room_busy = false
+var room_host_state = null
+var room_sig = ""
+var sh_last_len = -1
+var sh_left = [0, 0]
+const PANEL_W = 560.0
+const KG_VER = "2.5"
+var kg_ver = {}
+const KG_CH = 9
+var kg_ping = {}
+var kg_seen = {}
+var kg_ping_t = 0.0
 const SP_ITEMS = ["adrenaline", "beer", "burner phone", "cigarettes", "expired medicine", "handcuffs", "handsaw", "inverter", "magnifying glass"]
 var money_lock = false
 var money_value = 70000.0
+
+class Drop extends VBoxContainer:
+	signal item_selected(index)
+	var host
+	var head
+	var list
+	var texts = []
+	var metas = []
+	var selected = -1
+	var item_count = 0
+
+	func setup(h):
+		host = h
+		size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		head = Button.new()
+		head.focus_mode = Control.FOCUS_NONE
+		head.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		head.clip_text = true
+		head.add_theme_stylebox_override("normal", host.sb["btn"])
+		head.add_theme_stylebox_override("hover", host.sb["btn_h"])
+		head.add_theme_stylebox_override("pressed", host.sb["btn_p"])
+		head.pressed.connect(func(): list.visible = not list.visible)
+		add_child(head)
+		list = VBoxContainer.new()
+		list.visible = false
+		list.add_theme_constant_override("separation", 2)
+		add_child(list)
+		Rebuild()
+
+	func clear():
+		texts.clear()
+		metas.clear()
+		selected = -1
+		item_count = 0
+		Rebuild()
+
+	func add_item(t):
+		texts.append(str(t))
+		metas.append(null)
+		item_count = texts.size()
+		Rebuild()
+
+	func set_item_metadata(i, v):
+		if i >= 0 and i < metas.size():
+			metas[i] = v
+
+	func get_item_metadata(i):
+		if i >= 0 and i < metas.size():
+			return metas[i]
+		return null
+
+	func select(i):
+		selected = i
+		Rebuild()
+
+	func Rebuild():
+		for c in list.get_children():
+			list.remove_child(c)
+			c.queue_free()
+		var cur = "-"
+		if selected >= 0 and selected < texts.size():
+			cur = texts[selected]
+		head.text = cur + "   v"
+		for i in range(texts.size()):
+			var b = Button.new()
+			b.text = texts[i]
+			b.focus_mode = Control.FOCUS_NONE
+			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			b.clip_text = true
+			b.add_theme_stylebox_override("normal", host.sb["drop"])
+			b.add_theme_stylebox_override("hover", host.sb["drop_h"])
+			b.add_theme_stylebox_override("pressed", host.sb["drop_h"])
+			if i == selected:
+				b.add_theme_color_override("font_color", host.Accent())
+			var idx = i
+			b.pressed.connect(func():
+				selected = idx
+				list.visible = false
+				Rebuild()
+				item_selected.emit(idx))
+			list.add_child(b)
 
 const CFG = "user://kgmod.cfg"
 const KEYS = [["Insert / F8", [KEY_INSERT, KEY_F8]], ["F9", [KEY_F9]], ["F10", [KEY_F10]], ["Home", [KEY_HOME]], ["Delete", [KEY_DELETE]]]
@@ -172,7 +286,7 @@ func CalcScale():
 		var h = float(DisplayServer.screen_get_size().y)
 		return clampf(h / 1080.0, 0.75, 2.5) * (ui_scale / 100.0)
 	var vs = ViewSize()
-	var v = clampf(vs.x * 0.30 / 440.0, 0.4, 3.0) * (ui_scale / 100.0)
+	var v = clampf(vs.x * 0.40 / 640.0, 0.4, 3.0) * (ui_scale / 100.0)
 	if panel.size.y > 0.0:
 		v = minf(v, vs.y * 0.92 / panel.size.y)
 	return maxf(v, 0.3)
@@ -285,6 +399,7 @@ func FindNodes():
 		gs = null
 		ih = null
 		im = null
+		shl = null
 	var mp = str(cs.name) == "mp_main"
 	if mp:
 		if Valid(gs) and Valid(ih):
@@ -301,6 +416,8 @@ func FindNodes():
 				gs = n
 			elif f == "MP_UserInstanceHandler":
 				ih = n
+			elif f == "MP_ShellLoader":
+				shl = n
 		elif f == "ItemManager":
 			im = n
 		elif f == "RoundManager":
@@ -470,6 +587,10 @@ func _process(delta):
 		fov_cam = null
 	var ready_mp = Valid(gs) and Valid(ih)
 	role_label.text = RoleText(ready_mp)
+	KgPoll()
+	KgPingTick(delta)
+	HogTick(delta)
+	AutoKickTick(delta)
 	if ready_mp:
 		if co_freeze:
 			CoopHealth(co_value)
@@ -488,14 +609,19 @@ func _process(delta):
 		if sp_full:
 			t += FullText(sa)
 		shell_label.text = "[center]" + t + "[/center]"
-		var cseq = CoopSequence()
-		var ct = ShellText2(cseq)
-		if co_full:
-			ct += FullText(cseq)
+		var ct = "Next: - - Current: -"
+		if ready_mp:
+			ct = CoopShellText()
 		co_label.text = "[center]" + ct + "[/center]"
 		var show_sp = sp_show_shells and ready_rm
 		var show_co = co_show_shells and ready_mp
 		pl_label.text = PlayerText()
+		RefreshPlayers()
+		RoomTick()
+		var itx = InfoText()
+		if itx != info_last:
+			info_last = itx
+			info_label.text = itx
 		hud.visible = (show_sp or show_co) and not shot_mode
 		if show_co:
 			hud.text = "[center]" + ct + "[/center]"
@@ -503,6 +629,701 @@ func _process(delta):
 			hud.text = "[center]" + t + "[/center]"
 		money_label.text = "Current Money: " + MoneyText()
 		status_label.text = ach_status
+
+func St() -> Variant:
+	if Engine.has_singleton("Steam"):
+		return Engine.get_singleton("Steam")
+	return null
+
+func GS() -> Variant:
+	return get_node_or_null("/root/GlobalSteam")
+
+func GV() -> Variant:
+	return get_node_or_null("/root/GlobalVariables")
+
+func Flash(lbl, msg):
+	if lbl == null:
+		return
+	lbl.text = msg
+	await get_tree().create_timer(3.0).timeout
+	if is_instance_valid(lbl) and lbl.text == msg:
+		lbl.text = ""
+
+func HostOk(lbl):
+	if not Valid(gs) or not Valid(ih):
+		Flash(lbl, "Not In A Game")
+		return false
+	if not IsHost():
+		Flash(lbl, "Host Only")
+		return false
+	return true
+
+func Pk() -> Variant:
+	if not Valid(ih):
+		return null
+	return ih.get("packets")
+
+func SendAll(d):
+	var pk = Pk()
+	if pk == null:
+		return
+	pk.send_p2p_packet(0, d)
+	pk.PipeData(d)
+
+func PlayerEntries():
+	var out = []
+	if not Valid(ih):
+		return out
+	var arr = ih.get("instance_property_array")
+	if arr == null:
+		return out
+	var me = null
+	var others = []
+	for p in arr:
+		if not Valid(p):
+			continue
+		if bool(p.get("is_active")):
+			me = p
+		else:
+			others.append(p)
+	others.sort_custom(func(a, b): return int(a.get("socket_number")) < int(b.get("socket_number")))
+	var n = 1
+	if me != null:
+		out.append([int(me.get("user_id")), str(n) + ". Me", me])
+		n += 1
+	for p in others:
+		out.append([int(p.get("user_id")), str(n) + ". " + str(p.get("user_name")), p])
+		n += 1
+	return out
+
+func RefreshPlayers():
+	var ent = PlayerEntries()
+	var sig = ""
+	for e in ent:
+		sig += str(e[0]) + ":" + str(e[1]) + ";"
+	if sig == player_sig:
+		return
+	player_sig = sig
+	var idx = 0
+	var found = false
+	for i in range(ent.size()):
+		if ent[i][0] == sel_uid:
+			idx = i
+			found = true
+	if not found and ent.size() > 0:
+		sel_uid = ent[0][0]
+	for d in player_drops:
+		d.clear()
+		for e in ent:
+			d.add_item(e[1])
+			d.set_item_metadata(d.item_count - 1, e[0])
+		if ent.size() > 0:
+			d.select(idx)
+
+func PickPlayer(i):
+	if player_drops.is_empty():
+		return
+	var m = player_drops[0].get_item_metadata(i)
+	if m == null:
+		return
+	sel_uid = int(m)
+	for d in player_drops:
+		d.select(i)
+
+func SelectedProps() -> Variant:
+	for e in PlayerEntries():
+		if e[0] == sel_uid:
+			return e[2]
+	return null
+
+func KickSelected():
+	if not HostOk(tp_status):
+		return
+	var p = SelectedProps()
+	if p == null:
+		Flash(tp_status, "Select A Player")
+		return
+	var g = GS()
+	var id = int(p.get("user_id"))
+	if g != null and id == int(g.get("STEAM_ID")):
+		Flash(tp_status, "You Cannot Kick Yourself")
+		return
+	var pk = Pk()
+	if pk == null:
+		return
+	var d = {"packet category": "MP_LobbyManager", "packet alias": "kick player", "sent_from": "host", "packet_id": 26, "steam_id": id}
+	pk.send_p2p_packet(0, d)
+	Flash(tp_status, "Kicked " + str(p.get("user_name")))
+
+func TurnState(lbl) -> Variant:
+	if not HostOk(lbl):
+		return null
+	if bool(gs.get("MAIN_shotgun_loading_in_progress")) or bool(gs.get("MAIN_item_grabbing_in_progress")) or bool(gs.get("MAIN_running_win_routine")):
+		Flash(lbl, "Wait For The Round Flow")
+		return null
+	var cur = int(gs.get("MAIN_active_current_turn_socket"))
+	var holder = null
+	for p in ih.get("instance_property_array"):
+		if Valid(p) and int(p.get("socket_number")) == cur:
+			holder = p
+	if holder == null or int(holder.get("health_current")) <= 0:
+		Flash(lbl, "No Active Turn")
+		return null
+	for f in ["is_holding_shotgun", "is_shooting", "is_interacting_with_item", "is_on_secondary_interaction", "is_viewing_jammer", "is_stealing_item"]:
+		if bool(holder.get(f)):
+			Flash(lbl, "Player Is Busy, Try Again")
+			return null
+	return cur
+
+func PassTurnTo(cur, nxt):
+	var d = {"packet category": "MP_RoundManager", "packet alias": "end turn", "sent_from": "host", "packet_id": 14, "from_socket": cur, "passing_next_turn": true, "next_turn_socket": nxt, "shotgun_empty": false, "user_won_game_at_socket": -1, "sockets_to_begin_item_grabbing_on": []}
+	SendAll(d)
+
+func StealTurn():
+	var cur = TurnState(tp_status)
+	if cur == null:
+		return
+	var me = LocalProps()
+	if me == null or int(me.get("health_current")) <= 0:
+		Flash(tp_status, "You Are Dead")
+		return
+	var ms = int(me.get("socket_number"))
+	if ms == cur:
+		Flash(tp_status, "It Is Already Your Turn")
+		return
+	PassTurnTo(cur, ms)
+	Flash(tp_status, "Turn Stolen")
+
+func SkipTurn():
+	var cur = TurnState(tp_status)
+	if cur == null:
+		return
+	var rmn = ih.get("round")
+	if rmn == null:
+		return
+	var nxt = int(rmn.call("GetNextTurn_Socket", cur))
+	if nxt == cur:
+		Flash(tp_status, "No Other Player")
+		return
+	PassTurnTo(cur, nxt)
+	Flash(tp_status, "Turn Skipped")
+
+func ClearItemsLocal(sock, only_slot = -1):
+	var cleared = 0
+	if not Valid(gs) or not Valid(ih):
+		return cleared
+	var inv = gs.get("MAIN_inventory_by_socket")
+	if inv == null or inv.size() <= sock:
+		return cleared
+	var target = null
+	for p in ih.get("instance_property_array"):
+		if Valid(p) and int(p.get("socket_number")) == sock:
+			target = p
+	for i in range(inv[sock].size()):
+		var dct = inv[sock][i]
+		if dct.is_empty() or (only_slot >= 0 and i != only_slot):
+			continue
+		var inst = dct.get("item_instance")
+		gs.call("Global_RemoveItemFromInventory", sock, i)
+		if target != null:
+			target.user_inventory[i] = {}
+			target.user_inventory_instance_array[i] = null
+		cleared += 1
+		if inst != null and is_instance_valid(inst):
+			inst.queue_free()
+	return cleared
+
+func ClearSelectedItems():
+	if not HostOk(tp_status):
+		return
+	var p = SelectedProps()
+	if p == null:
+		Flash(tp_status, "Select A Player")
+		return
+	if bool(p.get("is_grabbing_items")):
+		Flash(tp_status, "Player Is Grabbing Items")
+		return
+	var sock = int(p.get("socket_number"))
+	var n = ClearItemsLocal(sock)
+	if n == 0:
+		Flash(tp_status, "No Items To Clear")
+		return
+	KgSend({"cmd": "clear", "sock": sock})
+	Flash(tp_status, "Cleared " + str(n) + " Items")
+
+func KgSend(d):
+	var st = St()
+	var g = GS()
+	if st == null or g == null:
+		return
+	var data = var_to_bytes(d)
+	for m in g.get("LOBBY_MEMBERS"):
+		var id = int(m.get("steam_id", 0))
+		if id != 0 and id != int(g.get("STEAM_ID")):
+			st.call("sendP2PPacket", id, data, 2, KG_CH)
+
+func KgTo(id, d):
+	var st = St()
+	if st == null:
+		return
+	st.call("sendP2PPacket", id, var_to_bytes(d), 2, KG_CH)
+
+func KgPingTick(delta):
+	kg_ping_t -= delta
+	if kg_ping_t > 0.0:
+		return
+	kg_ping_t = 2.0
+	KgSend({"cmd": "ping", "t": Time.get_ticks_msec(), "v": KG_VER})
+
+func HasKg(id) -> bool:
+	return kg_seen.has(id) and Time.get_ticks_msec() - int(kg_seen[id]) < 7000
+
+func PingText(id):
+	if HasKg(id):
+		return str(int(round(float(kg_ping[id]) / 5.0) * 5)) + " ms"
+	return "-"
+
+func SessionState(id) -> Variant:
+	var s = St()
+	if s == null or not s.has_method("getP2PSessionState"):
+		return null
+	var r = s.call("getP2PSessionState", id)
+	if r is Dictionary:
+		return r
+	return null
+
+func ConnText(id):
+	var r = SessionState(id)
+	if r == null or r.is_empty():
+		return "[color=#999999]Unknown[/color]"
+	if bool(r.get("using_relay", false)):
+		return "Relay"
+	return "Direct"
+
+func IpText(id):
+	var hidden = "[color=#999999]Hidden By Steam[/color]"
+	var r = SessionState(id)
+	if r == null:
+		return hidden
+	var ip = r.get("remote_ip", 0)
+	var txt = ""
+	if ip is String:
+		txt = ip
+	elif ip is int and ip != 0:
+		txt = str((ip >> 24) & 255) + "." + str((ip >> 16) & 255) + "." + str((ip >> 8) & 255) + "." + str(ip & 255)
+	if txt == "" or txt == "0.0.0.0":
+		return hidden
+	return txt
+
+func HealthText(p):
+	if p == null:
+		return "-"
+	var st = int(p.get("health_on_round_start"))
+	if st <= 0:
+		return "-"
+	return str(int(p.get("health_current"))) + " / " + str(st)
+
+func AliveText(p):
+	if p == null:
+		return "[color=#999999]Not In Round[/color]"
+	if int(p.get("health_on_round_start")) <= 0:
+		return "[color=#999999]Not In Round[/color]"
+	if int(p.get("health_current")) <= 0:
+		return "[color=#ff5050]Dead[/color]"
+	return "[color=#6fe0a0]Alive[/color]"
+
+func KgPoll():
+	var st = St()
+	var g = GS()
+	if st == null or g == null:
+		return
+	var n = 0
+	while n < 8:
+		n += 1
+		var sz = int(st.call("getAvailableP2PPacketSize", KG_CH))
+		if sz <= 0:
+			return
+		var pk = st.call("readP2PPacket", sz, KG_CH)
+		if pk == null or not (pk is Dictionary) or pk.is_empty():
+			continue
+		var from = int(pk.get("steam_id_remote", 0))
+		var data = bytes_to_var(pk["data"])
+		if not (data is Dictionary):
+			continue
+		var cmd = str(data.get("cmd", ""))
+		if cmd == "ping":
+			kg_seen[from] = Time.get_ticks_msec()
+			kg_ver[from] = str(data.get("v", "?"))
+			KgTo(from, {"cmd": "pong", "t": data.get("t", 0), "v": KG_VER})
+			continue
+		if cmd == "pong":
+			kg_ping[from] = Time.get_ticks_msec() - int(data.get("t", 0))
+			kg_seen[from] = Time.get_ticks_msec()
+			kg_ver[from] = str(data.get("v", "?"))
+			continue
+		if from != int(g.get("HOST_ID")) or IsHost():
+			continue
+		if cmd == "clear":
+			ClearItemsLocal(int(data.get("sock", -1)))
+		elif cmd == "clear1":
+			ClearItemsLocal(int(data.get("sock", -1)), int(data.get("slot", -1)))
+		elif cmd == "rounds":
+			var gv = GV()
+			if gv != null:
+				gv.set("debug_round_index_to_end_game_at", int(data.get("n", 3)) - 1)
+
+func RoundInfo() -> String:
+	if not Valid(gs):
+		return ""
+	var ri = int(gs.get("MAIN_active_round_index"))
+	if ri < 0:
+		return ""
+	var t = "Round: " + str(ri + 1)
+	var c = Cust()
+	if c != null and int(c.get("number_of_rounds", 0)) > 0:
+		t += " / " + str(int(c["number_of_rounds"]))
+	t += "\n"
+	var d = gs.get("MAIN_active_sequence_dict")
+	if d == null or not d.has("sequence"):
+		return t
+	var lv = 0
+	var bl = 0
+	if IsHost():
+		var sq = CoopSequence()
+		if sq == null:
+			return t
+		for x in sq:
+			if str(x) == "live":
+				lv += 1
+			else:
+				bl += 1
+	else:
+		ClientShellText()
+		lv = int(sh_left[0])
+		bl = int(sh_left[1])
+	t += "Shells Left: [color=#ff5050]" + str(lv) + " Live[/color], [color=#5a8cff]" + str(bl) + " Blank[/color]\n"
+	return t
+
+func CopyId():
+	if sel_uid == 0:
+		Flash(info_status, "Select A Player")
+		return
+	DisplayServer.clipboard_set(str(sel_uid))
+	Flash(info_status, "Steam ID Copied")
+
+func InfoText():
+	var g = GS()
+	if g == null:
+		return "Steam Data Not Found"
+	var members = g.get("LOBBY_MEMBERS")
+	if members == null or members.size() == 0:
+		return "Not In A Lobby"
+	var host_id = int(g.get("HOST_ID"))
+	var me_id = int(g.get("STEAM_ID"))
+	var props = {}
+	if Valid(ih):
+		for p in ih.get("instance_property_array"):
+			if Valid(p):
+				props[int(p.get("user_id"))] = p
+	var t = "Lobby ID: " + str(g.get("LOBBY_ID")) + "\nPlayers: " + str(members.size()) + "\n" + RoundInfo()
+	var i = 0
+	for m in members:
+		i += 1
+		var id = int(m.get("steam_id", 0))
+		t += "\n[b]" + str(i) + ". " + str(m.get("steam_name", "?")) + "[/b]"
+		if id == host_id:
+			t += "  [color=#ffd24d]HOST[/color]"
+		if id == me_id:
+			t += "  [color=#6fe0a0](You)[/color]"
+		var pp = props.get(id, null)
+		t += "\n    Status: " + AliveText(pp)
+		t += "\n    Health: " + HealthText(pp)
+		if id == me_id:
+			t += "\n    KG Menu: [color=#6fe0a0]Yes[/color]  v" + KG_VER
+		else:
+			if HasKg(id):
+				t += "\n    KG Menu: [color=#6fe0a0]Yes[/color]  v" + str(kg_ver.get(id, "?"))
+				t += "\n    Ping: " + PingText(id)
+			else:
+				t += "\n    KG Menu: [color=#ff5050]No[/color]"
+			t += "\n    Connection: " + ConnText(id)
+			t += "\n    IP: " + IpText(id)
+		t += "\n    Steam ID: " + str(id)
+		if props.has(id):
+			t += "\n    Seat: " + str(int(props[id].get("socket_number")) + 1)
+	return t
+
+func ClientShellText():
+	var d = gs.get("MAIN_active_sequence_dict")
+	if d == null or not d.has("sequence"):
+		return "Waiting For The Load"
+	var ln = int(gs.get("MAIN_sequence_length_on_outcome"))
+	if not d.has("kg_seen"):
+		d["kg_seen"] = true
+		var lv = 0
+		var bl = 0
+		for x in d["sequence"]:
+			if str(x) == "live":
+				lv += 1
+			else:
+				bl += 1
+		sh_left = [lv, bl]
+		sh_last_len = ln
+	elif ln != sh_last_len:
+		sh_last_len = ln
+		var s = str(gs.get("MAIN_shooter_shell"))
+		if s == "live":
+			sh_left[0] = maxi(sh_left[0] - 1, 0)
+		elif s == "blank":
+			sh_left[1] = maxi(sh_left[1] - 1, 0)
+	return "Order Hidden By Host - Left: [color=#ff5050]" + str(sh_left[0]) + " Live[/color], [color=#5a8cff]" + str(sh_left[1]) + " Blank[/color]"
+
+func CoopShellText():
+	if IsHost():
+		var cseq = CoopSequence()
+		var t = ShellText2(cseq)
+		if co_full:
+			t += FullText(cseq)
+		return t
+	return ClientShellText()
+
+func Cust() -> Variant:
+	var g = GV()
+	if g == null:
+		return null
+	var d = g.get("active_match_customization_dictionary")
+	if d == null or d.is_empty() or not d.has("round_property_array"):
+		return null
+	return d
+
+func RoundDict(idx) -> Variant:
+	var d = Cust()
+	if d == null:
+		return null
+	for r in d["round_property_array"]:
+		if int(r["round_index"]) == idx:
+			return r
+	return null
+
+func EnsureRounds(n):
+	var d = Cust()
+	if d == null:
+		return
+	var arr = d["round_property_array"]
+	var guard = 0
+	while arr.size() < n and guard < 64:
+		guard += 1
+		var c = arr[arr.size() - 1].duplicate(true)
+		c["round_index"] = arr.size()
+		arr.append(c)
+
+func HealthCap():
+	var p = LocalProps()
+	if p != null:
+		var h = p.get("health_counter")
+		if Valid(h):
+			var a = h.get("ui_charge_array")
+			if a != null and a.size() > 0:
+				return a.size()
+	return 6
+
+func ShellCap():
+	if Valid(shl):
+		var a = shl.get("shell_instance_array")
+		if a != null and a.size() > 0:
+			return a.size()
+	return 10
+
+func RoomGuard():
+	if Cust() == null:
+		Flash(room_status, "Not Ready, Join A Game First")
+		return false
+	if not IsHost():
+		Flash(room_status, "Host Only")
+		RoomRefresh()
+		return false
+	return true
+
+func RoomDone():
+	var d = Cust()
+	var g = GV()
+	if d != null and g != null:
+		g.set("stashed_match_customization_dictionary", d.duplicate(true))
+		room_sig = str(d.hash())
+	RoomRefresh()
+
+func RoomRounds(v):
+	if room_busy or not RoomGuard():
+		return
+	var d = Cust()
+	var n = maxi(int(v), 1)
+	d["number_of_rounds"] = n
+	EnsureRounds(mini(n, 64))
+	var g = GV()
+	if g != null:
+		g.set("debug_round_index_to_end_game_at", n - 1)
+	if room_round > n - 1:
+		room_round = n - 1
+	KgSend({"cmd": "rounds", "n": n})
+	RoomDone()
+
+func RoomSkip(on):
+	if room_busy or not RoomGuard():
+		return
+	var d = Cust()
+	d["skipping_intro"] = on
+	var g = GV()
+	if g != null:
+		g.set("skipping_intro", on)
+	RoomDone()
+
+func RoomPickRound(v):
+	if room_busy:
+		return
+	var d = Cust()
+	if d == null:
+		return
+	var n = int(d["number_of_rounds"])
+	room_round = clampi(int(v) - 1, 0, maxi(n - 1, 0))
+	EnsureRounds(mini(room_round + 1, 64))
+	RoomRefresh()
+
+func RoomHealth(v):
+	if room_busy or not RoomGuard():
+		return
+	var r = RoundDict(room_round)
+	if r == null:
+		return
+	var n = int(v)
+	if n <= 0:
+		r["starting_health"] = -1
+	else:
+		r["starting_health"] = mini(n, HealthCap())
+	RoomDone()
+
+func RoomItem(id, field, v):
+	if room_busy or not RoomGuard():
+		return
+	var r = RoundDict(room_round)
+	if r == null:
+		return
+	for ip in r["item_properties"]:
+		if int(ip["item_id"]) == id:
+			if field == "is_ingame":
+				ip[field] = bool(v)
+			else:
+				ip[field] = maxi(int(v), 0)
+	RoomDone()
+
+func RoomSeq(si, field, v):
+	if room_busy or not RoomGuard():
+		return
+	var r = RoundDict(room_round)
+	if r == null:
+		return
+	for q in r["shell_load_properties"]:
+		if int(q["sequence_index"]) != si:
+			continue
+		var n = int(v)
+		if field == "number_of_items":
+			q[field] = clampi(n, -1, 8)
+		else:
+			var other = "number_of_lives" if field == "number_of_blanks" else "number_of_blanks"
+			if n < 0:
+				q[field] = -1
+				q[other] = -1
+			else:
+				q[field] = n
+				if int(q[other]) < 0:
+					q[other] = 0
+				var cap = ShellCap()
+				q[field] = mini(n, maxi(cap - int(q[other]), 0))
+				if int(q["number_of_blanks"]) + int(q["number_of_lives"]) == 0:
+					q["number_of_blanks"] = 1 if field == "number_of_blanks" else 0
+					q["number_of_lives"] = 1 if field == "number_of_lives" else 0
+	RoomDone()
+
+func SetSpin(s, v):
+	if s == null:
+		return
+	s.value = v
+
+func RoomRefresh():
+	var d = Cust()
+	if d == null or room_ctl.is_empty():
+		return
+	room_busy = true
+	room_sig = str(d.hash())
+	var n = int(d["number_of_rounds"])
+	SetSpin(room_ctl["rounds"], n)
+	room_ctl["skip"].button_pressed = bool(d.get("skipping_intro", false))
+	room_ctl["round"].max_value = maxi(n, 1)
+	SetSpin(room_ctl["round"], room_round + 1)
+	room_ctl["health"].max_value = HealthCap()
+	var r = RoundDict(room_round)
+	if r != null:
+		SetSpin(room_ctl["health"], maxi(int(r["starting_health"]), 0))
+		for ip in r["item_properties"]:
+			var id = int(ip["item_id"])
+			if room_ctl.has("pp" + str(id)):
+				SetSpin(room_ctl["pp" + str(id)], int(ip["max_per_player"]))
+				SetSpin(room_ctl["mt" + str(id)], int(ip["max_on_table"]))
+				room_ctl["ig" + str(id)].button_pressed = bool(ip["is_ingame"])
+		for q in r["shell_load_properties"]:
+			var si = int(q["sequence_index"])
+			if room_ctl.has("bl" + str(si)):
+				SetSpin(room_ctl["bl" + str(si)], int(q["number_of_blanks"]))
+				SetSpin(room_ctl["lv" + str(si)], int(q["number_of_lives"]))
+				SetSpin(room_ctl["it" + str(si)], int(q["number_of_items"]))
+	room_busy = false
+
+func RoomEnable(on):
+	room_host_state = on
+	for k in room_ctl:
+		var c = room_ctl[k]
+		if c is SpinBox:
+			c.editable = on
+		elif c is CheckButton or c is CheckBox:
+			c.disabled = not on
+
+func RoomTick():
+	var d = Cust()
+	if d == null or room_ctl.is_empty():
+		return
+	var host = IsHost()
+	if room_host_state == null or room_host_state != host:
+		RoomEnable(host)
+	if host and Valid(gs):
+		EnsureRounds(mini(int(gs.get("MAIN_active_round_index")) + 2, 64))
+	if str(d.hash()) != room_sig:
+		RoomRefresh()
+
+func MiniSpin(parent, key, minv, maxv, cb):
+	var s = SpinBox.new()
+	s.min_value = minv
+	s.max_value = maxv
+	s.step = 1
+	s.allow_greater = maxv >= 100000
+	s.custom_minimum_size = Vector2(96, 0)
+	s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	s.value_changed.connect(cb)
+	parent.add_child(s)
+	room_ctl[key] = s
+	return s
+
+func MiniLabel(parent, text, width, color = Color(0.85, 0.9, 1.0)):
+	var l = Label.new()
+	l.text = text
+	l.custom_minimum_size = Vector2(width, 0)
+	l.add_theme_color_override("font_color", color)
+	parent.add_child(l)
+	return l
+
+func Status(parent):
+	var l = Label.new()
+	l.add_theme_color_override("font_color", Color(1.0, 0.65, 0.3))
+	parent.add_child(l)
+	return l
 
 func IsHost():
 	var g = get_node_or_null("/root/GlobalSteam")
@@ -677,41 +1498,332 @@ func FillMpItems():
 	var arr = gs.get("MAIN_item_resource_array")
 	if arr == null:
 		return
-	co_item_opt.clear()
-	for r in arr:
-		if r != null:
-			co_item_opt.add_item(str(r.name).capitalize())
-			co_item_opt.set_item_metadata(co_item_opt.item_count - 1, int(r.id))
-	if co_item_opt.item_count > 0:
-		co_item_opt.select(0)
+	for o in [co_item_opt, fun_item_opt]:
+		o.clear()
+		for r in arr:
+			if r != null:
+				o.add_item(str(r.name).capitalize())
+				o.set_item_metadata(o.item_count - 1, int(r.id))
+		if o.item_count > 0:
+			o.select(0)
 
-func GiveItemCoop():
-	var p = LocalProps()
-	if p == null or not Valid(gs) or co_item_opt.item_count == 0:
-		return
-	var sel = co_item_opt.selected
-	if sel < 0:
-		return
-	var id = int(co_item_opt.get_item_metadata(sel))
-	var inv = p.get("user_inventory")
-	var free = -1
-	for i in range(inv.size()):
-		if inv[i].is_empty():
-			free = i
-			break
+func FreeSlot(sock) -> int:
+	var inv = gs.get("MAIN_inventory_by_socket")
+	if inv == null or inv.size() <= sock:
+		return -1
+	for i in range(inv[sock].size()):
+		if inv[sock][i].is_empty():
+			return i
+	return -1
+
+func GiveCheck(p) -> String:
+	if p == null:
+		return "Select A Player"
+	if int(p.get("health_current")) <= 0:
+		return "Player Is Dead"
+	if bool(p.get("is_grabbing_items")) or bool(p.get("is_holding_item_to_place")):
+		return "Player Is Grabbing Items"
+	if bool(gs.get("MAIN_shotgun_loading_in_progress")) or bool(gs.get("MAIN_running_win_routine")) or bool(gs.get("MAIN_item_grabbing_in_progress")):
+		return "Wait For The Round Flow"
+	if FreeSlot(int(p.get("socket_number"))) < 0:
+		return "Inventory Full"
+	return ""
+
+func GiveTo(p, id):
+	var sock = int(p.get("socket_number"))
+	var free = FreeSlot(sock)
 	if free < 0:
 		return
-	var im2 = p.get("item_manager")
-	if not Valid(im2):
+	var d1 = {"packet category": "MP_UserInstanceProperties", "packet alias": "grab item", "sent_from": "host", "packet_id": 18, "socket_number": sock, "item_id": id}
+	SendAll(d1)
+	await get_tree().create_timer(1.0).timeout
+	if not Valid(gs) or not Valid(p):
 		return
-	im2.call("Debug_SpawnItemSeparately", id, free)
-	inv[free] = {"item_id": id, "item_local_grid_index": free}
+	var d2 = {"packet category": "MP_UserInstanceProperties", "packet alias": "place item", "sent_from": "host", "packet_id": 20, "socket_number": sock, "local_grid_index": free, "is_last_item": false, "sockets_ending_item_grabbing": []}
+	SendAll(d2)
 	var cnt = p.get("user_inventory_count_by_item_id")
 	if cnt != null and cnt.size() > id:
 		cnt[id] += 1
 	var gc = gs.get("global_item_count_on_table_by_id")
 	if gc != null and gc.size() > id:
 		gc[id] += 1
+	if bool(p.get("is_active")):
+		await get_tree().create_timer(0.2).timeout
+		var im = p.get("item_manager")
+		if Valid(im):
+			im.call("SetIntakeCollider", false)
+			im.call("SetGridColliders", false)
+
+func ItemIds() -> Array:
+	var out = []
+	for i in range(co_item_opt.item_count):
+		out.append(int(co_item_opt.get_item_metadata(i)))
+	return out
+
+func GiveItemCoop():
+	if not HostOk(co_status):
+		return
+	if co_item_opt.item_count == 0 or co_item_opt.selected < 0:
+		return
+	var p = SelectedProps()
+	var err = GiveCheck(p)
+	if err != "":
+		Flash(co_status, err)
+		return
+	await GiveTo(p, int(co_item_opt.get_item_metadata(co_item_opt.selected)))
+	Flash(co_status, "Item Given")
+
+func FunBegin() -> bool:
+	if not HostOk(tp_status):
+		return false
+	if fun_busy:
+		Flash(tp_status, "Please Wait, Still Working")
+		return false
+	if co_item_opt.item_count == 0:
+		Flash(tp_status, "Items Not Loaded Yet")
+		return false
+	return true
+
+func AlivePlayers() -> Array:
+	var out = []
+	for e in PlayerEntries():
+		if int(e[2].get("health_current")) > 0:
+			out.append(e[2])
+	return out
+
+func FunGiveAll(random_item):
+	if not FunBegin():
+		return
+	var ids = ItemIds()
+	var fixed = -1
+	if not random_item:
+		if fun_item_opt.selected < 0:
+			return
+		fixed = int(fun_item_opt.get_item_metadata(fun_item_opt.selected))
+	fun_busy = true
+	var done = 0
+	var skipped = 0
+	for p in AlivePlayers():
+		if not Valid(p) or GiveCheck(p) != "":
+			skipped += 1
+			continue
+		var id = fixed
+		if random_item:
+			id = ids[randi() % ids.size()]
+		await GiveTo(p, id)
+		done += 1
+	fun_busy = false
+	var msg = "Gave " + str(done) + " Items"
+	if skipped > 0:
+		msg += ", Skipped " + str(skipped)
+	Flash(tp_status, msg)
+
+func FunRandomToSelected():
+	if not FunBegin():
+		return
+	var p = SelectedProps()
+	var err = GiveCheck(p)
+	if err != "":
+		Flash(tp_status, err)
+		return
+	var ids = ItemIds()
+	fun_busy = true
+	await GiveTo(p, ids[randi() % ids.size()])
+	fun_busy = false
+	Flash(tp_status, "Random Item Given")
+
+func FunFillInventory():
+	if not FunBegin():
+		return
+	var p = SelectedProps()
+	var err = GiveCheck(p)
+	if err != "":
+		Flash(tp_status, err)
+		return
+	var ids = ItemIds()
+	fun_busy = true
+	var n = 0
+	while n < 8 and Valid(p) and GiveCheck(p) == "":
+		await GiveTo(p, ids[randi() % ids.size()])
+		n += 1
+	fun_busy = false
+	Flash(tp_status, "Gave " + str(n) + " Items")
+
+func FunGiveTurnSelected():
+	var cur = TurnState(tp_status)
+	if cur == null:
+		return
+	var p = SelectedProps()
+	if p == null:
+		Flash(tp_status, "Select A Player")
+		return
+	if int(p.get("health_current")) <= 0:
+		Flash(tp_status, "Player Is Dead")
+		return
+	var s = int(p.get("socket_number"))
+	if s == cur:
+		Flash(tp_status, "Already Their Turn")
+		return
+	PassTurnTo(cur, s)
+	Flash(tp_status, "Turn Given To " + str(p.get("user_name")))
+
+func FunClearAll():
+	if not HostOk(tp_status):
+		return
+	var total = 0
+	var skipped = 0
+	for e in PlayerEntries():
+		var p = e[2]
+		if bool(p.get("is_grabbing_items")):
+			skipped += 1
+			continue
+		var sock = int(p.get("socket_number"))
+		var n = ClearItemsLocal(sock)
+		if n > 0:
+			total += n
+			KgSend({"cmd": "clear", "sock": sock})
+	if total == 0 and skipped == 0:
+		Flash(tp_status, "No Items To Clear")
+		return
+	var msg = "Cleared " + str(total) + " Items"
+	if skipped > 0:
+		msg += ", Skipped " + str(skipped)
+	Flash(tp_status, msg)
+
+func KickId(id):
+	var pk = Pk()
+	if pk == null:
+		return
+	pk.send_p2p_packet(0, {"packet category": "MP_LobbyManager", "packet alias": "kick player", "sent_from": "host", "packet_id": 26, "steam_id": id})
+
+func DeadKickable(p) -> bool:
+	return int(p.get("health_on_round_start")) > 0 and int(p.get("health_current")) <= 0 and p.get("is_being_revived") != true
+
+func KickDead():
+	if not HostOk(tp_status):
+		return
+	var g = GS()
+	var n = 0
+	for e in PlayerEntries():
+		if g != null and int(e[0]) == int(g.get("STEAM_ID")):
+			continue
+		if DeadKickable(e[2]):
+			KickId(int(e[0]))
+			n += 1
+	if n == 0:
+		Flash(tp_status, "No Dead Players")
+	else:
+		Flash(tp_status, "Kicked " + str(n) + " Dead Players")
+
+func SetAutoKick(on):
+	auto_kick = on
+	if on and not HostOk(tp_status):
+		auto_kick = false
+		if ak_btn != null:
+			ak_btn.set_pressed_no_signal(false)
+		return
+	dead_since.clear()
+	Flash(tp_status, "Auto Kick On" if on else "Auto Kick Off")
+
+func AutoKickTick(delta):
+	if not auto_kick:
+		return
+	ak_t -= delta
+	if ak_t > 0.0:
+		return
+	ak_t = 0.5
+	var g = GS()
+	if g == null or not Valid(gs) or not Valid(ih) or not IsHost():
+		return
+	var now = Time.get_ticks_msec()
+	for e in PlayerEntries():
+		var id = int(e[0])
+		if id == int(g.get("STEAM_ID")):
+			continue
+		if DeadKickable(e[2]):
+			if not dead_since.has(id):
+				dead_since[id] = now
+			elif now - int(dead_since[id]) >= 4000:
+				KickId(id)
+				dead_since.erase(id)
+		else:
+			dead_since.erase(id)
+
+func SetHog(on):
+	hog = on
+	if on and not HostOk(tp_status):
+		hog = false
+		if hog_btn != null:
+			hog_btn.set_pressed_no_signal(false)
+		return
+	hog_t = 0.0
+	Flash(tp_status, "Turn Hog On" if on else "Turn Hog Off")
+
+func HogTick(delta):
+	if not hog:
+		return
+	hog_t -= delta
+	if hog_t > 0.0:
+		return
+	hog_t = 0.6
+	if not Valid(gs) or not Valid(ih) or not IsHost():
+		return
+	var cur = TurnState(null)
+	if cur == null:
+		return
+	var me = LocalProps()
+	if me == null or int(me.get("health_current")) <= 0:
+		return
+	var ms = int(me.get("socket_number"))
+	if ms == cur:
+		return
+	PassTurnTo(cur, ms)
+	hog_t = 2.0
+
+func FunRoulette():
+	if not FunBegin():
+		return
+	var p = SelectedProps()
+	var err = GiveCheck(p)
+	if err != "":
+		Flash(tp_status, err)
+		return
+	var victims = []
+	var inv = gs.get("MAIN_inventory_by_socket")
+	for q in AlivePlayers():
+		if q == p or bool(q.get("is_grabbing_items")):
+			continue
+		var sk = int(q.get("socket_number"))
+		if inv == null or inv.size() <= sk:
+			continue
+		for i in range(inv[sk].size()):
+			if not inv[sk][i].is_empty():
+				victims.append([sk, i, str(q.get("user_name"))])
+	var ids = ItemIds()
+	fun_busy = true
+	await GiveTo(p, ids[randi() % ids.size()])
+	var msg = "Item Given To " + str(p.get("user_name"))
+	if not victims.is_empty() and Valid(gs):
+		var v = victims[randi() % victims.size()]
+		if ClearItemsLocal(v[0], v[1]) > 0:
+			KgSend({"cmd": "clear1", "sock": v[0], "slot": v[1]})
+			msg += ", Removed One From " + v[2]
+	fun_busy = false
+	Flash(tp_status, msg)
+
+func FunRandomTurn():
+	var cur = TurnState(tp_status)
+	if cur == null:
+		return
+	var opts = []
+	for p in AlivePlayers():
+		if int(p.get("socket_number")) != cur:
+			opts.append(int(p.get("socket_number")))
+	if opts.is_empty():
+		Flash(tp_status, "No Other Player")
+		return
+	PassTurnTo(cur, opts[randi() % opts.size()])
+	Flash(tp_status, "Turn Spun")
 
 func MoneyText():
 	if Valid(rm) and bool(rm.get("doubling")):
@@ -765,16 +1877,18 @@ func MakeShared():
 	sb["btn"] = Flat(7, 10, 8)
 	sb["btn_h"] = Flat(7, 10, 8)
 	sb["btn_p"] = Flat(7, 10, 8)
-	sb["tab_sel"] = Flat(7, 16, 8)
+	sb["tab_sel"] = Flat(7, 7, 8)
 	sb["tab_sel"].corner_radius_bottom_left = 0
 	sb["tab_sel"].corner_radius_bottom_right = 0
 	sb["tab_sel"].border_width_bottom = 3
-	sb["tab_uns"] = Flat(7, 16, 8)
+	sb["tab_uns"] = Flat(7, 7, 8)
 	sb["tab_uns"].corner_radius_bottom_left = 0
 	sb["tab_uns"].corner_radius_bottom_right = 0
-	sb["tab_hov"] = Flat(7, 16, 8)
+	sb["tab_hov"] = Flat(7, 7, 8)
 	sb["tab_hov"].corner_radius_bottom_left = 0
 	sb["tab_hov"].corner_radius_bottom_right = 0
+	sb["drop"] = Flat(5, 10, 6)
+	sb["drop_h"] = Flat(5, 10, 6)
 	sb["slider"] = Flat(4, 0, 3)
 	sb["fill"] = Flat(4, 0, 3)
 	ApplyTheme()
@@ -796,6 +1910,8 @@ func ApplyTheme():
 	sb["tab_sel"].border_color = acc
 	sb["tab_uns"].bg_color = Color.from_hsv(h, low, 0.13)
 	sb["tab_hov"].bg_color = Color.from_hsv(h, low, 0.18)
+	sb["drop"].bg_color = Color.from_hsv(h, low, 0.26)
+	sb["drop_h"].bg_color = Color.from_hsv(h, low + 0.1, 0.40)
 	sb["slider"].bg_color = Color.from_hsv(h, low, 0.30)
 	sb["fill"].bg_color = acc
 	for n in acc_nodes:
@@ -880,7 +1996,7 @@ func AddSlider(parent, text, minv, maxv, initial, suffix, cb, key = ""):
 func Page(tabs, name):
 	var sc = ScrollContainer.new()
 	sc.name = name
-	sc.custom_minimum_size = Vector2(0, 470)
+	sc.custom_minimum_size = Vector2(0, 640)
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	var v = VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -944,10 +2060,10 @@ func AddOption(parent, text, items, initial, cb):
 	var row = HBoxContainer.new()
 	var l = Label.new()
 	l.text = text
-	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var o = OptionButton.new()
-	o.focus_mode = Control.FOCUS_NONE
-	o.custom_minimum_size = Vector2(170, 0)
+	l.custom_minimum_size = Vector2(120, 0)
+	l.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	var o = Drop.new()
+	o.setup(self)
 	for it in items:
 		o.add_item(it)
 	o.select(initial)
@@ -998,7 +2114,7 @@ func BuildUi():
 	panel.theme = MakeTheme()
 	panel.add_theme_stylebox_override("panel", sb["panel"])
 	panel.position = panel_pos
-	panel.custom_minimum_size = Vector2(440, 0)
+	panel.custom_minimum_size = Vector2(PANEL_W, 0)
 	if sharp:
 		get_tree().root.gui_embed_subwindows = false
 		win = Window.new()
@@ -1101,10 +2217,110 @@ func BuildUi():
 	AddToggle(c, "Always Double Damage", false, func(on): co_double = on, "co_double")
 	AddToggle(c, "One Hit (10 Damage)", false, func(on): co_onehit = on, "co_onehit")
 	c = Card(co, "Item Giver", "Host-Only")
-	co_item_opt = OptionButton.new()
-	co_item_opt.focus_mode = Control.FOCUS_NONE
-	c.add_child(co_item_opt)
+	player_drops.append(AddOption(c, "Select Player", [], 0, func(i): PickPlayer(i)))
+	co_item_opt = AddOption(c, "Item", [], 0, func(i): pass)
 	AddButton(c, "Give Item", func(): GiveItemCoop())
+	co_status = Status(c)
+
+	var rs = Page(tabs, "Room Settings")
+	room_status = Status(rs)
+	c = Card(rs, "Match", "Host-Only")
+	var row = HBoxContainer.new()
+	MiniLabel(row, "Number Of Rounds", 200)
+	MiniSpin(row, "rounds", 1, 999999999, func(v): RoomRounds(v))
+	c.add_child(row)
+	var sk = CheckButton.new()
+	sk.text = "Skip Intro"
+	sk.focus_mode = Control.FOCUS_NONE
+	sk.toggled.connect(func(on): RoomSkip(on))
+	c.add_child(sk)
+	room_ctl["skip"] = sk
+	var nl = Label.new()
+	nl.text = "Changes apply from the next round or shotgun load"
+	nl.add_theme_color_override("font_color", Color(0.7, 0.75, 0.85))
+	c.add_child(nl)
+	c = Card(rs, "Editing Round")
+	row = HBoxContainer.new()
+	MiniLabel(row, "Round", 200)
+	MiniSpin(row, "round", 1, 999999999, func(v): RoomPickRound(v))
+	c.add_child(row)
+	c = Card(rs, "Starting Health")
+	row = HBoxContainer.new()
+	MiniLabel(row, "Health (0 = Random)", 200)
+	MiniSpin(row, "health", 0, 6, func(v): RoomHealth(v))
+	c.add_child(row)
+	c = Card(rs, "Item Distribution")
+	row = HBoxContainer.new()
+	MiniLabel(row, "Item", 120, Color(0.6, 0.7, 0.9))
+	MiniLabel(row, "Per Player", 96, Color(0.6, 0.7, 0.9))
+	MiniLabel(row, "On Table", 96, Color(0.6, 0.7, 0.9))
+	MiniLabel(row, "On", 40, Color(0.6, 0.7, 0.9))
+	c.add_child(row)
+	for it in [[1, "Handsaw"], [2, "Magnifying Glass"], [3, "Jammer"], [4, "Cigarettes"], [5, "Beer"], [6, "Burner Phone"], [8, "Adrenaline"], [9, "Inverter"], [10, "Remote"]]:
+		var iid = it[0]
+		row = HBoxContainer.new()
+		MiniLabel(row, it[1], 120)
+		MiniSpin(row, "pp" + str(iid), 0, 999999999, func(v): RoomItem(iid, "max_per_player", v))
+		MiniSpin(row, "mt" + str(iid), 0, 999999999, func(v): RoomItem(iid, "max_on_table", v))
+		var ig = CheckBox.new()
+		ig.focus_mode = Control.FOCUS_NONE
+		ig.custom_minimum_size = Vector2(40, 0)
+		ig.toggled.connect(func(on): RoomItem(iid, "is_ingame", on))
+		row.add_child(ig)
+		room_ctl["ig" + str(iid)] = ig
+		c.add_child(row)
+	c = Card(rs, "Shell Sequences")
+	var sn = Label.new()
+	sn.text = "-1 = Random. Blanks plus Lives is capped by the table's shell slots, Items by 8"
+	sn.add_theme_color_override("font_color", Color(0.7, 0.75, 0.85))
+	c.add_child(sn)
+	row = HBoxContainer.new()
+	MiniLabel(row, "Seq", 50, Color(0.6, 0.7, 0.9))
+	MiniLabel(row, "Blanks", 96, Color(0.6, 0.7, 0.9))
+	MiniLabel(row, "Lives", 96, Color(0.6, 0.7, 0.9))
+	MiniLabel(row, "Items", 96, Color(0.6, 0.7, 0.9))
+	c.add_child(row)
+	for si in range(4):
+		var qi = si
+		row = HBoxContainer.new()
+		MiniLabel(row, str(si + 1), 50)
+		MiniSpin(row, "bl" + str(si), -1, 100, func(v): RoomSeq(qi, "number_of_blanks", v))
+		MiniSpin(row, "lv" + str(si), -1, 100, func(v): RoomSeq(qi, "number_of_lives", v))
+		MiniSpin(row, "it" + str(si), -1, 8, func(v): RoomSeq(qi, "number_of_items", v))
+		c.add_child(row)
+
+	var tp = Page(tabs, "Troll")
+	c = Card(tp, "Select Player", "Host-Only")
+	player_drops.append(AddOption(c, "Player", [], 0, func(i): PickPlayer(i)))
+	c = Card(tp, "Item Party", "Host-Only")
+	fun_item_opt = AddOption(c, "Item", [], 0, func(i): pass)
+	AddPair(c, "Give Item To Everyone", func(): FunGiveAll(false), "Random Item To Everyone", func(): FunGiveAll(true))
+	AddPair(c, "Random Item To Selected", func(): FunRandomToSelected(), "Fill Selected Inventory", func(): FunFillInventory())
+	AddButton(c, "Item Roulette (Give One, Remove One)", func(): FunRoulette())
+	c = Card(tp, "Turn Games", "Host-Only")
+	AddPair(c, "Give Turn To Selected", func(): FunGiveTurnSelected(), "Spin The Turn", func(): FunRandomTurn())
+	AddPair(c, "Steal Turn", func(): StealTurn(), "Skip Turn", func(): SkipTurn())
+	hog_btn = AddToggle(c, "Turn Hog (Keep The Turn On Me)", false, func(on): SetHog(on))
+	c = Card(tp, "Players", "Host-Only")
+	AddPair(c, "Clear Selected Items", func(): ClearSelectedItems(), "Kick Selected", func(): KickSelected())
+	AddButton(c, "Clear Everyone's Items", func(): FunClearAll())
+	AddButton(c, "Kick Dead Players", func(): KickDead())
+	ak_btn = AddToggle(c, "Auto Kick Dead Players", false, func(on): SetAutoKick(on))
+	tp_status = Status(tp)
+
+	var ip = Page(tabs, "Information")
+	c = Card(ip, "Lobby")
+	info_label = RichTextLabel.new()
+	info_label.bbcode_enabled = true
+	info_label.fit_content = true
+	info_label.scroll_active = false
+	info_label.selection_enabled = true
+	info_label.mouse_filter = Control.MOUSE_FILTER_PASS
+	c.add_child(info_label)
+	c = Card(ip, "Copy")
+	player_drops.append(AddOption(c, "Player", [], 0, func(i): PickPlayer(i)))
+	AddButton(c, "Copy Steam ID", func(): CopyId())
+	info_status = Status(ip)
 
 	var ms = Page(tabs, "Misc")
 	c = Card(ms, "Intro", "Singleplayer")
