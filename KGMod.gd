@@ -93,6 +93,7 @@ var room_busy = false
 var room_host_state = null
 var room_sig = ""
 var sh_last_len = -1
+var sh_sig = ""
 var sh_left = [0, 0]
 const PANEL_W = 560.0
 const KG_VER = "2.5"
@@ -672,27 +673,52 @@ func SendAll(d):
 
 func PlayerEntries():
 	var out = []
-	if not Valid(ih):
-		return out
-	var arr = ih.get("instance_property_array")
-	if arr == null:
-		return out
-	var me = null
-	var others = []
-	for p in arr:
-		if not Valid(p):
-			continue
-		if bool(p.get("is_active")):
-			me = p
+	var me_id = 0
+	var g = GS()
+	if g != null:
+		me_id = int(g.get("STEAM_ID"))
+	var props = {}
+	var arr = null
+	if Valid(ih):
+		arr = ih.get("instance_property_array")
+	if arr != null:
+		for p in arr:
+			if not Valid(p):
+				continue
+			var nm = str(p.get("user_name"))
+			if nm == "" or nm == "empty":
+				continue
+			props[int(p.get("user_id"))] = p
+	var ids = []
+	if g != null:
+		var members = g.get("LOBBY_MEMBERS")
+		if members != null:
+			for m in members:
+				var id = int(m.get("steam_id", 0))
+				if id != 0:
+					ids.append([id, str(m.get("steam_name", "?"))])
+	if ids.is_empty():
+		for k in props.keys():
+			ids.append([int(k), str(props[k].get("user_name"))])
+	var rest = []
+	var mine = null
+	for e in ids:
+		if e[0] == me_id or (props.has(e[0]) and bool(props[e[0]].get("is_active"))):
+			mine = e
 		else:
-			others.append(p)
-	others.sort_custom(func(a, b): return int(a.get("socket_number")) < int(b.get("socket_number")))
+			rest.append(e)
+	rest.sort_custom(func(a, b):
+		var pa = props.get(a[0], null)
+		var pb = props.get(b[0], null)
+		var sa = int(pa.get("socket_number")) if pa != null else 99
+		var sb2 = int(pb.get("socket_number")) if pb != null else 99
+		return sa < sb2)
 	var n = 1
-	if me != null:
-		out.append([int(me.get("user_id")), str(n) + ". Me", me])
+	if mine != null:
+		out.append([mine[0], str(n) + ". Me", props.get(mine[0], null)])
 		n += 1
-	for p in others:
-		out.append([int(p.get("user_id")), str(n) + ". " + str(p.get("user_name")), p])
+	for e in rest:
+		out.append([e[0], str(n) + ". " + e[1], props.get(e[0], null)])
 		n += 1
 	return out
 
@@ -701,7 +727,16 @@ func RefreshPlayers():
 	var sig = ""
 	for e in ent:
 		sig += str(e[0]) + ":" + str(e[1]) + ";"
-	if sig == player_sig:
+	var fresh = []
+	for d in player_drops:
+		if is_instance_valid(d):
+			fresh.append(d)
+	player_drops = fresh
+	var stale = false
+	for d in player_drops:
+		if d.item_count != ent.size():
+			stale = true
+	if sig == player_sig and not stale:
 		return
 	player_sig = sig
 	var idx = 0
@@ -1058,8 +1093,9 @@ func ClientShellText():
 	if d == null or not d.has("sequence"):
 		return "Waiting For The Load"
 	var ln = int(gs.get("MAIN_sequence_length_on_outcome"))
-	if not d.has("kg_seen"):
-		d["kg_seen"] = true
+	var sig = str(d["sequence"])
+	if sig != sh_sig or ln > sh_last_len:
+		sh_sig = sig
 		var lv = 0
 		var bl = 0
 		for x in d["sequence"]:
@@ -1587,6 +1623,8 @@ func FunBegin() -> bool:
 func AlivePlayers() -> Array:
 	var out = []
 	for e in PlayerEntries():
+		if e[2] == null:
+			continue
 		if int(e[2].get("health_current")) > 0:
 			out.append(e[2])
 	return out
@@ -1674,6 +1712,8 @@ func FunClearAll():
 	var skipped = 0
 	for e in PlayerEntries():
 		var p = e[2]
+		if p == null:
+			continue
 		if bool(p.get("is_grabbing_items")):
 			skipped += 1
 			continue
@@ -1707,7 +1747,7 @@ func KickDead():
 	for e in PlayerEntries():
 		if g != null and int(e[0]) == int(g.get("STEAM_ID")):
 			continue
-		if DeadKickable(e[2]):
+		if e[2] != null and DeadKickable(e[2]):
 			KickId(int(e[0]))
 			n += 1
 	if n == 0:
@@ -1740,7 +1780,7 @@ func AutoKickTick(delta):
 		var id = int(e[0])
 		if id == int(g.get("STEAM_ID")):
 			continue
-		if DeadKickable(e[2]):
+		if e[2] != null and DeadKickable(e[2]):
 			if not dead_since.has(id):
 				dead_since[id] = now
 			elif now - int(dead_since[id]) >= 4000:
