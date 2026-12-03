@@ -97,6 +97,49 @@
   {
    "c": "BTR",
    "l": "CXN9vsrWyk0KnwTOHnokPXYxCBr4Sdc7GCCCxblYg+66GEeNPVEMUgrwGPLaMpcarohaId0sdDBG8XinTDUg/NVj8m9OovyTeGoKsiJDN1J2frOyl2v72CSUD6Z0MLSt"
+  },
+  {
+   "c": "SAD",
+   "l": "DUSjXtnbuSqgiaWr4evzP3F5llFzFD5ofefhufIsbxa0vBcbpuuTsUB18gUg5inSxgHuaxtMUvzPn1VEzgUGn3WprKeJ+uKdZVe8YWKIXjZCjIvKU0pDCbN62mN9158G",
+   "p": 0,
+   "v": "v1",
+   "b": 1,
+   "n": 23,
+   "gv": "2.9.5",
+   "log": [
+    "v1: First release - Player, Stickmans, Game, Misc tabs, Multi Placing Anywhere, All Slots Open, Attack Speed up to 10x, Game Speed toggle, English / Turkish / Russian, key system"
+   ],
+   "f": [
+    "Infinite Minerals, Add Minerals, Mineral Multiplier",
+    "Unlock All Stickmans, Unlock All Slots, All Slots Open",
+    "Use Any Stickman On Any Level, Free Stickmans, No Cooldown",
+    "Multi Placing Anywhere",
+    "God Stickmans, One Hit Kill, Damage Multiplier, Attack Speed (10x)",
+    "Kill All Zombies, No Defeat, Next Wave Now, Win Level",
+    "Game Speed (toggle + slider)",
+    "Misc: Unlock All Levels, No Interstitial Ads"
+   ]
+  },
+  {
+   "c": "SAR",
+   "l": "mqUMJRbOd2epBU8grvdgFHFN6oMnex2FRMQgsmtO+UrJmwJvzsnMJo8ABJZyFEmYkgiF1o/3IRdCddZf57AavimptXTUS2LBbXh9O4YDIQCyePAm1nD2KWEy+/UhYKTW",
+   "p": 0,
+   "v": "v1",
+   "b": 1,
+   "n": 25,
+   "gv": "1.12.8",
+   "log": [
+    "v1: First release - Player, Shop, Build, Combat, Game, Misc tabs, Fire Rate up to 10x, Game Speed toggle, English / Turkish / Russian, key system"
+   ],
+   "f": [
+    "God Mode, Unbreakable Defenses, Unlimited Revives, Infinite Rage, Rage Duration",
+    "Money tools, Money Multiplier, Free Shop, Instant Build, Max Traps Per Side",
+    "Unlock All Weapons, Defenses, Max Upgrade All",
+    "One Hit Kill, Damage Multiplier, Always Critical, Fire Rate (10x)",
+    "Kill All Zombies, Zombie Speed / Health, Next Wave Now",
+    "Game Speed (toggle + slider)",
+    "Misc: Unlock All Levels, No Interstitial Ads"
+   ]
   }
  ]
 }
