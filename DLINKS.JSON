@@ -14,7 +14,21 @@
   },
   {
    "c": "AOS5",
-   "l": "UTyf+A46eMLNjo1qsQ2gF/qL9k5jvc7rHaOZ5Cs9FmI2hbXXIes9173BVjQ5/ks+o/V5rDod45pzd78lR+oexLP5fkbFifu6JgHFo7K7M7a0e1GqROAYIRu9iecyMLrk"
+   "l": "UTyf+A46eMLNjo1qsQ2gF/qL9k5jvc7rHaOZ5Cs9FmI2hbXXIes9173BVjQ5/ks+o/V5rDod45pzd78lR+oexLP5fkbFifu6JgHFo7K7M7a0e1GqROAYIRu9iecyMLrk",
+   "v": "v54",
+   "b": 54,
+   "log": [
+    "v54: Unlock Giant Mode fills the game's own Hulk bar to max, tap the bar to transform (no forced weapon/animation)",
+    "v51: Unlock Giant Mode works like the Hulk bar button, no weapon switch",
+    "v50: Anti Hulk Grab added, Inf Item Box fixed to 9, No Flinch no longer hangs you in the air when grabbed",
+    "v49: Unlock Giant Mode now triggers the Hulk transform",
+    "v48: Giant Mode uses the game's own weapon switch",
+    "v46: Unlock Giant Mode button",
+    "v45: Inf Jump fixed, live Blood Color, Blood Size % and Splash Effect Size % sliders",
+    "v44: Revive Teammates, default theme Red",
+    "v42: Make All Teammates Infected rewritten",
+    "v12: Spawn tab, Blood color, Game speed, Inf jump"
+   ]
   },
   {
    "c": "DTW",
