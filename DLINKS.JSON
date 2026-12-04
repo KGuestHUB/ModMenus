@@ -183,21 +183,22 @@
    "p": 0,
    "v": "v2",
    "b": 2,
-   "n": 29,
+   "n": 40,
    "gv": "1.14.14",
    "f": [
     "God Mode, Infinite Extra Lives, No Stun, Infinite Jump",
-    "Player Speed + Jump Power (toggle + slider)",
+    "Player Speed, Jump Power, Player Size (toggle + slider, up to 500%)",
     "One Hit Kill (enemies, bosses, vases)",
     "Infinite Ammo (99), Always Charged Weapon, No Weapon Cooldown, Kill All Enemies",
+    "Give Weapon (ID or Throwing Knife, Shuriken, Modern Rifle, AK Rifle, Carl Gustav, RPG), Give Item",
     "Add Gold, Gacha Passes, Adventure Tickets, Energy",
     "Enemy Spawner",
     "Game Speed (toggle + slider)",
-    "Unlock All Combat Moves, Stages, Characters, Costumes, Xmas And Spooky Campaigns",
+    "Unlock All Stages, Characters, Costumes, Xmas And Spooky Campaigns",
     "No Ads, Unlock Premium"
    ],
    "log": [
-    "v2: Infinite Jump, Kill All Enemies, Currency, No Weapon Cooldown and Unlock All Combat Moves fixed, One Hit Kill now works on bosses and breakables, Player Speed + Jump Power, Infinite Ammo 99, Always Charged Weapon, Unlock All Stages, Unlock Premium",
+    "v2: Infinite Jump, Kill All Enemies, Currency and No Weapon Cooldown fixed, One Hit Kill works on bosses and breakables, Player Speed / Jump Power / Player Size, Give Weapon / Item, Infinite Ammo 99, Always Charged Weapon, Unlock All Stages, Unlock Premium",
     "v1: First release - Player, Combat, Currency, Spawner, Game, Misc tabs, Unlock All Characters / Costumes, English / Turkish / Russian, key system"
    ]
   }
