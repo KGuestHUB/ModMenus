@@ -154,6 +154,52 @@
     "Game Speed (toggle + slider)",
     "Misc: Unlock All Levels, No Interstitial Ads"
    ]
+  },
+  {
+   "c": "CD",
+   "l": "Ivsx2VKbkQ4OneJv6MCEnonnFUxSQMZVtOkeU2/5uNOEKncjKE1v6HD5h59GWMc/HKzAkU1XWLff0CqZjwadMcxRbFjMLizgWDcXn+lFKCF4OXKRznWgt45U4XYn386R",
+   "p": 0,
+   "v": "v2",
+   "b": 2,
+   "n": 53,
+   "gv": "1.0.0.19",
+   "f": [
+    "Singleplayer: God Mode, Infinite Energy, Skill Points, No Dash Cooldown, Player Size",
+    "Upgrades: Unlock Locked, Max All, Add Any Upgrade",
+    "Combat: Kill All, One Hit Kill, Freeze AI, Attack Speed, Enemy Spawner",
+    "Movement: Infinite Jump, Move Speed, Low Gravity",
+    "Game: Win Level, Unlock All Characters, Game Speed, No Ads, Full Version",
+    "Co-op: Anti-Speedhack, God, Energy, Move / Attack Speed, Infinite Jump, No Dash Cooldown, Unlock All Characters / Emotes",
+    "Co-op Host: Skill Points, Kill All, One Hit Kill, Freeze AI, Spawner, No Friendly Fire, Force Host"
+   ],
+   "log": [
+    "v2: Menu split into Singleplayer and Co-op sections with merged tabs, Infinite Jump, No Dash Cooldown, Player Size (also in Co-op), Unlock All Characters (also Co-op), Co-op Unlock All Emotes, Attack Speed fix, game ads and startup toast removed, smoother Max All Upgrades",
+    "v1: First release - Player, Upgrades, Combat, Game, Misc, Co-op tabs, English / Turkish / Russian"
+   ]
+  },
+  {
+   "c": "DTM",
+   "l": "u5r+98fKtjkb8HRQpSUDaV9nLQd0ZHBk4mmE1cFzk30CbtaU2tPKBrz0UvXyf0RFn7MIrB37UUpiI3M3cjRZVixMrgYOhtoSaJgRiBpvomWG9AJjPmLFcohjrQMsOPvL",
+   "p": 0,
+   "v": "v2",
+   "b": 2,
+   "n": 29,
+   "gv": "1.14.14",
+   "f": [
+    "God Mode, Infinite Extra Lives, No Stun, Infinite Jump",
+    "Player Speed + Jump Power (toggle + slider)",
+    "One Hit Kill (enemies, bosses, vases)",
+    "Infinite Ammo (99), Always Charged Weapon, No Weapon Cooldown, Kill All Enemies",
+    "Add Gold, Gacha Passes, Adventure Tickets, Energy",
+    "Enemy Spawner",
+    "Game Speed (toggle + slider)",
+    "Unlock All Combat Moves, Stages, Characters, Costumes, Xmas And Spooky Campaigns",
+    "No Ads, Unlock Premium"
+   ],
+   "log": [
+    "v2: Infinite Jump, Kill All Enemies, Currency, No Weapon Cooldown and Unlock All Combat Moves fixed, One Hit Kill now works on bosses and breakables, Player Speed + Jump Power, Infinite Ammo 99, Always Charged Weapon, Unlock All Stages, Unlock Premium",
+    "v1: First release - Player, Combat, Currency, Spawner, Game, Misc tabs, Unlock All Characters / Costumes, English / Turkish / Russian, key system"
+   ]
   }
  ]
 }
