@@ -162,19 +162,17 @@
    "p": 0,
    "v": "v2",
    "b": 2,
-   "n": 53,
+   "n": 31,
    "gv": "1.0.0.19",
    "f": [
     "Singleplayer: God Mode, Infinite Energy, Skill Points, No Dash Cooldown, Player Size",
     "Upgrades: Unlock Locked, Max All, Add Any Upgrade",
     "Combat: Kill All, One Hit Kill, Freeze AI, Attack Speed, Enemy Spawner",
     "Movement: Infinite Jump, Move Speed, Low Gravity",
-    "Game: Win Level, Unlock All Characters, Game Speed, No Ads, Full Version",
-    "Co-op: Anti-Speedhack, God, Energy, Move / Attack Speed, Infinite Jump, No Dash Cooldown, Unlock All Characters / Emotes",
-    "Co-op Host: Skill Points, Kill All, One Hit Kill, Freeze AI, Spawner, No Friendly Fire, Force Host"
+    "Game: Win Level, Unlock All Characters, Game Speed, No Ads, Full Version"
    ],
    "log": [
-    "v2: Menu split into Singleplayer and Co-op sections with merged tabs, Infinite Jump, No Dash Cooldown, Player Size (also in Co-op), Unlock All Characters (also Co-op), Co-op Unlock All Emotes, Attack Speed fix, game ads and startup toast removed, smoother Max All Upgrades",
+    "v2: Co-op removed, menu is Singleplayer only with Info under it, Infinite Jump, No Dash Cooldown, Player Size, Unlock All Characters, Attack Speed fix, game ads and startup toast removed, smoother Max All Upgrades",
     "v1: First release - Player, Upgrades, Combat, Game, Misc, Co-op tabs, English / Turkish / Russian"
    ]
   },
