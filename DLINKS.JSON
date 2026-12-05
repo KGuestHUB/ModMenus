@@ -3,15 +3,18 @@
   {
    "c": "RB4",
    "l": "34pUYGg+bHan46EOG739dlxA26SiyVEflpB7kvzKC5eEh5iAyBigSqAbXY3OHhGP+c7wCHJq0rM5OZt5amBp7agKk/QB5yE32x/f5CG3ofG2d7zQv4uEHzs2ls2f42Ve",
-   "p": 0
+   "p": 0,
+   "d": "2026-12-04"
   },
   {
    "c": "DJ",
-   "l": "L8Kw5nj2aLQNMn8+0rc9yJbQovbtZ4V0EOazTJuVl6uvUWajBrkdHc7v435GmpAbrop3IDXyHMXgqlw92ZnlmtnCaquXtoNgucHDW9PUDxpxSg7K1xs1xAfFdS1fy/7f"
+   "l": "L8Kw5nj2aLQNMn8+0rc9yJbQovbtZ4V0EOazTJuVl6uvUWajBrkdHc7v435GmpAbrop3IDXyHMXgqlw92ZnlmtnCaquXtoNgucHDW9PUDxpxSg7K1xs1xAfFdS1fy/7f",
+   "d": "2026-11-25"
   },
   {
    "c": "SIO",
-   "l": "yVNoAJIMCcwhr2sF/stx4O2CU3whoZt3FHTwtVE/zVdWxg1wNCCXjgSgYgrY9SStL/BChh8qKK3UPvjo6rV5QkGXuMwJd8kvziC3SRW8apgp3+hnQ96Las6HzC/n7FBl"
+   "l": "yVNoAJIMCcwhr2sF/stx4O2CU3whoZt3FHTwtVE/zVdWxg1wNCCXjgSgYgrY9SStL/BChh8qKK3UPvjo6rV5QkGXuMwJd8kvziC3SRW8apgp3+hnQ96Las6HzC/n7FBl",
+   "d": "2026-12-03"
   },
   {
    "c": "AOS5",
@@ -29,7 +32,8 @@
     "v44: Revive Teammates, default theme Red",
     "v42: Make All Teammates Infected rewritten",
     "v12: Spawn tab, Blood color, Game speed, Inf jump"
-   ]
+   ],
+   "d": "2026-12-03"
   },
   {
    "c": "DTW",
@@ -87,31 +91,38 @@
     "Co-op Chat Spammer (any name / color)",
     "FPS Boost (low textures, no fog, no shadows)",
     "FPS Limit up to 240"
-   ]
+   ],
+   "d": "2026-12-03"
   },
   {
    "c": "HSE",
-   "l": "7Q2QvVrQsHNLuZE/dCCucvVG77FSmpXBtdoAEv3vvsE+SVmgsT/vmoKSbl1baRUWwxMVa5lEhkLWzKRcsuGDqBR9Rv6QPEAXrKXBW6lWQtzgpkTXt3DolyMXeFmkLvKj"
+   "l": "7Q2QvVrQsHNLuZE/dCCucvVG77FSmpXBtdoAEv3vvsE+SVmgsT/vmoKSbl1baRUWwxMVa5lEhkLWzKRcsuGDqBR9Rv6QPEAXrKXBW6lWQtzgpkTXt3DolyMXeFmkLvKj",
+   "d": "2026-11-26"
   },
   {
    "c": "ETD2",
-   "l": "ckwoJlkSYu/YShIDhkiqKIBM0qAN5L1Ocz7aTje6qbLTWMIvi3muVNjLgLHtWEHA1cAXOTI19IMkgFzmDg0o7V6QaPoKfGVqVjcgTYzHLdI8RBK7FnqY3sMzhgRJ4cGd"
+   "l": "ckwoJlkSYu/YShIDhkiqKIBM0qAN5L1Ocz7aTje6qbLTWMIvi3muVNjLgLHtWEHA1cAXOTI19IMkgFzmDg0o7V6QaPoKfGVqVjcgTYzHLdI8RBK7FnqY3sMzhgRJ4cGd",
+   "d": "2026-11-28"
   },
   {
    "c": "STIO",
-   "l": "Eqa+oEjS0rQ5YAb0BSIyEehSQvHg+/KW6uvyS/NRYI6e0jxm/acQ9IKVUAzGIeubVH5yZziSxaN0tsfv/7Y9th+0d2Hm9yuzZeGFOwfcJgpOCSmQvspurhPY2YMiDPRM"
+   "l": "Eqa+oEjS0rQ5YAb0BSIyEehSQvHg+/KW6uvyS/NRYI6e0jxm/acQ9IKVUAzGIeubVH5yZziSxaN0tsfv/7Y9th+0d2Hm9yuzZeGFOwfcJgpOCSmQvspurhPY2YMiDPRM",
+   "d": "2026-12-03"
   },
   {
    "c": "TR",
-   "l": "0K8QM+OhXh+kBVepFWY03oQaX4rJw0X/FxasmXdqiomkTsn7G6OKbH7XqJojNoWPEM5HZsPFbMWxK36gmQKDyJH5nPsZ4VrM8UGYMGOoubyA95+AIcua4Gbqd7Hip3jz"
+   "l": "0K8QM+OhXh+kBVepFWY03oQaX4rJw0X/FxasmXdqiomkTsn7G6OKbH7XqJojNoWPEM5HZsPFbMWxK36gmQKDyJH5nPsZ4VrM8UGYMGOoubyA95+AIcua4Gbqd7Hip3jz",
+   "d": "2026-11-27"
   },
   {
    "c": "SURV",
-   "l": "U0j33HosMtqt2J+hTAgCcy2h6yGm4rQLxN1KntQbbGlZd6xSplQbhgTw8DQI5r8vOfF8vVbTN6w2UORwmjPNsSQdv4+vj4q1dkIV5oJV8lC/hDQe51LP0UEGbX7OE4t5"
+   "l": "U0j33HosMtqt2J+hTAgCcy2h6yGm4rQLxN1KntQbbGlZd6xSplQbhgTw8DQI5r8vOfF8vVbTN6w2UORwmjPNsSQdv4+vj4q1dkIV5oJV8lC/hDQe51LP0UEGbX7OE4t5",
+   "d": "2026-11-28"
   },
   {
    "c": "BTR",
-   "l": "CXN9vsrWyk0KnwTOHnokPXYxCBr4Sdc7GCCCxblYg+66GEeNPVEMUgrwGPLaMpcarohaId0sdDBG8XinTDUg/NVj8m9OovyTeGoKsiJDN1J2frOyl2v72CSUD6Z0MLSt"
+   "l": "CXN9vsrWyk0KnwTOHnokPXYxCBr4Sdc7GCCCxblYg+66GEeNPVEMUgrwGPLaMpcarohaId0sdDBG8XinTDUg/NVj8m9OovyTeGoKsiJDN1J2frOyl2v72CSUD6Z0MLSt",
+   "d": "2026-12-02"
   },
   {
    "c": "SAD",
@@ -133,7 +144,8 @@
     "Kill All Zombies, No Defeat, Next Wave Now, Win Level",
     "Game Speed (toggle + slider)",
     "Misc: Unlock All Levels, No Interstitial Ads"
-   ]
+   ],
+   "d": "2026-12-03"
   },
   {
    "c": "SAR",
@@ -154,7 +166,8 @@
     "Kill All Zombies, Zombie Speed / Health, Next Wave Now",
     "Game Speed (toggle + slider)",
     "Misc: Unlock All Levels, No Interstitial Ads"
-   ]
+   ],
+   "d": "2026-12-03"
   },
   {
    "c": "CD",
@@ -174,7 +187,8 @@
    "log": [
     "v2: Co-op removed, menu is Singleplayer only with Info under it, Infinite Jump, No Dash Cooldown, Player Size, Unlock All Characters, Attack Speed fix, game ads and startup toast removed, smoother Max All Upgrades",
     "v1: First release - Player, Upgrades, Combat, Game, Misc, Co-op tabs, English / Turkish / Russian"
-   ]
+   ],
+   "d": "2026-12-05"
   },
   {
    "c": "DTM",
@@ -200,7 +214,8 @@
     "v3: Unlock All Skins, Unlock All Stages and Xmas And Spooky Campaigns fixed",
     "v2: Infinite Jump, Kill All Enemies, Currency and No Weapon Cooldown fixed, One Hit Kill works on bosses and breakables, Player Speed / Jump Power / Player Size, Give Weapon / Item, Infinite Ammo 99, Always Charged Weapon, Unlock All Stages, Unlock Premium",
     "v1: First release - Player, Combat, Currency, Spawner, Game, Misc tabs, Unlock All Characters / Costumes, English / Turkish / Russian, key system"
-   ]
+   ],
+   "d": "2026-12-05"
   }
  ]
 }
