@@ -194,8 +194,8 @@
    "c": "DTM",
    "l": "61YbHVeZKyfwKARItxnhOYKo7GoL2fsOs7yEUh+WEND3GfxQmCPYX310ZalUp4dVSYLJR8lMsGNqCrP4Rcn+hkbGvWgkNs/F+gZhADI2kDvkuIWwKbUdSp//S92PIx68",
    "p": 0,
-   "v": "v3",
-   "b": 3,
+   "v": "v4",
+   "b": 4,
    "n": 40,
    "gv": "1.14.14",
    "f": [
@@ -211,6 +211,7 @@
     "No Ads, Unlock Premium"
    ],
    "log": [
+    "v4: Unlock All Stages fixed, Unlock Xmas And Spooky Campaigns now opens both campaigns, Unlock All Stages moved below it",
     "v3: Unlock All Skins, Unlock All Stages and Xmas And Spooky Campaigns fixed",
     "v2: Infinite Jump, Kill All Enemies, Currency and No Weapon Cooldown fixed, One Hit Kill works on bosses and breakables, Player Speed / Jump Power / Player Size, Give Weapon / Item, Infinite Ammo 99, Always Charged Weapon, Unlock All Stages, Unlock Premium",
     "v1: First release - Player, Combat, Currency, Spawner, Game, Misc tabs, Unlock All Characters / Costumes, English / Turkish / Russian, key system"
