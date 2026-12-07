@@ -37,7 +37,7 @@
   },
   {
    "c": "DTW",
-   "l": "mSOaXB6eL+fcRuuEqEj4ACmqiio6DkRKIE11Bq5S4g8xan4vz2hRTtgvnDmBGdYGMKfDvkydJBBqxGWkBKggKXYmQAZctbCuuYJZ4xZ/f2Jj8JbIzrsosV4Kn1vUmGtW",
+   "l": "28l42q1WHFuL+KwevTVN7knd7LQtQ4sHyd+uPm4YatL7B1DhUlZWePeoTw2qZm9BQlh+cjFxIYIfu6NdmdU+4Of77sZ+bhACjiLuE+/wgyUXaeb13bp+umCbP8/N7BzD",
    "v": "v27",
    "b": 27,
    "n": 323,
@@ -192,7 +192,7 @@
   },
   {
    "c": "DTM",
-   "l": "61YbHVeZKyfwKARItxnhOYKo7GoL2fsOs7yEUh+WEND3GfxQmCPYX310ZalUp4dVSYLJR8lMsGNqCrP4Rcn+hkbGvWgkNs/F+gZhADI2kDvkuIWwKbUdSp//S92PIx68",
+   "l": "kmjKB9iv3hGZQwLwwTBRUk5iKpfVvpd7OIgdW1lF3qBni6UvKKgIyZ7Wd6J0G+jvnb3Q0WhNMCa8cB/nddP9w+IjHLH7iAFwCZzQy6qb0W6rv3jaYNzPf/GzcayoCX9T",
    "p": 0,
    "v": "v4",
    "b": 4,
@@ -217,6 +217,10 @@
     "v1: First release - Player, Combat, Currency, Spawner, Game, Misc tabs, Unlock All Characters / Costumes, English / Turkish / Russian, key system"
    ],
    "d": "2026-12-05"
+  },
+  {
+   "c": "SHW",
+   "l": "W5uOTuiZtzSyhPbAgfLMzPXe57C3UCv1x1ZKVvBVk9ypc/KdTJnWbDO0ywxB0qio4vVcWXsmKOJfXnREqYIUlL4nQ/dnYwdnlgbZJlWtN4l5wLuVX+Hrk03b5W5rcNux"
   }
  ]
 }
