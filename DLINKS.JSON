@@ -38,11 +38,16 @@
   {
    "c": "DTW",
    "l": "28l42q1WHFuL+KwevTVN7knd7LQtQ4sHyd+uPm4YatL7B1DhUlZWePeoTw2qZm9BQlh+cjFxIYIfu6NdmdU+4Of77sZ+bhACjiLuE+/wgyUXaeb13bp+umCbP8/N7BzD",
-   "v": "v27",
-   "b": 27,
-   "n": 323,
+   "v": "v34",
+   "b": 34,
+   "n": 326,
    "gv": "0.9.1.2",
    "log": [
+    "v34: Spawn Color applies only briefly after the spawn (no lag, no loop)",
+    "v33: Spawn Color fixed, the spawned Co-op car is painted directly",
+    "v32: Bugatti is back in the Co-op car list",
+    "v31: Co-op car list rebuilt with 24 network cars and correct names, new Spawn Color dropdown (Default, Red, Green, Blue, Yellow, Orange, Purple, Pink, Cyan, White, Black)",
+    "v28-v30: Co-op Anti-Emote, Destroy All Cars, Spawn Coop Formula Car and Chair fixed, wrong Co-op car names fixed, Fly Speed up to 100 (single player + Co-op), Coop Freeze Others moved under Lock Room",
     "v27: Co-op Match Settings tab (Start Match Now, Skip Warmup, End Match, Add 60s Round Time, Freeze Round Time, Freeze Others, Switch Team, Select Player, Kick/Kill Selected, Kick All, Force Host, Lock Room), no host requirement, tried as client too",
     "v27: Explosive Bullets (single player + Co-op), Co-op Player Names tab",
     "v26: Co-op Name / Clan Tag tab, Co-op Freeze Others, Free Food fix, No Wanted fix, FPS resolution control, fall damage and wallbang fixes",
@@ -90,9 +95,11 @@
     "Co-op: Kill All, Anti-Kick, Anti-Freeze",
     "Co-op Chat Spammer (any name / color)",
     "FPS Boost (low textures, no fog, no shadows)",
-    "FPS Limit up to 240"
+    "FPS Limit up to 240",
+    "Co-op Car Spawner (24 cars) + Spawn Color + Destroy All Cars",
+    "Co-op: Anti-Emote"
    ],
-   "d": "2026-12-03"
+   "d": "2026-12-07"
   },
   {
    "c": "HSE",
@@ -220,7 +227,42 @@
   },
   {
    "c": "SHW",
-   "l": "W5uOTuiZtzSyhPbAgfLMzPXe57C3UCv1x1ZKVvBVk9ypc/KdTJnWbDO0ywxB0qio4vVcWXsmKOJfXnREqYIUlL4nQ/dnYwdnlgbZJlWtN4l5wLuVX+Hrk03b5W5rcNux"
+   "l": "W5uOTuiZtzSyhPbAgfLMzPXe57C3UCv1x1ZKVvBVk9ypc/KdTJnWbDO0ywxB0qio4vVcWXsmKOJfXnREqYIUlL4nQ/dnYwdnlgbZJlWtN4l5wLuVX+Hrk03b5W5rcNux",
+   "p": 0,
+   "v": "v11",
+   "b": 11,
+   "n": 17,
+   "gv": "1.0.50",
+   "log": [
+    "v11: Lock All Tools fix, Progress tab order, Instant Cut retry",
+    "v10: Instant Fry added",
+    "v9: Lock All Tools, Game Manager tab, speed up to 500%, bread and man unlock fixed",
+    "v8: Instant Cut Potatoes added, Infinite Ingredients moved up",
+    "v7: Infinite Ingredients crash fixed, Shop tab renamed Shop Manager, Spawn Customer moved to the bottom",
+    "v6: Reset Upgrades added",
+    "v5: Infinite Ingredients added (ported from the PC trainer)",
+    "v4: No Thieves And Beggars added, safer per-frame hook, Set Day guard",
+    "v3: Money Multiplier removed",
+    "v2: Unlock All Tools, Max Upgrades, Set Day, Game Speed, Spawn Customer, Freeze Round Time, Infinite Customer Patience",
+    "v1: First release - Infinite Money, Set Money, No Ads, English / Turkish / Russian, key system"
+   ],
+   "f": [
+    "Infinite Money (up to 999), Set Money",
+    "Infinite Customer Patience",
+    "Freeze Round Time",
+    "Infinite Ingredients",
+    "Instant Cut Potatoes",
+    "Spawn Customer",
+    "No Thieves And Beggars",
+    "Unlock All Tools, Max Upgrades",
+    "Reset Upgrades",
+    "Set Day",
+    "Game Speed (toggle + slider)",
+    "No Ads",
+    "Lock All Tools",
+    "Instant Fry"
+   ],
+   "d": "2026-12-06"
   }
  ]
 }
