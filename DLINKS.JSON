@@ -38,11 +38,12 @@
   {
    "c": "DTW",
    "l": "28l42q1WHFuL+KwevTVN7knd7LQtQ4sHyd+uPm4YatL7B1DhUlZWePeoTw2qZm9BQlh+cjFxIYIfu6NdmdU+4Of77sZ+bhACjiLuE+/wgyUXaeb13bp+umCbP8/N7BzD",
-   "v": "v34",
-   "b": 34,
-   "n": 326,
+   "v": "v39",
+   "b": 39,
+   "n": 331,
    "gv": "0.9.1.2",
    "log": [
+    "v39: Co-op Anti-Ragdoll, Co-op God Mode All (your damage does not count), new Co-op Spinbot tab (spin speed up to 360, Pitch Default/Up/Down)",
     "v34: Spawn Color applies only briefly after the spawn (no lag, no loop)",
     "v33: Spawn Color fixed, the spawned Co-op car is painted directly",
     "v32: Bugatti is back in the Co-op car list",
