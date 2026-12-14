@@ -329,15 +329,32 @@
    "nm": "Hill Climb Racing",
    "col": "#E53935",
    "pk": "com.fingersoft.hillclimb",
-   "p": 1,
-   "gv": "1.74.0",
-   "tr": "~++NdJVwlrEzVc3FDPq0kywwnlh8QkXKokYtSF1taNrAwoE2sCSEnmVjJL/SGfH2F",
-   "en": "~BLvEWaDTxvFQPvxhBr2TAE/WZzA88hP44XzJdqbZzgGiOYa0V2vv72KZfwhpHKDq",
-   "ru": "~s/GL58Xu5bFzUmJfOVHWg8NKg5D7B5Xu3GHwvStj0bnaraSOqVKCdIzzAEAR5qEPAe+ZG9oXv7cb5KgPpZMSHg==",
+   "p": 0,
+   "gv": "1.75.0",
+   "tr": "~K1Iw2wBMCTMrbBbiXWM9l4s7qLITs4um8qnVB22yLcghWL9bvuhkVyiBfxNLyd3xPkfh3zG0sxERhu936VzhdBYHzDUpzVDWhCyP8hnI5ZY=",
+   "en": "~agSHLha+xz76EXYYre7VM4sxntuyLikYC7t1I1rL5oND02EX1w+ac59Jg5bBUe/rQuqMB7QuA35fd/S4ouW1pg==",
+   "ru": "~ECzT68wMI5hdxmxOf0VxS4dLE3qaubfZ5pLcc+YPNf2RZ2uRbZ4bNxYQADRSq8I4ylVBs4daidxYGE/wShxiJqDLjE/sgBI+5vYwGhmq2fM=",
    "f": [
-    "~Ir/I5mtQ7Ah+fyzPxJWSdOyjnVZp2rD7remG2jkZfsUMR4dBKn3AUqsWfY1v+AMk"
+    "~n1yJkDTxBZ4OIpv7VuN71wHSPoJwq+NDeo74GwvvIvvLpkhRPlb4icIuQklqSe97kj2uKsaXBj5bGve6Q60jVA==",
+    "~pyw024KLnL+xJbwKEJ3cLDkpI/uANk1IQnOC66vABZVh0dt7TWtR91ezwpSRaXh6/PxI8i+DOL1CuaEg/EXyUAIAWy4yHNLoZNYw3BRC3dQ=",
+    "~25Gtn1u4X66UoGenyOqMzOqKyQpzatqAcvimGqJHaoTYQB8b64HtuZN0+rEyc36Kd+55PUMmD5z6Pudg0R6gAdpEhmS1sS7Q+zv6dnQyGoQ=",
+    "~pDzVpGlKtHo1G5bMqYNaykeOUGjsBkPrbs9dMv8niSTuUek8omTxU12Mbj9OISf9",
+    "~hLx3sdsKdPcY6Quep190s0QCqZOZcaQeM7ZpyPKHpnlCsbDHud8XsuExRWjFo9IGOIVYIFJeYewA44tbdDq0z0BmacTAew90E4F7+3lDBOM=",
+    "~XXNcp8fMpO+TFJ/48KOHaAC1lpaB/BiO1Mz/EezcxE3gYlEUbv2L85L9sETyOJKmY+wgJBNV8jGfh2mQP5nF0g==",
+    "~OLFfxTfdaImJ1uqX0vbpcESKUcctszA1U47gcybyYQzNbQM2gYgTr2eP/xWd1qE0UwVNfJJzHM9qEVscpLZI7w==",
+    "~HjvJsSOoKAMgr1T/5K/M+tENPpa8ldDUoV/OHLHMSLk=",
+    "~tWqIYe7v93SyKWZ8hvGQKcpT/yjt4vP9851Ctvi1UAD58/v4RIThXllc4h0XKX4T/cD20O6s5eszTWL0Dn4MEw==",
+    "~GvB6BkC2ruIqDUUwINAoWHbIPjW7amNSTen69d/JG+FWXgpm0iCxpzvvd/H7zJs3h1xDcwR9ourNkN9wKIccIQ=="
    ],
-   "img": "Image 18.png"
+   "img": "Image 18.png",
+   "v": "v3",
+   "b": 3,
+   "n": 39,
+   "d": "2026-12-14",
+   "log": [
+    "~SAIyz4ImrwrwoaZ3mH4HljpOpTzeYw7UIKpMTihAFZFD0RIvYJJr6yIttP91TyVp/UGvtNeEMRwCVFo/EIArsv/NwRdL09JEQTxUYFyOeKxmSmUvbNt9y6f7LcZgaK0G"
+   ],
+   "l": "QIBp39MgAy9Vin3qX+IvtrnjpPzgIU0ju9aqX0JZhQl/5wZRkNV3ntDGMPqEcXyRO2vKINdcOc0kQsrAgLqNdBQwIBhuSEN9wfuRfPDbqiWduQgTMMniaOwfO5RWcDui"
   },
   {
    "c": "PBL",
@@ -392,10 +409,10 @@
     "~g8v0727ot39TTO3HIHJlNINYZ9IoTWwnvbVf6RRhUA5Pz2Uc8sqtZjPmB4+7Cru137YBOTlb5AKHG1FFQ/eYpkUyhTjCvp3XJtsHT93wwPU="
    ],
    "img": "Image 21.png",
-   "l": "qgxJ6tCXwiSjpVfwomtjGEM/wUBVca/G4R3rvLzk9s6xz3FLTRjMKwKZUryGTWyefC32a3lpuPYucg4/guNTk8Zb/dFS6QpPSbxCwuwXMs/wU3HIka5wWOROFeaaTeIG",
+   "l": "HBs6YK4JiPdGCShlrpgrcytB9KyGwNqyINbTUewXrtQT51OXVOk2410k09L0VeBF5nqQTcGfwcD6W8XJQDHagD2K+Y4JjGP3cqO/VNo7UEeqay4AtzjqGksrZksfrRA4",
    "v": "v7",
    "b": 7,
-   "n": 66,
+   "n": 72,
    "d": "2026-12-12",
    "log": [
     "~JqNEfhN7+9jXZbt40ow6HC0EKiLcP12fZb1AtFP7DY74C7OHEjn6KN8VXyZI5L8WfL/cniNTlSU0rwosYk9BlLjZePVRoZzrDWQPIKDFz5W2IxfdVODoe9rlOkfQRUgF"
