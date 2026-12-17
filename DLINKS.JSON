@@ -313,15 +313,32 @@
    "nm": "Extreme Car Driving Simulator",
    "col": "#00897B",
    "pk": "com.aim.racing",
-   "p": 1,
+   "p": 0,
    "gv": "7.27.0",
    "tr": "~pBg8ndxwcyvxvStiio7SISKaFfnx+BSA8HIrk2I2QA92VfTdc78upIcgV85cjUy3cNvGShsZdgKMuJBFgcG5Uw==",
    "en": "~V3ICOdF7hfIEAMFx3B7EiLV+sYgqui2eG16k2Vf/3Kmtq4EzI9p16H+A8GuVa0X8lm1p/U1ZWN8VjCVjcLTJeA==",
    "ru": "~TK82P3C3sl0PaoWyF+NBJ6kzpW6Y7vgAqz9XJ4c2Pm5gA/ne17PKEaukh5jJScrZyTmPRsZFzf08BBtJCo79kIootyj3ceQpkHSFFaZou3vtAP/ciZc616BOZS5kB0eB",
    "f": [
-    "~+GVtrMoVDZPaIWH9AzpNnTubcpP35i64XEwrbQVvYuPk3nR1qfVVdTvykcrLrzc+tYiqSddfL+V/EE7MUz7L1A=="
+    "~C1IXL/UdX54I2OHzvhA6ai1Kxh1w9as6qV6UDePNFjQoatT3bcfDfbY73G38VRmQiT62UTsbc3QyjQA+ujdHkyRogoYaxAQKeGanSSgwpr8/PNAfRnSqrr7RYIFi8qnj",
+    "~at7z8hs6wlWVoaRHjI2V1i1l/t++a+nn3vgK2G2s4VASvKGxTBOlbcHiWix/Oyp7",
+    "~qHWCU8LRruhG71Ak7Y7d4JTj8OhcrTyNXtwNbJImRzGzlnzRSFsFWxhMQHD9Zef90N/splgSKMDUJat99J/7sTwgsIYVPVn70Z/DazqQRzEAQh8gQYMUeU7Zv4peze1L",
+    "~OqI5h8zR/OS04bXIYpWJm2AUYBy8aU+m6IcuJBd6OO7CaN9bgFR6QWccpeT/HOtkvw5Hgj2SjA0J0IromhuUaA==",
+    "~o1h7pMBKIXqn+KBVYzzo3I2PGXqoR8gt5zbnHsQEPTknE1fm7xvSAFwQJTWDAvHw7A0yBl6ROf2SYxUxJ2MTzhVBvp/UuWaiLI5iugnHBnQ=",
+    "~JYY6PiAYCSu1h+NVgD0SBtYO0UfZJKPeM6IRS1H+j3fRp4Np0JfMRGjb4XlfXOu4DYcKRi0p9L3IBe9cIX35EA==",
+    "~y83BLHKCyfVO71h5yG3Ajjpdwnu9Cn2lQq2JQ8vVs6mGnrRtg0dvnqVDlNHI+u/o",
+    "~0X/widZ/vp3QLjYnM/TCj/DNnSrwLLm+qBNhoRq30pw24WaHih1Z0YhbDMVaRKyO",
+    "~BpnneMdCGv5M6hrJkRLM1k2Ktl1j2V2Z0MvMOpt0LgQ4h7aoIL1E7Gj9sgbhJu0kRaJ9odKXDFJnwE90hz/9Hiv+8cd9KEveyYir3jUWG3E=",
+    "~3PpmcFL9eRWLIPpN0I/4/X7+25irwtEemFWQzhDsKjqAU+H72GOAs5waqGQLcLw9jBbCe7yyKXZCFnXml3nrGQ=="
    ],
-   "img": "Image 16.png"
+   "img": "Image 16.png",
+   "v": "v1",
+   "b": 1,
+   "n": 42,
+   "d": "2026-12-17",
+   "l": "7IJaMy78+Qxb94MisC2SgO3xVfXsWB57aGfD/nx/yGZcyNHJUBmbRcPF24DZCE5NEA+c9OHq/KA+D/KlqdIZYSEFgg4lq+3cSOgNjRANzbx2pSUvIkWwF44WQhNPRDT+",
+   "log": [
+    "~n5YtshuCkLVy8DzmIksYOPUvMvC9t5gevUqkOAyeDggj7GWYaeXt4fz4gnnw2DpMLZtDPxP5a5lpRQI2sOz/YPlpbNmA4sysSBj/reA4Qa0="
+   ]
   },
   {
    "c": "HCR",
