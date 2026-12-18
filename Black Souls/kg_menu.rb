@@ -180,7 +180,12 @@ module KGMod
       sc.start
       until sc.done?
         f = Graphics.frame_count
+        pk = down?(menu_vk)
         sc.update
+        kd = down?(menu_vk)
+        if kd && !pk && !sc.done? && Graphics.frame_count - f <= 1
+          sc.finish
+        end
         if Graphics.frame_count == f
           Graphics.update
           Input.update
@@ -417,7 +422,7 @@ class Scene_Base
     kg_update_basic
     begin
       KGMod.tick
-      if !KGMod.modal? && (is_a?(Scene_Map) || (Object.const_defined?(:Scene_Battle) && is_a?(Scene_Battle)))
+      if !@kg_main && !KGMod.modal? && (is_a?(Scene_Map) || (Object.const_defined?(:Scene_Battle) && is_a?(Scene_Battle)))
         if KGMod.menu_pressed?
           Sound.play_ok
           KGMod.run_modal(Scene_KGMod)
@@ -442,7 +447,20 @@ class Scene_Map
   end
   alias kg_map_update update
   def update
-    kg_map_update
+    @kg_main = true
+    begin
+      kg_map_update
+    ensure
+      @kg_main = false
+    end
+    begin
+      if KGMod.menu_pressed? && SceneManager.scene == self
+        Sound.play_ok
+        SceneManager.call(Scene_KGMod)
+      end
+    rescue Exception => e
+      KGMod.log(e)
+    end
   end
 end
 
@@ -450,8 +468,14 @@ if Object.const_defined?(:Scene_Battle)
   class Scene_Battle
     alias kg_battle_update update
     def update
-      kg_battle_update
+      @kg_main = true
       begin
+        kg_battle_update
+      ensure
+        @kg_main = false
+      end
+      begin
+        KGMod.run_modal(Scene_KGMod) if KGMod.menu_pressed?
         KGMod.do_win if KGMod.win_pending
       rescue Exception => e
         KGMod.log(e)
