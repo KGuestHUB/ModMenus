@@ -7,7 +7,7 @@ KG Trainer PC 1.28.0: Steam kutuphanelerinde otomatik yol bulma, Open'da otomati
 Tus: Insert (menuden degistirilebilir: Insert, Home, End, Delete, F6, F7, F8)
 Kontrol: Yukari/Asagi sec, Sol/Sag bolum, Enter/Z kullan, Insert/X kapat
 Dil: English / Turkce / Russkiy
-Savas ekraninda da acilir
+Savas, harita ve cutscene/olay beklemelerinde acilir ve kapanir (menu artik her zaman kendi dongusunde calisir, sahne yigininda beklemez)
 Hata kaydi: kg_error.txt (sadece hata olursa)
 Durum: Menu acilisi kullanici tarafindan dogrulandi. Diger tum ozellikler oyunda DENENMEDI; sahte oyun ortaminda (stub) test edildi. Yuzdeler "oyunda calisma ihtimali"dir. KG Trainer WPF entegrasyonu bu ortamda derlenemedi/denenemedi (Core.cs ve patcher derlendi).
 
@@ -49,7 +49,7 @@ Durum: Menu acilisi kullanici tarafindan dogrulandi. Diger tum ozellikler oyunda
 ### Settings
 - Language: English / Turkce / Russkiy. %75
 - Menu Key. %85
-- Menu Color: Default, Blue, Red, Green, Purple, Orange, Dark. %80
+- Menu Color: 16 renk (Default, Blue, Red, Green, Purple, Orange, Dark, Pink, Cyan, Yellow, Teal, Lime, Brown, Indigo, Gray, White). %82
 - Auto Config Save (toggle, varsayilan KAPALI): kapaliyken kg_menu.cfg yazilmaz. %85
 - Hotkeys: Ctrl+1 God, 2 MP, 3 Gold, 4 OHK, 5 No Encounters, 6 Noclip, 7 Fast Walk, 8 Game Speed (sadece oyun penceresi odaktayken). %78
 

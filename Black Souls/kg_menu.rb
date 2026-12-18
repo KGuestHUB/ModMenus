@@ -17,7 +17,16 @@ module KGMod
     ['Green', [-20, 50, -20], [80, 220, 120]],
     ['Purple', [50, -10, 70], [190, 110, 255]],
     ['Orange', [70, 30, -40], [255, 170, 70]],
-    ['Dark', [-70, -70, -70], [160, 160, 160]]
+    ['Dark', [-70, -70, -70], [160, 160, 160]],
+    ['Pink', [60, -30, 20], [255, 120, 190]],
+    ['Cyan', [-40, 30, 60], [80, 230, 255]],
+    ['Yellow', [60, 50, -60], [255, 230, 80]],
+    ['Teal', [-40, 40, 20], [60, 200, 180]],
+    ['Lime', [10, 60, -50], [170, 240, 70]],
+    ['Brown', [40, 10, -30], [190, 130, 80]],
+    ['Indigo', [10, -20, 90], [120, 110, 255]],
+    ['Gray', [-30, -30, -30], [200, 200, 200]],
+    ['White', [50, 50, 50], [255, 255, 255]]
   ]
   LANGS = ['English', 'Türkçe', 'Русский']
   FILE = 'kg_menu.cfg'
@@ -46,6 +55,8 @@ module KGMod
     'Hotkeys (Ctrl + 1-8)' => 'Kısayollar (Ctrl + 1-8)',
     'Default' => 'Varsayılan', 'Blue' => 'Mavi', 'Red' => 'Kırmızı', 'Green' => 'Yeşil',
     'Purple' => 'Mor', 'Orange' => 'Turuncu', 'Dark' => 'Koyu',
+    'Pink' => 'Pembe', 'Cyan' => 'Camgöbeği', 'Yellow' => 'Sarı', 'Teal' => 'Turkuaz', 'Lime' => 'Limon Yeşili',
+    'Brown' => 'Kahverengi', 'Indigo' => 'Çivit', 'Gray' => 'Gri', 'White' => 'Beyaz',
     'ON' => 'AÇIK', 'OFF' => 'KAPALI',
     'Left/Right: section   Enter: use   Close: ' => 'Sol/Sağ: bölüm   Enter: kullan   Kapat: ',
     'Stats increased' => 'Statlar arttı', 'Party leveled up by ' => 'Takım seviye atladı: +',
@@ -89,6 +100,8 @@ module KGMod
     'Hotkeys (Ctrl + 1-8)' => 'Горячие клавиши (Ctrl + 1-8)',
     'Default' => 'По умолчанию', 'Blue' => 'Синий', 'Red' => 'Красный', 'Green' => 'Зелёный',
     'Purple' => 'Фиолетовый', 'Orange' => 'Оранжевый', 'Dark' => 'Тёмный',
+    'Pink' => 'Розовый', 'Cyan' => 'Голубой', 'Yellow' => 'Жёлтый', 'Teal' => 'Бирюзовый', 'Lime' => 'Лаймовый',
+    'Brown' => 'Коричневый', 'Indigo' => 'Индиго', 'Gray' => 'Серый', 'White' => 'Белый',
     'ON' => 'ВКЛ', 'OFF' => 'ВЫКЛ',
     'Left/Right: section   Enter: use   Close: ' => 'Влево/Вправо: раздел   Enter: выбрать   Закрыть: ',
     'Stats increased' => 'Параметры увеличены', 'Party leveled up by ' => 'Уровень повышен: +',
@@ -392,6 +405,12 @@ class Scene_Base
     kg_update_basic
     begin
       KGMod.tick
+      if !KGMod.modal? && (is_a?(Scene_Map) || (Object.const_defined?(:Scene_Battle) && is_a?(Scene_Battle)))
+        if KGMod.menu_pressed?
+          Sound.play_ok
+          KGMod.run_modal(Scene_KGMod)
+        end
+      end
     rescue Exception => e
       KGMod.log(e)
     end
@@ -412,14 +431,6 @@ class Scene_Map
   alias kg_map_update update
   def update
     kg_map_update
-    begin
-      if KGMod.menu_pressed? && SceneManager.scene == self
-        Sound.play_ok
-        SceneManager.call(Scene_KGMod)
-      end
-    rescue Exception => e
-      KGMod.log(e)
-    end
   end
 end
 
@@ -429,7 +440,6 @@ if Object.const_defined?(:Scene_Battle)
     def update
       kg_battle_update
       begin
-        KGMod.run_modal(Scene_KGMod) if KGMod.menu_pressed?
         KGMod.do_win if KGMod.win_pending
       rescue Exception => e
         KGMod.log(e)
