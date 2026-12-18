@@ -332,7 +332,7 @@ module KGMod
 
   def self.kill_enemies
     n = 0
-    return 0 unless $game_party.in_battle
+    return 0 unless battle_scene?
     $game_troop.alive_members.each do |e|
       begin
         e.hp = 0
@@ -345,9 +345,21 @@ module KGMod
     n
   end
 
+  def self.battle_scene?
+    begin
+      return false unless Object.const_defined?(:Scene_Battle)
+      return false unless SceneManager.scene.is_a?(Scene_Battle)
+      return false unless $game_party && $game_party.in_battle
+      return false unless $game_troop && $game_troop.alive_members.size > 0
+      true
+    rescue Exception
+      false
+    end
+  end
+
   def self.do_win
     @win_pending = false
-    return unless $game_party && $game_party.in_battle
+    return unless battle_scene?
     kill_enemies
     BattleManager.process_victory
   end
@@ -757,7 +769,7 @@ class Scene_KGMod < Scene_Base
   end
 
   def in_battle?
-    $game_party && $game_party.in_battle
+    KGMod.battle_scene?
   end
 
   def act(k)
