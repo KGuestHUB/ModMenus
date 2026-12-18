@@ -1,0 +1,63 @@
+# Black Souls - K.G Mod Menu Blueprint (v5)
+
+Oyun: BLACK SOULS (RPG Maker VX Ace, Steam AppID 3755860, Game.rgss3a, RGSS301)
+Tur: Internal (oyunun icinde calisan Ruby scripti)
+Kurulum (bagimsiz paket): 1_INSTALL.bat (Windows'un kendi PowerShell'i + C#; Python, .NET SDK, Java gerekmez). Yedek: Game.rgss3a.kgbak. Kaldirma: 2_UNINSTALL.bat. Yedek yol: 1B_INSTALL_dotnet.bat (sadece .NET 8 SDK varsa)
+KG Trainer PC 1.28.0: Steam kutuphanelerinde otomatik yol bulma, Open'da otomatik patch + oyunu baslatma, Trash/Remove'da orijinal Game.rgss3a geri yuklenir, "Remove mods on exit" acikken cikista geri yuklenir
+Tus: Insert (menuden degistirilebilir: Insert, Home, End, Delete, F6, F7, F8)
+Kontrol: Yukari/Asagi sec, Sol/Sag bolum, Enter/Z kullan, Insert/X kapat
+Dil: English / Turkce / Russkiy
+Savas ekraninda da acilir
+Hata kaydi: kg_error.txt (sadece hata olursa)
+Durum: Menu acilisi kullanici tarafindan dogrulandi. Diger tum ozellikler oyunda DENENMEDI; sahte oyun ortaminda (stub) test edildi. Yuzdeler "oyunda calisma ihtimali"dir. KG Trainer WPF entegrasyonu bu ortamda derlenemedi/denenemedi (Core.cs ve patcher derlendi).
+
+## Ozellikler
+
+### Player
+- God Mode (toggle): HP dusmesi hp= kancasiyla engellenir, olum durumu eklenemez. %90
+- Infinite MP (toggle). %85
+- Level Up Party +1 / +10. %80
+- Max All Stats: tum parametrelere +500, HP/MP full. %75
+- Learn All Skills. %70
+- Remove All States. %85
+
+### Economy
+- Infinite Gold (toggle): 99,999,999'da tutulur, lose_gold da engellenir. %88
+- Set Gold: rakam yazarak (en fazla 99,999,999). %85
+  Not: ekrandaki "Sins" ayri sistemse etkilenmez.
+
+### Items
+- Give Item: kategori, esya, adet (1-99). %85
+- Add 99 All Items / All Weapons and Armor. %80
+- Reset Inventory (onayli): takili ekipman kalir. %85
+
+### Combat
+- One Hit Kill (toggle): isabet %100, kacinma %0, hasar dusman canina esitlenir. Oyunun kendi ozel kacinma/parry sistemi varsa tam calismayabilir. %78
+- No Encounters (toggle): encounter ve encounter_none? kancalari. %82
+- Kill Enemies (In Battle). %80
+- Instant Win. %75
+
+### Movement
+- Noclip (toggle). %85
+- Fast Walk (toggle). %80
+
+### World
+- Game Speed (toggle) + Set Game Speed (1x - 100x, yazarak): Graphics.update atlanarak hizlanir; menu acikken devre disi. Cok yuksek degerde ekran/ses takilabilir. %75
+- Save Anywhere. %80
+- Menu Anywhere. %80
+
+### Settings
+- Language: English / Turkce / Russkiy. %75
+- Menu Key. %85
+- Menu Color: Default, Blue, Red, Green, Purple, Orange, Dark. %80
+- Auto Config Save (toggle, varsayilan KAPALI): kapaliyken kg_menu.cfg yazilmaz. %85
+- Hotkeys: Ctrl+1 God, 2 MP, 3 Gold, 4 OHK, 5 No Encounters, 6 Noclip, 7 Fast Walk, 8 Game Speed (sadece oyun penceresi odaktayken). %78
+
+## Eklenebilecek ozellikler (menude yok)
+- Heal Party (HP/MP full + durumlar). %85
+- Gain EXP (+1000 / +100000). %75
+- Stat editoru (tek tek). %70
+- Switch / Variable editoru. %65
+- Teleport (harita ve koordinat). %60
+- Gold / EXP / Drop carpani. %45-55
+- Encounter rate ayari. %70
