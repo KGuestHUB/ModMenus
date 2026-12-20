@@ -603,8 +603,21 @@ module KGScene
   end
 
   def finish
+    return if @done
     @done = true
     SceneManager.return unless @modal
+  end
+
+  def kg_hold_close
+    d = KGMod.down?(KGMod.menu_vk)
+    if !d
+      @kg_armed = true
+      @kg_hold = 0
+      return false
+    end
+    return false unless @kg_armed
+    @kg_hold = (@kg_hold || 0) + 1
+    @kg_hold >= 30
   end
 
   def push(cls)
@@ -758,6 +771,10 @@ class Scene_KGMod < Scene_Base
     super
     begin
       mp = KGMod.menu_pressed?
+      if kg_hold_close
+        finish
+        return
+      end
       if Input.repeat?(Input::DOWN)
         Sound.play_cursor
         @confirm = false
@@ -781,9 +798,12 @@ class Scene_KGMod < Scene_Base
       elsif mp
         close
       end
+      @kg_errs = 0
     rescue Exception => e
       KGMod.log(e)
       say(KGMod.t('Error: ') + e.message.to_s[0, 60])
+      @kg_errs = (@kg_errs || 0) + 1
+      finish if @kg_errs >= 3
     end
   end
 
@@ -963,7 +983,12 @@ class Scene_KGNumber < Scene_Base
   def update
     super
     begin
-      KGMod.menu_pressed?
+      mp = KGMod.menu_pressed?
+      if mp || kg_hold_close
+        Sound.play_cancel
+        finish
+        return
+      end
       DIGITS.each do |vk, ch|
         if KGMod.edge?(vk, :num)
           @buf = '' if @fresh
@@ -1083,6 +1108,10 @@ class Scene_KGGive < Scene_Base
     super
     begin
       mp = KGMod.menu_pressed?
+      if kg_hold_close
+        finish
+        return
+      end
       n = list.size
       if Input.repeat?(Input::DOWN) && n > 0
         @idx = (@idx + 1) % n

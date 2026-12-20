@@ -5,7 +5,7 @@ Tur: Internal (oyunun icinde calisan Ruby scripti)
 Kurulum (bagimsiz paket): 1_INSTALL.bat (Windows'un kendi PowerShell'i + C#; Python, .NET SDK, Java gerekmez). Yedek: Game.rgss3a.kgbak. Kaldirma: 2_UNINSTALL.bat. Yedek yol: 1B_INSTALL_dotnet.bat (sadece .NET 8 SDK varsa)
 KG Trainer PC 1.28.0: Steam kutuphanelerinde otomatik yol bulma, Open'da otomatik patch + oyunu baslatma, Trash/Remove'da orijinal Game.rgss3a geri yuklenir, "Remove mods on exit" acikken cikista geri yuklenir
 Tus: Insert (menuden degistirilebilir: Insert, Home, End, Delete, F6, F7, F8)
-Kontrol: Yukari/Asagi sec, Sol/Sag bolum, Enter/Z kullan, Insert/X kapat
+Kontrol: Yukari/Asagi sec, Sol/Sag bolum, Enter/Z kullan, Insert/X kapat (Insert'i 0.5 sn basili tutmak her ekranda zorla kapatir; sayi giris ekrani da Insert ile kapanir)
 Dil: English / Turkce / Russkiy
 Savas, harita ve cutscene/olay beklemelerinde acilir ve kapanir (menu artik her zaman kendi dongusunde calisir, sahne yigininda beklemez)
 Hata kaydi: kg_error.txt (sadece hata olursa)
