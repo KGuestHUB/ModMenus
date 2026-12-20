@@ -6,12 +6,12 @@ module KGMod
     :god => false, :mp => false, :ap => false, :gold => false, :ohk => false,
     :noenc => false, :wall => false, :speed => false, :gspeed => false,
     :savea => false, :menua => false, :auto => false,
-    :eap => false, :startap => false, :escape => false, :chant => false,
+    :eap => false, :escape => false, :chant => false,
     :atb => false, :enatb => false, :nosym => false, :dash => false
   }
   CFG = { :lang => 0, :key => 0, :color => 0, :spd => 2,
-          :atbm => 3, :enm => 20, :psize => 0, :mv => 0, :rw => 1 }
-  NUMK = [[:atbm, 1, 20], [:enm, 1, 100], [:psize, 0, 8], [:mv, 0, 10], [:rw, 1, 100]]
+          :atbm => 3, :enm => 20, :psize => 0, :mv => 0 }
+  NUMK = [[:atbm, 1, 20], [:enm, 1, 100], [:psize, 0, 8], [:mv, 0, 10]]
   KEYS = [['Insert', 0x2D], ['Home', 0x24], ['End', 0x23], ['Delete', 0x2E],
           ['F6', 0x75], ['F7', 0x76], ['F8', 0x77]]
   HOT = [[:god, 0x31], [:mp, 0x32], [:gold, 0x33], [:ohk, 0x34],
@@ -87,6 +87,11 @@ module KGMod
     'Only in battle' => 'Sadece savaşta', 'Enemies killed: ' => 'Öldürülen düşman: ',
     'Error: ' => 'Hata: ',
     'Party' => 'Takım',
+    'In Party' => 'Takımda', 'Playing' => 'Oynatılıyor', 'Event is running' => 'Başka bir olay çalışıyor',
+    'Loading...' => 'Yükleniyor...', 'Search' => 'Ara', 'Cutscene' => 'Ara Sahne', 'Play Cutscene' => 'Ara Sahne Oynat',
+    'Up/Down: select  Enter: add' => 'Yukarı/Aşağı: seç  Enter: ekle',
+    'Up/Down: select  Enter: remove' => 'Yukarı/Aşağı: seç  Enter: çıkar',
+    'Type to search   Up/Down: select   Enter: play   Esc: back' => 'Yazarak ara   Yukarı/Aşağı: seç   Enter: oynat   Esc: geri',
     'Heal Party' => 'Takımı İyileştir', 'Give EXP' => 'EXP Ver',
     'Add Party Member' => 'Takıma Üye Ekle', 'Remove Party Member' => 'Takımdan Üye Çıkar',
     'Party Size Limit' => 'Takım Boyutu Sınırı', 'Set Stat (All Members)' => 'Stat Ayarla (Tüm Üyeler)',
@@ -164,6 +169,11 @@ module KGMod
     'Only in battle' => 'Только в бою', 'Enemies killed: ' => 'Убито врагов: ',
     'Error: ' => 'Ошибка: ',
     'Party' => 'Отряд',
+    'In Party' => 'В отряде', 'Playing' => 'Воспроизведение', 'Event is running' => 'Событие уже идёт',
+    'Loading...' => 'Загрузка...', 'Search' => 'Поиск', 'Cutscene' => 'Сцены', 'Play Cutscene' => 'Запуск сцены',
+    'Up/Down: select  Enter: add' => 'Вверх/Вниз: выбор  Enter: добавить',
+    'Up/Down: select  Enter: remove' => 'Вверх/Вниз: выбор  Enter: убрать',
+    'Type to search   Up/Down: select   Enter: play   Esc: back' => 'Введите для поиска   Вверх/Вниз: выбор   Enter: запуск   Esc: назад',
     'Heal Party' => 'Лечить отряд', 'Give EXP' => 'Дать опыт',
     'Add Party Member' => 'Добавить в отряд', 'Remove Party Member' => 'Убрать из отряда',
     'Party Size Limit' => 'Размер отряда', 'Set Stat (All Members)' => 'Задать стат (все)',
@@ -205,6 +215,90 @@ module KGMod
   @ui = 0
   @win_pending = false
   @numreq = :gold
+  @actmode = :add
+  @close_req = false
+  @cuts = nil
+
+  def self.actmode
+    @actmode
+  end
+
+  def self.actmode=(v)
+    @actmode = v
+  end
+
+  def self.close_req
+    @close_req
+  end
+
+  def self.close_req=(v)
+    @close_req = v
+  end
+
+  def self.clean_text(t)
+    x = t.to_s.gsub(/\\[Nn]\[\d+\]/, '[Name]').gsub(/\\[A-Za-z]+\[\d+\]/, '').gsub(/\\[\.\|\!\>\<\^\$\{\}]/, '').gsub(/\\[A-Za-z]/, '')
+    x = x.gsub("\u300C", '').gsub("\u300D", '').strip
+    x
+  end
+
+  def self.cut_list
+    return @cuts if @cuts
+    r = []
+    begin
+      ce = $data_common_events
+      ce.each do |c|
+        next if c.nil?
+        txt = c.list.select { |q| q.code == 401 }
+        next if txt.empty?
+        first = clean_text(txt[0].parameters[0])
+        nm = c.name.to_s
+        lab = 'Common ' + sprintf('%03d', c.id) + ' | ' + (nm.empty? ? '' : nm + ' | ') + first
+        r.push([lab, :ce, c.id, nil])
+      end
+    rescue Exception => e
+      log(e)
+    end
+    begin
+      infos = load_data('Data/MapInfos.rvdata2')
+      infos.keys.sort.each do |mid|
+        begin
+          m = load_data(sprintf('Data/Map%03d.rvdata2', mid))
+        rescue Exception
+          next
+        end
+        mn = m.display_name.to_s
+        mn = infos[mid].name.to_s if mn.empty?
+        m.events.keys.sort.each do |eid|
+          ev = m.events[eid]
+          ev.pages.each_with_index do |pg, pi|
+            txt = pg.list.select { |q| q.code == 401 }
+            next if txt.empty? && pg.list.size < 40
+            next if pg.list.size < 4
+            first = txt.empty? ? '' : clean_text(txt[0].parameters[0])
+            first = clean_text(txt[1].parameters[0]) if first.empty? && txt.size > 1
+            en = ev.name.to_s
+            lab = mn + ' | ' + en + ' #' + eid.to_s + ' p' + (pi + 1).to_s + ' | ' + first
+            r.push([lab, :ev, eid, pg.list])
+          end
+        end
+      end
+    rescue Exception => e
+      log(e)
+    end
+    @cuts = r
+  end
+
+  def self.play_cut(it)
+    return t('Only on map') unless map_ready?
+    if it[1] == :ce
+      $game_temp.reserve_common_event(it[2])
+      return t('Playing')
+    end
+    ip = $game_map.interpreter
+    return t('Event is running') if ip.running?
+    ip.setup(it[3], 0)
+    t('Playing')
+  end
 
   def self.numreq
     @numreq
@@ -242,43 +336,27 @@ module KGMod
     @modal > 0
   end
 
-  def self.trace(t)
-    begin
-      File.open('kg_trace.txt', 'a') { |f| f.puts(t) }
-    rescue Exception
-    end
-  end
-
   def self.run_modal(cls)
     sc = cls.new
     sc.modal = true
     @modal += 1
     n = 0
     begin
-      begin
-        File.open('kg_trace.txt', 'w') { |f| f.puts('open ' + cls.to_s + ' scene=' + SceneManager.scene.class.to_s) }
-      rescue Exception
-      end
       sc.start
-      trace('started')
       until sc.done?
         f = Graphics.frame_count
         pk = down?(menu_vk)
         n += 1
-        trace('pre ' + n.to_s + ' fc=' + f.to_s) if n <= 12
         sc.update
-        trace('post ' + n.to_s + ' fc=' + Graphics.frame_count.to_s) if n <= 12
         kd = down?(menu_vk)
         if kd && !pk && !sc.done? && Graphics.frame_count - f <= 1
           sc.finish
         end
         if Graphics.frame_count == f
-          trace('gfx ' + n.to_s) if n <= 12
           Graphics.update
           Input.update
         end
       end
-      trace('done after ' + n.to_s)
     ensure
       begin
         sc.terminate
@@ -286,7 +364,6 @@ module KGMod
         log(e)
       end
       @modal -= 1
-      trace('closed')
     end
   end
 
@@ -493,22 +570,17 @@ module KGMod
     :speed => ['Set Game Speed', [['Speed', MAX_SPEED, 1]]],
     :sins => ['Set Sins', [['Sins', 99999999, 0]]],
     :exp => ['Give EXP', [['EXP', 99999999, 0]]],
-    :addactor => ['Add Party Member', [['Actor ID', 999, 1]]],
-    :delactor => ['Remove Party Member', [['Actor ID', 999, 1]]],
     :psize => ['Party Size Limit', [['Size (0 = Default)', 8, 0]]],
     :setstat => ['Set Stat (All Members)', [['Stat ID', 7, 0], ['Value', 999999, 0]]],
     :atbm => ['ATB Speed Multiplier', [['Multiplier', 20, 1]]],
     :enm => ['Enemy ATB Speed %', [['Percent', 100, 1]]],
-    :rw => ['Reward Multiplier', [['Multiplier (1 = Default)', 100, 1]]],
     :mv => ['Move Speed Bonus', [['Bonus (0 = Default)', 10, 0]]],
-    :tp => ['Teleport To Map', [['Map ID', 999, 1], ['X', 999, 0], ['Y', 999, 0]]],
-    :setvar => ['Set Variable', [['Variable ID', 5000, 1], ['Value', 99999999, 0]]],
-    :setsw => ['Set Switch', [['Switch ID', 5000, 1], ['Value (0 Off, 1 On)', 1, 0]]]
+    :tp => ['Teleport To Map', [['Map ID', 999, 1], ['X', 999, 0], ['Y', 999, 0]]]
   }
   NUMACT = { :setgold => :gold, :setspeed => :speed, :setsins => :sins, :exp => :exp,
-             :addactor => :addactor, :delactor => :delactor, :psize => :psize,
-             :setstat => :setstat, :setatb => :atbm, :setenatb => :enm, :reward => :rw,
-             :setmv => :mv, :tp => :tp, :setvar => :setvar, :setsw => :setsw }
+             :psize => :psize,
+             :setstat => :setstat, :setatb => :atbm, :setenatb => :enm,
+             :setmv => :mv, :tp => :tp }
   SINS_VAR = 38
   STAT_NAMES = ['Max HP', 'Max MP', 'Attack', 'Defense', 'Magic', 'Magic Def', 'Agility', 'Luck']
 
@@ -520,7 +592,6 @@ module KGMod
       when :sins then return $game_variables[SINS_VAR].to_i
       when :atbm then return CFG[:atbm]
       when :enm then return CFG[:enm]
-      when :rw then return CFG[:rw]
       when :mv then return CFG[:mv]
       when :psize then return CFG[:psize]
       when :tp
@@ -531,10 +602,6 @@ module KGMod
         return 0 if fi == 0
         a = $game_party.members[0]
         return a ? a.param(vals[0]) : 0
-      when :setvar
-        return fi == 1 ? $game_variables[vals[0]].to_i : 1
-      when :setsw
-        return fi == 1 ? ($game_switches[vals[0]] ? 1 : 0) : 1
       end
     rescue Exception
     end
@@ -544,15 +611,8 @@ module KGMod
   def self.num_preview(kind, fi, n)
     begin
       case kind
-      when :addactor, :delactor
-        a = $data_actors[n]
-        return a ? a.name.to_s : ''
       when :setstat
         return fi == 0 && n >= 0 && n < 8 ? t(STAT_NAMES[n]) : ''
-      when :setvar
-        return fi == 0 ? $game_variables[n].to_s : ''
-      when :setsw
-        return fi == 0 ? t($game_switches[n] ? 'ON' : 'OFF') : ''
       end
     rescue Exception
     end
@@ -574,19 +634,6 @@ module KGMod
     when :exp
       $game_party.members.each { |a| a.gain_exp(v[0]) }
       return t('EXP given: ') + v[0].to_s
-    when :addactor
-      a = $data_actors[v[0]]
-      return t('Invalid ID') unless a
-      $game_party.add_actor(v[0])
-      $game_player.refresh if $game_player
-      return t('Added: ') + a.name.to_s
-    when :delactor
-      a = $data_actors[v[0]]
-      return t('Invalid ID') unless a
-      return t('Party needs 1 member') if $game_party.members.size <= 1
-      $game_party.remove_actor(v[0])
-      $game_player.refresh if $game_player
-      return t('Removed: ') + a.name.to_s
     when :setstat
       $game_party.members.each do |a|
         cur = a.param(v[0])
@@ -605,12 +652,6 @@ module KGMod
       return t('Map not found') unless ok
       $game_player.reserve_transfer(v[0], v[1], v[2], 2)
       return t('Teleporting')
-    when :setvar
-      $game_variables[v[0]] = v[1]
-      return t('Variable set')
-    when :setsw
-      $game_switches[v[0]] = (v[1] == 1)
-      return t('Switch set')
     else
       CFG[kind] = v[0]
       save
@@ -653,22 +694,6 @@ module KGMod
       end
     end
     true
-  end
-
-  def self.enemy_hp1
-    return 0 unless battle_scene?
-    n = 0
-    $game_troop.alive_members.each do |e|
-      begin
-        if e.hp > 1
-          e.hp = 1
-          n += 1
-        end
-      rescue Exception => ex
-        log(ex)
-      end
-    end
-    n
   end
 
   def self.lock_enemy_ap
@@ -1000,30 +1025,29 @@ end
 class Window_KGMod < Window_Base
   LH = 24
   SECTIONS = [
-    ['Player', [[:god, 'God Mode'], [:mp, 'Infinite MP'], [:ap, 'Infinite AP'], [:lvup, 'Level Up Party (+1)'],
-                [:lvup10, 'Level Up Party (+10)'], [:stats, 'Max All Stats'],
-                [:skills, 'Learn All Skills'], [:states, 'Remove All States']]],
-    ['Party', [[:heal, 'Heal Party'], [:exp, 'Give EXP'], [:addactor, 'Add Party Member'],
+    ['Player', [[:god, 'God Mode'], [:mp, 'Infinite MP'], [:ap, 'Infinite AP'],
+                [:stats, 'Max All Stats'], [:skills, 'Learn All Skills'], [:states, 'Remove All States']]],
+    ['Party', [[:heal, 'Heal Party'], [:lvup, 'Level Up Party (+1)'], [:lvup10, 'Level Up Party (+10)'],
+               [:exp, 'Give EXP'], [:addactor, 'Add Party Member'],
                [:delactor, 'Remove Party Member'], [:psize, 'Party Size Limit'],
                [:setstat, 'Set Stat (All Members)']]],
     ['Economy', [[:gold, 'Infinite Gold'], [:setgold, 'Set Gold'], [:setsins, 'Set Sins']]],
     ['Items', [[:give, 'Give Item'], [:items, 'Add 99 All Items'],
-               [:equips, 'Add 99 All Weapons/Armor'], [:keys, 'Give All Key Items'],
-               [:candy, 'Add 99 Candy'], [:synth, 'Cheap Synthesis'], [:reset, 'Reset Inventory']]],
+               [:equips, 'Add 99 All Weapons/Armor'], [:candy, 'Add 99 Candy'],
+               [:keys, 'Give All Key Items'], [:synth, 'Cheap Synthesis'], [:reset, 'Reset Inventory']]],
     ['Combat', [[:ohk, 'One Hit Kill'], [:noenc, 'No Encounters'],
                 [:kill, 'Kill Enemies (In Battle)'], [:win, 'Instant Win'],
-                [:hp1, 'Enemies HP To 1'], [:eap, 'Enemy AP Lock'], [:startap, 'Full AP At Battle Start'],
+                [:eap, 'Enemy AP Lock'],
                 [:escape, 'Always Escape'], [:chant, 'Instant Chant'],
                 [:atb, 'ATB Speed Boost'], [:setatb, 'ATB Speed Multiplier'],
-                [:enatb, 'Slow Enemy ATB'], [:setenatb, 'Enemy ATB Speed %'],
-                [:reward, 'Reward Multiplier']]],
+                [:enatb, 'Slow Enemy ATB'], [:setenatb, 'Enemy ATB Speed %']]],
     ['Movement', [[:wall, 'Noclip (Walk Through Walls)'], [:speed, 'Fast Walk'],
                   [:dash, 'Always Dash'], [:setmv, 'Move Speed Bonus'],
                   [:nosym, 'Ignore Enemy Symbols'], [:tp, 'Teleport To Map'],
                   [:savepos, 'Save Position'], [:gopos, 'Load Position']]],
     ['World', [[:gspeed, 'Game Speed'], [:setspeed, 'Set Game Speed'],
-               [:savea, 'Save Anywhere'], [:menua, 'Menu Anywhere'],
-               [:setvar, 'Set Variable'], [:setsw, 'Set Switch']]],
+               [:savea, 'Save Anywhere'], [:menua, 'Menu Anywhere']]],
+    ['Cutscene', [[:cutscene, 'Play Cutscene']]],
     ['Settings', [[:lang, 'Language'], [:key, 'Menu Key'], [:color, 'Menu Color'],
                   [:auto, 'Auto Config Save'], [:hot, 'Hotkeys (Ctrl + 1-8)']]]
   ]
@@ -1080,8 +1104,6 @@ class Window_KGMod < Window_Base
       t + ': ' + KGMod::CFG[:atbm].to_s + 'x'
     elsif sym == :setenatb
       t + ': ' + KGMod::CFG[:enm].to_s + '%'
-    elsif sym == :reward
-      t + ': ' + KGMod::CFG[:rw].to_s + 'x'
     elsif sym == :setmv
       t + ': ' + KGMod::CFG[:mv].to_s
     elsif sym == :psize
@@ -1094,7 +1116,7 @@ class Window_KGMod < Window_Base
   def refresh
     contents.clear
     cw = contents.width / SECTIONS.size
-    contents.font.size = SECTIONS.size > 7 ? 14 : 16
+    contents.font.size = SECTIONS.size > 8 ? 13 : (SECTIONS.size > 7 ? 14 : 16)
     SECTIONS.each_with_index do |sc, i|
       if i == @sec
         contents.fill_rect(i * cw + 2, 0, cw - 4, LH, KGMod.hl)
@@ -1163,6 +1185,11 @@ class Scene_KGMod < Scene_Base
     super
     begin
       mp = KGMod.menu_pressed?
+      if KGMod.close_req
+        KGMod.close_req = false
+        finish
+        return
+      end
       if kg_hold_close
         finish
         return
@@ -1230,6 +1257,21 @@ class Scene_KGMod < Scene_Base
       return
     end
     case k
+    when :addactor
+      KGMod.actmode = :add
+      push(Scene_KGActor)
+      refresh_note
+    when :delactor
+      KGMod.actmode = :del
+      push(Scene_KGActor)
+      refresh_note
+    when :cutscene
+      if in_battle?
+        say(KGMod.t('Only on map'))
+      else
+        push(Scene_KGCut)
+        refresh_note
+      end
     when :heal
       KGMod.heal_party
       say(KGMod.t('Party healed'))
@@ -1239,13 +1281,6 @@ class Scene_KGMod < Scene_Base
       say(KGMod.give_candy ? KGMod.t('Candy added') : KGMod.t('Not found'))
     when :synth
       say(KGMod.cheap_synth ? KGMod.t('Synthesis made cheap') : KGMod.t('Not found'))
-    when :hp1
-      if in_battle?
-        KGMod.enemy_hp1
-        say(KGMod.t('Enemy HP set to 1'))
-      else
-        say(KGMod.t('Only in battle'))
-      end
     when :savepos
       if KGMod.save_pos
         say(KGMod.t('Position saved'))
@@ -1470,6 +1505,272 @@ class Scene_KGNumber < Scene_Base
   end
 end
 
+class Scene_KGActor < Scene_Base
+  include KGScene
+  LH = 22
+
+  def start
+    super
+    KGMod.ui_enter
+    kg_background
+    @mode = KGMod.actmode
+    @idx = 0
+    @top = 0
+    @msg = Window_Base.new(0, 0, Graphics.width, 56)
+    @msg.create_contents
+    h = [Graphics.height - 64, 300].min
+    @rows = (h - 32) / LH
+    @win = Window_Base.new(0, 60, Graphics.width, h)
+    @win.create_contents
+    KGMod.tint(@msg)
+    KGMod.tint(@win)
+    build
+    say(KGMod.t(@mode == :add ? 'Up/Down: select  Enter: add' : 'Up/Down: select  Enter: remove'))
+    draw
+  end
+
+  def terminate
+    super
+    KGMod.ui_leave
+    @bg.dispose if @bg
+    @win.dispose if @win
+    @msg.dispose if @msg
+  end
+
+  def build
+    if @mode == :add
+      @list = $data_actors.select { |a| !a.nil? && !a.name.nil? && !a.name.empty? }
+    else
+      @list = $game_party.members.map { |m| $data_actors[m.id] }.compact
+    end
+    @idx = @list.size - 1 if @idx >= @list.size
+    @idx = 0 if @idx < 0
+  end
+
+  def say(t)
+    @msg.contents.clear
+    @msg.contents.font.size = 14
+    @msg.contents.draw_text(4, 0, @msg.contents.width - 8, 24, t)
+  end
+
+  def draw
+    c = @win.contents
+    c.clear
+    c.font.size = 18
+    @list.each_with_index do |a, i|
+      next if i < @top || i >= @top + @rows
+      y = (i - @top) * LH
+      if i == @idx
+        c.fill_rect(0, y, c.width, LH, Color.new(255, 255, 255, 70))
+      end
+      c.draw_text(6, y, c.width - 90, LH, a.id.to_s + '  ' + a.name.to_s)
+      if @mode == :add && $game_party.members.any? { |m| m.id == a.id }
+        c.draw_text(0, y, c.width - 6, LH, KGMod.t('In Party'), 2)
+      end
+    end
+  end
+
+  def fix_scroll
+    @top = @idx if @idx < @top
+    @top = @idx - @rows + 1 if @idx >= @top + @rows
+    @top = 0 if @top < 0
+  end
+
+  def update
+    super
+    begin
+      mp = KGMod.menu_pressed?
+      if kg_hold_close
+        finish
+        return
+      end
+      n = @list.size
+      if Input.repeat?(Input::DOWN) && n > 0
+        @idx = (@idx + 1) % n
+        fix_scroll
+        draw
+      elsif Input.repeat?(Input::UP) && n > 0
+        @idx = (@idx - 1) % n
+        fix_scroll
+        draw
+      elsif Input.trigger?(Input::C)
+        if n > 0
+          a = @list[@idx]
+          if @mode == :add
+            $game_party.add_actor(a.id)
+            say(KGMod.t('Added: ') + a.name.to_s)
+          elsif $game_party.members.size <= 1
+            say(KGMod.t('Party needs 1 member'))
+          else
+            $game_party.remove_actor(a.id)
+            say(KGMod.t('Removed: ') + a.name.to_s)
+          end
+          $game_player.refresh if $game_player
+          Sound.play_ok
+          build
+          fix_scroll
+          draw
+        end
+      elsif Input.trigger?(Input::B) || mp
+        Sound.play_cancel
+        finish
+      end
+    rescue Exception => e
+      KGMod.log(e)
+      finish
+    end
+  end
+end
+
+class Scene_KGCut < Scene_Base
+  include KGScene
+  LH = 22
+  KEYS = (0x30..0x39).to_a + (0x41..0x5A).to_a + [0x20, 0xBD, 0xBE, 0xBC]
+  CH = { 0x20 => ' ', 0xBD => '-', 0xBE => '.', 0xBC => ',' }
+
+  def start
+    super
+    KGMod.ui_enter
+    kg_background
+    @idx = 0
+    @top = 0
+    @q = ''
+    @msg = Window_Base.new(0, 0, Graphics.width, 56)
+    @msg.create_contents
+    h = [Graphics.height - 64, 320].min
+    @rows = (h - 32) / LH - 1
+    @win = Window_Base.new(0, 60, Graphics.width, h)
+    @win.create_contents
+    KGMod.tint(@msg)
+    KGMod.tint(@win)
+    say(KGMod.t('Loading...'))
+    Graphics.update
+    @all = KGMod.cut_list
+    KEYS.each { |k| KGMod.edge?(k, :cut) }
+    KGMod.edge?(0x0D, :cut)
+    KGMod.edge?(0x1B, :cut)
+    KGMod.edge?(0x08, :cut)
+    filter
+    say(KGMod.t('Type to search   Up/Down: select   Enter: play   Esc: back'))
+    draw
+  end
+
+  def terminate
+    super
+    KGMod.ui_leave
+    @bg.dispose if @bg
+    @win.dispose if @win
+    @msg.dispose if @msg
+  end
+
+  def say(t)
+    @msg.contents.clear
+    @msg.contents.font.size = 14
+    @msg.contents.draw_text(4, 0, @msg.contents.width - 8, 24, t)
+  end
+
+  def filter
+    q = @q.downcase
+    if q.empty?
+      @list = @all
+    else
+      ws = q.split(' ')
+      @list = @all.select do |it|
+        l = it[0].downcase
+        ws.all? { |w| l.include?(w) }
+      end
+    end
+    @idx = 0
+    @top = 0
+  end
+
+  def draw
+    c = @win.contents
+    c.clear
+    c.font.size = 18
+    c.fill_rect(0, 0, c.width, LH, Color.new(0, 0, 0, 110))
+    c.draw_text(6, 0, c.width - 90, LH, KGMod.t('Search') + ': ' + @q + '_')
+    c.draw_text(0, 0, c.width - 6, LH, @list.size.to_s + '/' + @all.size.to_s, 2)
+    c.font.size = 16
+    @list.each_with_index do |it, i|
+      next if i < @top || i >= @top + @rows
+      y = (i - @top + 1) * LH
+      if i == @idx
+        c.fill_rect(0, y, c.width, LH, Color.new(255, 255, 255, 70))
+      end
+      c.draw_text(6, y, c.width - 12, LH, it[0])
+    end
+  end
+
+  def fix_scroll
+    @top = @idx if @idx < @top
+    @top = @idx - @rows + 1 if @idx >= @top + @rows
+    @top = 0 if @top < 0
+  end
+
+  def update
+    super
+    begin
+      mp = KGMod.menu_pressed?
+      if kg_hold_close
+        finish
+        return
+      end
+      changed = false
+      KEYS.each do |vk|
+        if KGMod.edge?(vk, :cut)
+          ch = CH[vk] ? CH[vk] : vk.chr.downcase
+          @q = @q + ch if @q.size < 40
+          changed = true
+        end
+      end
+      if KGMod.edge?(0x08, :cut) && @q.size > 0
+        @q = @q[0, @q.size - 1]
+        changed = true
+      end
+      if changed
+        filter
+        draw
+        return
+      end
+      n = @list.size
+      if Input.repeat?(Input::DOWN) && n > 0
+        @idx = (@idx + 1) % n
+        fix_scroll
+        draw
+      elsif Input.repeat?(Input::UP) && n > 0
+        @idx = (@idx - 1) % n
+        fix_scroll
+        draw
+      elsif Input.repeat?(Input::RIGHT) && n > 0
+        @idx = [@idx + 10, n - 1].min
+        fix_scroll
+        draw
+      elsif Input.repeat?(Input::LEFT) && n > 0
+        @idx = [@idx - 10, 0].max
+        fix_scroll
+        draw
+      elsif KGMod.edge?(0x0D, :cut)
+        if n > 0
+          r = KGMod.play_cut(@list[@idx])
+          if r == KGMod.t('Playing')
+            KGMod.close_req = true
+            finish
+          else
+            say(r)
+          end
+        end
+      elsif KGMod.edge?(0x1B, :cut) || mp
+        Sound.play_cancel
+        finish
+      end
+    rescue Exception => e
+      KGMod.log(e)
+      finish
+    end
+  end
+end
+
 class Scene_KGGive < Scene_Base
   include KGScene
   LH = 22
@@ -1627,50 +1928,12 @@ if Object.const_defined?(:ATB)
 end
 
 class << BattleManager
-  if method_defined?(:make_battlers_ap)
-    alias kg_make_battlers_ap make_battlers_ap
-    def make_battlers_ap
-      kg_make_battlers_ap
-      begin
-        if KGMod::OPT[:startap] && Object.const_defined?(:ATB)
-          $game_party.members.each { |m| m.ap = ATB::MAX_AP }
-        end
-      rescue Exception
-      end
-    end
-  end
   if method_defined?(:make_escape_ratio)
     alias kg_make_escape_ratio make_escape_ratio
     def make_escape_ratio
       kg_make_escape_ratio
       @escape_ratio = 1.0 if KGMod::OPT[:escape]
     end
-  end
-end
-
-class Game_Troop < Game_Unit
-  alias kg_exp_total exp_total
-  def exp_total
-    r = kg_exp_total
-    m = KGMod::CFG[:rw]
-    m > 1 ? r * m : r
-  end
-  alias kg_gold_total gold_total
-  def gold_total
-    r = kg_gold_total
-    m = KGMod::CFG[:rw]
-    m > 1 ? r * m : r
-  end
-  alias kg_make_drop_items make_drop_items
-  def make_drop_items
-    r = kg_make_drop_items
-    m = KGMod::CFG[:rw]
-    if m > 1
-      all = []
-      m.times { all += r }
-      return all
-    end
-    r
   end
 end
 
