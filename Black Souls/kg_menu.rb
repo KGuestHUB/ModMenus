@@ -182,68 +182,51 @@ module KGMod
     @modal > 0
   end
 
-  class KGForce < Exception
-  end
-
-  def self.start_dog
-    return if @dog
-    @beat = Time.now.to_f
-    @forced = false
-    @dog = Thread.new do
-      held = 0
-      loop do
-        begin
-          sleep 0.1
-          if @modal > 0 && down?(menu_vk)
-            held += 1
-          else
-            held = 0
-          end
-          if held >= 20
-            held = 0
-            if @modal > 0 && Time.now.to_f - @beat > 0.8
-              @forced = true
-              Thread.main.raise(KGForce, 'watchdog')
-            end
-          end
-        rescue Exception
-        end
-      end
+  def self.trace(t)
+    begin
+      File.open('kg_trace.txt', 'a') { |f| f.puts(t) }
+    rescue Exception
     end
   end
 
   def self.run_modal(cls)
-    start_dog
     sc = cls.new
     sc.modal = true
     @modal += 1
-    @forced = false
+    n = 0
     begin
+      begin
+        File.open('kg_trace.txt', 'w') { |f| f.puts('open ' + cls.to_s + ' scene=' + SceneManager.scene.class.to_s) }
+      rescue Exception
+      end
       sc.start
-      until sc.done? || @forced
-        @beat = Time.now.to_f
+      trace('started')
+      until sc.done?
         f = Graphics.frame_count
         pk = down?(menu_vk)
+        n += 1
+        trace('pre ' + n.to_s + ' fc=' + f.to_s) if n <= 12
         sc.update
+        trace('post ' + n.to_s + ' fc=' + Graphics.frame_count.to_s) if n <= 12
         kd = down?(menu_vk)
         if kd && !pk && !sc.done? && Graphics.frame_count - f <= 1
           sc.finish
         end
         if Graphics.frame_count == f
+          trace('gfx ' + n.to_s) if n <= 12
           Graphics.update
           Input.update
         end
       end
-    rescue KGForce
-      log(RuntimeError.new('watchdog forced close'))
+      trace('done after ' + n.to_s)
     ensure
-      @forced = false
       begin
         sc.terminate
       rescue Exception => e
         log(e)
       end
       @modal -= 1
+      trace('closed')
     end
   end
 

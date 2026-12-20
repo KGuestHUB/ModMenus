@@ -5,10 +5,10 @@ Tur: Internal (oyunun icinde calisan Ruby scripti)
 Kurulum (bagimsiz paket): 1_INSTALL.bat (Windows'un kendi PowerShell'i + C#; Python, .NET SDK, Java gerekmez). Yedek: Game.rgss3a.kgbak. Kaldirma: 2_UNINSTALL.bat (yedegi geri yukler, yedek yoksa veya yedek de yamaliysa Game.rgss3a icinden KG Mod Menu scriptini siler). Yedek yol: 1B_INSTALL_dotnet.bat (sadece .NET 8 SDK varsa)
 KG Trainer PC 1.28.0: Steam kutuphanelerinde otomatik yol bulma, Open'da otomatik patch + oyunu baslatma, Trash/Remove'da orijinal Game.rgss3a geri yuklenir, "Remove mods on exit" acikken cikista geri yuklenir
 Tus: Insert (menuden degistirilebilir: Insert, Home, End, Delete, F6, F7, F8)
-Kontrol: Yukari/Asagi sec, Sol/Sag bolum, Enter/Z kullan, Insert/X kapat (Insert'i 0.5 sn basili tutmak her ekranda zorla kapatir; menu dongusu donsa bile bekci thread Insert 2 sn basili tutulunca menuyu zorla kapatir (kg_error.txt'ye 'watchdog forced close' yazar); sayi giris ekrani da Insert ile kapanir)
+Kontrol: Yukari/Asagi sec, Sol/Sag bolum, Enter/Z kullan, Insert/X kapat (Insert'i 0.5 sn basili tutmak her ekranda zorla kapatir; (bekci thread kaldirildi, savasta donmayi artiriyor olabilir); sayi giris ekrani da Insert ile kapanir)
 Dil: English / Turkce / Russkiy
 Savas, harita ve cutscene/olay beklemelerinde acilir ve kapanir (menu artik her zaman kendi dongusunde calisir, sahne yigininda beklemez). Savasta menu savas baslangic mesajinda (Appeared) acilmaz, savas ana dongusune gecince acilir (baslangic mesajinda acilinca donuyordu). Script iki kez yuklenirse ikinci yukleme yok sayilir.
-Hata kaydi: kg_error.txt (sadece hata olursa)
+Hata kaydi: kg_error.txt (sadece hata olursa, oyun klasorunde Game.exe'nin yaninda). Gecici teshis: kg_trace.txt (menu her acildiginda ilk adimlari yazar; savasta donma sebebi bulununca kaldirilacak)
 Durum: Menu acilisi kullanici tarafindan dogrulandi. Diger tum ozellikler oyunda DENENMEDI; sahte oyun ortaminda (stub) test edildi. Yuzdeler "oyunda calisma ihtimali"dir. KG Trainer WPF entegrasyonu bu ortamda derlenemedi/denenemedi (Core.cs ve patcher derlendi).
 
 ## Ozellikler
