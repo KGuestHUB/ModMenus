@@ -88,7 +88,7 @@ module KGMod
     'Error: ' => 'Hata: ',
     'Party' => 'Takım',
     'In Party' => 'Takımda', 'Playing' => 'Oynatılıyor', 'Event is running' => 'Başka bir olay çalışıyor',
-    'Loading...' => 'Yükleniyor...', 'Search' => 'Ara', 'Cutscene' => 'Ara Sahne', 'Play Cutscene' => 'Ara Sahne Oynat',
+    'Loading...' => 'Yükleniyor...', 'Search' => 'Ara', 'Cutscene' => 'Ara Sahne', 'Play Cutscene' => 'Ara Sahne Oynat', 'Play Animated Cutscene' => 'Animasyonlu Ara Sahne Oynat',
     'Up/Down: select  Enter: add' => 'Yukarı/Aşağı: seç  Enter: ekle',
     'Up/Down: select  Enter: remove' => 'Yukarı/Aşağı: seç  Enter: çıkar',
     'Type to search   Up/Down: select   Enter: play   Esc: back' => 'Yazarak ara   Yukarı/Aşağı: seç   Enter: oynat   Esc: geri',
@@ -170,7 +170,7 @@ module KGMod
     'Error: ' => 'Ошибка: ',
     'Party' => 'Отряд',
     'In Party' => 'В отряде', 'Playing' => 'Воспроизведение', 'Event is running' => 'Событие уже идёт',
-    'Loading...' => 'Загрузка...', 'Search' => 'Поиск', 'Cutscene' => 'Сцены', 'Play Cutscene' => 'Запуск сцены',
+    'Loading...' => 'Загрузка...', 'Search' => 'Поиск', 'Cutscene' => 'Сцены', 'Play Cutscene' => 'Запуск сцены', 'Play Animated Cutscene' => 'Запуск анимированной сцены',
     'Up/Down: select  Enter: add' => 'Вверх/Вниз: выбор  Enter: добавить',
     'Up/Down: select  Enter: remove' => 'Вверх/Вниз: выбор  Enter: убрать',
     'Type to search   Up/Down: select   Enter: play   Esc: back' => 'Введите для поиска   Вверх/Вниз: выбор   Enter: запуск   Esc: назад',
@@ -219,6 +219,14 @@ module KGMod
   @close_req = false
   @cuts = nil
 
+  def self.cutmode
+    @cutmode
+  end
+
+  def self.cutmode=(v)
+    @cutmode = v
+  end
+
   def self.actmode
     @actmode
   end
@@ -241,6 +249,20 @@ module KGMod
     x
   end
 
+  def self.visual?(list)
+    return false if list.size < 8
+    pic = 0
+    ani = 0
+    mv = 0
+    list.each do |q|
+      c = q.code
+      pic += 1 if c == 231 || c == 232
+      ani += 1 if c == 212
+      mv += 1 if c == 205
+    end
+    pic > 0 || ani > 0 || mv >= 2
+  end
+
   def self.cut_list
     return @cuts if @cuts
     r = []
@@ -249,11 +271,12 @@ module KGMod
       ce.each do |c|
         next if c.nil?
         txt = c.list.select { |q| q.code == 401 }
-        next if txt.empty?
-        first = clean_text(txt[0].parameters[0])
+        vis = visual?(c.list)
+        next if txt.empty? && !vis
+        first = txt.empty? ? '' : clean_text(txt[0].parameters[0])
         nm = c.name.to_s
         lab = 'Common ' + sprintf('%03d', c.id) + ' | ' + (nm.empty? ? '' : nm + ' | ') + first
-        r.push([lab, :ce, c.id, nil])
+        r.push([lab, :ce, c.id, nil, vis, 0, 0, 0])
       end
     rescue Exception => e
       log(e)
@@ -272,13 +295,14 @@ module KGMod
           ev = m.events[eid]
           ev.pages.each_with_index do |pg, pi|
             txt = pg.list.select { |q| q.code == 401 }
-            next if txt.empty? && pg.list.size < 40
-            next if pg.list.size < 4
+            vis = visual?(pg.list)
+            next if txt.empty? && !vis
+            next if pg.list.size < 4 && txt.size < 2
             first = txt.empty? ? '' : clean_text(txt[0].parameters[0])
             first = clean_text(txt[1].parameters[0]) if first.empty? && txt.size > 1
             en = ev.name.to_s
             lab = mn + ' | ' + en + ' #' + eid.to_s + ' p' + (pi + 1).to_s + ' | ' + first
-            r.push([lab, :ev, eid, pg.list])
+            r.push([lab, :ev, eid, pg.list, vis, mid, ev.x, ev.y])
           end
         end
       end
@@ -286,6 +310,32 @@ module KGMod
       log(e)
     end
     @cuts = r
+  end
+
+  def self.anim_list
+    @anims ||= cut_list.select { |it| it[4] }
+  end
+
+  def self.pend
+    @pend
+  end
+
+  def self.pend_tick
+    return unless @pend
+    @pend[3] += 1
+    if @pend[3] > 900
+      @pend = nil
+      return
+    end
+    return unless $game_player && $game_map
+    return if $game_player.transfer?
+    return unless $game_map.map_id == @pend[0]
+    ip = $game_map.interpreter
+    return if ip.running?
+    list = @pend[1]
+    eid = @pend[2]
+    @pend = nil
+    ip.setup(list, eid)
   end
 
   def self.play_cut(it)
@@ -296,7 +346,12 @@ module KGMod
     end
     ip = $game_map.interpreter
     return t('Event is running') if ip.running?
-    ip.setup(it[3], 0)
+    if $game_map.map_id == it[5]
+      ip.setup(it[3], it[2])
+    else
+      @pend = [it[5], it[3], it[2], 0]
+      $game_player.reserve_transfer(it[5], it[6], it[7], 2)
+    end
     t('Playing')
   end
 
@@ -826,6 +881,11 @@ class Scene_Map
       @kg_main = false
     end
     begin
+      KGMod.pend_tick
+    rescue Exception => e
+      KGMod.log(e)
+    end
+    begin
       if KGMod.menu_pressed? && SceneManager.scene == self
         Sound.play_ok
         SceneManager.call(Scene_KGMod)
@@ -1047,7 +1107,7 @@ class Window_KGMod < Window_Base
                   [:savepos, 'Save Position'], [:gopos, 'Load Position']]],
     ['World', [[:gspeed, 'Game Speed'], [:setspeed, 'Set Game Speed'],
                [:savea, 'Save Anywhere'], [:menua, 'Menu Anywhere']]],
-    ['Cutscene', [[:cutscene, 'Play Cutscene']]],
+    ['Cutscene', [[:cutscene, 'Play Cutscene'], [:animcut, 'Play Animated Cutscene']]],
     ['Settings', [[:lang, 'Language'], [:key, 'Menu Key'], [:color, 'Menu Color'],
                   [:auto, 'Auto Config Save'], [:hot, 'Hotkeys (Ctrl + 1-8)']]]
   ]
@@ -1269,6 +1329,15 @@ class Scene_KGMod < Scene_Base
       if in_battle?
         say(KGMod.t('Only on map'))
       else
+        KGMod.cutmode = :all
+        push(Scene_KGCut)
+        refresh_note
+      end
+    when :animcut
+      if in_battle?
+        say(KGMod.t('Only on map'))
+      else
+        KGMod.cutmode = :anim
         push(Scene_KGCut)
         refresh_note
       end
@@ -1645,7 +1714,7 @@ class Scene_KGCut < Scene_Base
     KGMod.tint(@win)
     say(KGMod.t('Loading...'))
     Graphics.update
-    @all = KGMod.cut_list
+    @all = KGMod.cutmode == :anim ? KGMod.anim_list : KGMod.cut_list
     KEYS.each { |k| KGMod.edge?(k, :cut) }
     KGMod.edge?(0x0D, :cut)
     KGMod.edge?(0x1B, :cut)
