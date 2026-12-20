@@ -5,9 +5,13 @@ module KGMod
   OPT = {
     :god => false, :mp => false, :ap => false, :gold => false, :ohk => false,
     :noenc => false, :wall => false, :speed => false, :gspeed => false,
-    :savea => false, :menua => false, :auto => false
+    :savea => false, :menua => false, :auto => false,
+    :eap => false, :startap => false, :escape => false, :chant => false,
+    :atb => false, :enatb => false, :nosym => false, :dash => false
   }
-  CFG = { :lang => 0, :key => 0, :color => 0, :spd => 2 }
+  CFG = { :lang => 0, :key => 0, :color => 0, :spd => 2,
+          :atbm => 3, :enm => 20, :psize => 0, :mv => 0, :rw => 1 }
+  NUMK = [[:atbm, 1, 20], [:enm, 1, 100], [:psize, 0, 8], [:mv, 0, 10], [:rw, 1, 100]]
   KEYS = [['Insert', 0x2D], ['Home', 0x24], ['End', 0x23], ['Delete', 0x2E],
           ['F6', 0x75], ['F7', 0x76], ['F8', 0x77]]
   HOT = [[:god, 0x31], [:mp, 0x32], [:gold, 0x33], [:ohk, 0x34],
@@ -81,7 +85,35 @@ module KGMod
       'Kısayollar: Ctrl+1 God  2 MP  3 Altın  4 OHK  5 Savaş  6 Noclip  7 Yürü  8 Hız',
     'Skills learned' => 'Yetenekler öğrenildi', 'States removed' => 'Durumlar kaldırıldı',
     'Only in battle' => 'Sadece savaşta', 'Enemies killed: ' => 'Öldürülen düşman: ',
-    'Error: ' => 'Hata: '
+    'Error: ' => 'Hata: ',
+    'Party' => 'Takım',
+    'Heal Party' => 'Takımı İyileştir', 'Give EXP' => 'EXP Ver',
+    'Add Party Member' => 'Takıma Üye Ekle', 'Remove Party Member' => 'Takımdan Üye Çıkar',
+    'Party Size Limit' => 'Takım Boyutu Sınırı', 'Set Stat (All Members)' => 'Stat Ayarla (Tüm Üyeler)',
+    'Set Sins' => 'Sins Ayarla', 'Give All Key Items' => 'Tüm Anahtar Eşyaları Ver',
+    'Add 99 Candy' => '99 Candy Ekle', 'Cheap Synthesis' => 'Ucuz Sentez',
+    'Enemy AP Lock' => 'Düşman AP Kilidi', 'Full AP At Battle Start' => 'Savaş Başında Tam AP',
+    'Always Escape' => 'Her Zaman Kaçış', 'Instant Chant' => 'Anında Büyü',
+    'ATB Speed Boost' => 'ATB Hız Artışı', 'ATB Speed Multiplier' => 'ATB Hız Çarpanı',
+    'Slow Enemy ATB' => 'Düşman ATB Yavaşlat', 'Enemy ATB Speed %' => 'Düşman ATB Hızı %',
+    'Enemies HP To 1' => 'Düşman Canı 1 Yap', 'Reward Multiplier' => 'Ödül Çarpanı',
+    'Ignore Enemy Symbols' => 'Düşman Sembollerini Yoksay', 'Always Dash' => 'Hep Koş',
+    'Move Speed Bonus' => 'Hareket Hızı Bonusu', 'Teleport To Map' => 'Haritaya Işınlan',
+    'Set Variable' => 'Değişken Ayarla', 'Set Switch' => 'Anahtar Ayarla',
+    'Sins' => 'Sins', 'EXP' => 'EXP', 'Actor ID' => 'Aktör ID', 'Size (0 = Default)' => 'Boyut (0 = Varsayılan)',
+    'Stat ID' => 'Stat ID', 'Value' => 'Değer', 'Multiplier' => 'Çarpan', 'Percent' => 'Yüzde',
+    'Multiplier (1 = Default)' => 'Çarpan (1 = Varsayılan)', 'Bonus (0 = Default)' => 'Bonus (0 = Varsayılan)',
+    'Map ID' => 'Harita ID', 'Variable ID' => 'Değişken ID', 'Switch ID' => 'Anahtar ID',
+    'Value (0 Off, 1 On)' => 'Değer (0 Kapalı, 1 Açık)',
+    'Max HP' => 'Maks HP', 'Max MP' => 'Maks MP', 'Attack' => 'Saldırı', 'Defense' => 'Savunma',
+    'Magic' => 'Büyü', 'Magic Def' => 'Büyü Savunma', 'Agility' => 'Çeviklik', 'Luck' => 'Şans',
+    'Sins set to ' => 'Sins ayarlandı: ', 'EXP given: ' => 'EXP verildi: ', 'Added: ' => 'Eklendi: ',
+    'Removed: ' => 'Çıkarıldı: ', 'Invalid ID' => 'Geçersiz ID', 'Party needs 1 member' => 'Takımda en az 1 üye olmalı',
+    'Stat set' => 'Stat ayarlandı', 'Map not found' => 'Harita bulunamadı', 'Teleporting' => 'Işınlanıyor',
+    'Party healed' => 'Takım iyileşti', 'Enemy HP set to 1' => 'Düşman canı 1 yapıldı',
+    'Key items given: ' => 'Anahtar eşya verildi: ', 'Candy added' => 'Candy eklendi',
+    'Synthesis made cheap' => 'Sentez ucuzlatıldı', 'Not found' => 'Bulunamadı', 'Saved' => 'Kaydedildi',
+    'Variable set' => 'Değişken ayarlandı', 'Switch set' => 'Anahtar ayarlandı', 'Setting saved' => 'Ayar kaydedildi'
   }
 
   TR_RU = {
@@ -130,7 +162,35 @@ module KGMod
       'Клавиши: Ctrl+1 Бог  2 Мана  3 Золото  4 OHK  5 Бои  6 Ноклип  7 Ходьба  8 Скорость',
     'Skills learned' => 'Навыки изучены', 'States removed' => 'Состояния сняты',
     'Only in battle' => 'Только в бою', 'Enemies killed: ' => 'Убито врагов: ',
-    'Error: ' => 'Ошибка: '
+    'Error: ' => 'Ошибка: ',
+    'Party' => 'Отряд',
+    'Heal Party' => 'Лечить отряд', 'Give EXP' => 'Дать опыт',
+    'Add Party Member' => 'Добавить в отряд', 'Remove Party Member' => 'Убрать из отряда',
+    'Party Size Limit' => 'Размер отряда', 'Set Stat (All Members)' => 'Задать стат (все)',
+    'Set Sins' => 'Задать Sins', 'Give All Key Items' => 'Все ключевые предметы',
+    'Add 99 Candy' => '99 Candy', 'Cheap Synthesis' => 'Дешёвый синтез',
+    'Enemy AP Lock' => 'Блок AP врагов', 'Full AP At Battle Start' => 'Полное AP в начале боя',
+    'Always Escape' => 'Всегда побег', 'Instant Chant' => 'Мгновенное заклинание',
+    'ATB Speed Boost' => 'Ускорение ATB', 'ATB Speed Multiplier' => 'Множитель ATB',
+    'Slow Enemy ATB' => 'Замедлить ATB врагов', 'Enemy ATB Speed %' => 'ATB врагов %',
+    'Enemies HP To 1' => 'HP врагов = 1', 'Reward Multiplier' => 'Множитель наград',
+    'Ignore Enemy Symbols' => 'Игнор символов врагов', 'Always Dash' => 'Всегда бег',
+    'Move Speed Bonus' => 'Бонус скорости', 'Teleport To Map' => 'Телепорт на карту',
+    'Set Variable' => 'Задать переменную', 'Set Switch' => 'Задать переключатель',
+    'Sins' => 'Sins', 'EXP' => 'Опыт', 'Actor ID' => 'ID героя', 'Size (0 = Default)' => 'Размер (0 = по умолчанию)',
+    'Stat ID' => 'ID стата', 'Value' => 'Значение', 'Multiplier' => 'Множитель', 'Percent' => 'Процент',
+    'Multiplier (1 = Default)' => 'Множитель (1 = обычный)', 'Bonus (0 = Default)' => 'Бонус (0 = обычный)',
+    'Map ID' => 'ID карты', 'Variable ID' => 'ID переменной', 'Switch ID' => 'ID переключателя',
+    'Value (0 Off, 1 On)' => 'Значение (0 выкл, 1 вкл)',
+    'Max HP' => 'Макс HP', 'Max MP' => 'Макс MP', 'Attack' => 'Атака', 'Defense' => 'Защита',
+    'Magic' => 'Магия', 'Magic Def' => 'Защита от магии', 'Agility' => 'Ловкость', 'Luck' => 'Удача',
+    'Sins set to ' => 'Sins задано: ', 'EXP given: ' => 'Опыт выдан: ', 'Added: ' => 'Добавлен: ',
+    'Removed: ' => 'Убран: ', 'Invalid ID' => 'Неверный ID', 'Party needs 1 member' => 'Нужен хотя бы 1 герой',
+    'Stat set' => 'Стат задан', 'Map not found' => 'Карта не найдена', 'Teleporting' => 'Телепорт',
+    'Party healed' => 'Отряд вылечен', 'Enemy HP set to 1' => 'HP врагов = 1',
+    'Key items given: ' => 'Ключевых предметов: ', 'Candy added' => 'Candy добавлено',
+    'Synthesis made cheap' => 'Синтез удешевлён', 'Not found' => 'Не найдено',
+    'Variable set' => 'Переменная задана', 'Switch set' => 'Переключатель задан'
   }
 
   TRS = { 1 => TR_TR, 2 => TR_RU }
@@ -312,6 +372,7 @@ module KGMod
         f.puts('key=' + CFG[:key].to_s)
         f.puts('color=' + CFG[:color].to_s)
         f.puts('spd=' + CFG[:spd].to_s)
+        NUMK.each { |k, a, b| f.puts(k.to_s + '=' + CFG[k].to_s) }
       end
     rescue
     end
@@ -335,6 +396,10 @@ module KGMod
       CFG[:color] = n if n >= 0 && n < PAL.size
       n = h['spd'].to_i
       CFG[:spd] = n if n >= 1 && n <= MAX_SPEED
+      NUMK.each do |k, a, b|
+        n = h[k.to_s].to_i
+        CFG[k] = n if h.has_key?(k.to_s) && n >= a && n <= b
+      end
     rescue
     end
   end
@@ -423,6 +488,199 @@ module KGMod
     true
   end
 
+  NUMS = {
+    :gold => ['Set Gold', [['Gold', MAX_GOLD, 0]]],
+    :speed => ['Set Game Speed', [['Speed', MAX_SPEED, 1]]],
+    :sins => ['Set Sins', [['Sins', 99999999, 0]]],
+    :exp => ['Give EXP', [['EXP', 99999999, 0]]],
+    :addactor => ['Add Party Member', [['Actor ID', 999, 1]]],
+    :delactor => ['Remove Party Member', [['Actor ID', 999, 1]]],
+    :psize => ['Party Size Limit', [['Size (0 = Default)', 8, 0]]],
+    :setstat => ['Set Stat (All Members)', [['Stat ID', 7, 0], ['Value', 999999, 0]]],
+    :atbm => ['ATB Speed Multiplier', [['Multiplier', 20, 1]]],
+    :enm => ['Enemy ATB Speed %', [['Percent', 100, 1]]],
+    :rw => ['Reward Multiplier', [['Multiplier (1 = Default)', 100, 1]]],
+    :mv => ['Move Speed Bonus', [['Bonus (0 = Default)', 10, 0]]],
+    :tp => ['Teleport To Map', [['Map ID', 999, 1], ['X', 999, 0], ['Y', 999, 0]]],
+    :setvar => ['Set Variable', [['Variable ID', 5000, 1], ['Value', 99999999, 0]]],
+    :setsw => ['Set Switch', [['Switch ID', 5000, 1], ['Value (0 Off, 1 On)', 1, 0]]]
+  }
+  NUMACT = { :setgold => :gold, :setspeed => :speed, :setsins => :sins, :exp => :exp,
+             :addactor => :addactor, :delactor => :delactor, :psize => :psize,
+             :setstat => :setstat, :setatb => :atbm, :setenatb => :enm, :reward => :rw,
+             :setmv => :mv, :tp => :tp, :setvar => :setvar, :setsw => :setsw }
+  SINS_VAR = 38
+  STAT_NAMES = ['Max HP', 'Max MP', 'Attack', 'Defense', 'Magic', 'Magic Def', 'Agility', 'Luck']
+
+  def self.num_init(kind, fi, vals)
+    begin
+      case kind
+      when :gold then return $game_party.gold
+      when :speed then return CFG[:spd]
+      when :sins then return $game_variables[SINS_VAR].to_i
+      when :atbm then return CFG[:atbm]
+      when :enm then return CFG[:enm]
+      when :rw then return CFG[:rw]
+      when :mv then return CFG[:mv]
+      when :psize then return CFG[:psize]
+      when :tp
+        return $game_map.map_id if fi == 0
+        return $game_player.x if fi == 1
+        return $game_player.y
+      when :setstat
+        return 0 if fi == 0
+        a = $game_party.members[0]
+        return a ? a.param(vals[0]) : 0
+      when :setvar
+        return fi == 1 ? $game_variables[vals[0]].to_i : 1
+      when :setsw
+        return fi == 1 ? ($game_switches[vals[0]] ? 1 : 0) : 1
+      end
+    rescue Exception
+    end
+    0
+  end
+
+  def self.num_preview(kind, fi, n)
+    begin
+      case kind
+      when :addactor, :delactor
+        a = $data_actors[n]
+        return a ? a.name.to_s : ''
+      when :setstat
+        return fi == 0 && n >= 0 && n < 8 ? t(STAT_NAMES[n]) : ''
+      when :setvar
+        return fi == 0 ? $game_variables[n].to_s : ''
+      when :setsw
+        return fi == 0 ? t($game_switches[n] ? 'ON' : 'OFF') : ''
+      end
+    rescue Exception
+    end
+    ''
+  end
+
+  def self.apply_num(kind, v)
+    case kind
+    when :gold
+      $game_party.instance_variable_set(:@gold, v[0])
+      return t('Gold set to ') + v[0].to_s
+    when :speed
+      CFG[:spd] = v[0]
+      save
+      return t('Speed set to ') + v[0].to_s + 'x'
+    when :sins
+      $game_variables[SINS_VAR] = v[0]
+      return t('Sins set to ') + v[0].to_s
+    when :exp
+      $game_party.members.each { |a| a.gain_exp(v[0]) }
+      return t('EXP given: ') + v[0].to_s
+    when :addactor
+      a = $data_actors[v[0]]
+      return t('Invalid ID') unless a
+      $game_party.add_actor(v[0])
+      $game_player.refresh if $game_player
+      return t('Added: ') + a.name.to_s
+    when :delactor
+      a = $data_actors[v[0]]
+      return t('Invalid ID') unless a
+      return t('Party needs 1 member') if $game_party.members.size <= 1
+      $game_party.remove_actor(v[0])
+      $game_player.refresh if $game_player
+      return t('Removed: ') + a.name.to_s
+    when :setstat
+      $game_party.members.each do |a|
+        cur = a.param(v[0])
+        a.add_param(v[0], v[1] - cur)
+        a.refresh
+      end
+      return t('Stat set')
+    when :tp
+      return t('Only on map') unless map_ready?
+      ok = true
+      begin
+        load_data(sprintf('Data/Map%03d.rvdata2', v[0]))
+      rescue Exception
+        ok = false
+      end
+      return t('Map not found') unless ok
+      $game_player.reserve_transfer(v[0], v[1], v[2], 2)
+      return t('Teleporting')
+    when :setvar
+      $game_variables[v[0]] = v[1]
+      return t('Variable set')
+    when :setsw
+      $game_switches[v[0]] = (v[1] == 1)
+      return t('Switch set')
+    else
+      CFG[kind] = v[0]
+      save
+      return t('Setting saved')
+    end
+  end
+
+  def self.heal_party
+    $game_party.members.each { |a| a.recover_all }
+  end
+
+  def self.give_keys
+    n = 0
+    $data_items.each do |it|
+      next if it.nil? || it.name.nil? || it.name.empty?
+      next unless it.itype_id == 2
+      next if $game_party.item_number(it) > 0
+      $game_party.gain_item(it, 1)
+      n += 1
+    end
+    n
+  end
+
+  def self.give_candy
+    it = $data_items[49]
+    return false unless it
+    $game_party.gain_item(it, 99)
+    true
+  end
+
+  def self.cheap_synth
+    return false unless Object.const_defined?(:WD_itemsynthesis_ini)
+    m = WD_itemsynthesis_ini
+    [:I_recipe, :W_recipe, :A_recipe].each do |c|
+      next unless m.const_defined?(c)
+      m.const_get(c).each do |r|
+        next unless r.is_a?(Array)
+        r[0] = 0 if r[0].is_a?(Integer)
+        r[1..-1].each { |x| x[2] = 1 if x.is_a?(Array) && x[2].is_a?(Integer) }
+      end
+    end
+    true
+  end
+
+  def self.enemy_hp1
+    return 0 unless battle_scene?
+    n = 0
+    $game_troop.alive_members.each do |e|
+      begin
+        if e.hp > 1
+          e.hp = 1
+          n += 1
+        end
+      rescue Exception => ex
+        log(ex)
+      end
+    end
+    n
+  end
+
+  def self.lock_enemy_ap
+    return unless $game_party && $game_party.in_battle && $game_troop
+    $game_troop.members.each do |e|
+      begin
+        e.ap = 0 if e.ap.is_a?(Numeric) && e.ap > 0
+      rescue Exception
+      end
+    end
+  end
+
   def self.kill_enemies
     n = 0
     return 0 unless battle_scene?
@@ -469,7 +727,10 @@ module KGMod
         end
       end
     end
-    fill_ap if OPT[:ap] && @modal == 0
+    if @modal == 0
+      fill_ap if OPT[:ap]
+      lock_enemy_ap if OPT[:eap]
+    end
     if OPT[:gold]
       g = MAX_GOLD - $game_party.gold
       $game_party.gain_gold(g) if g > 0
@@ -591,7 +852,9 @@ class Game_Player
   alias kg_real_move_speed real_move_speed
   def real_move_speed
     s = kg_real_move_speed
-    KGMod::OPT[:speed] ? s + 1.5 : s
+    s += 1.5 if KGMod::OPT[:speed]
+    s += KGMod::CFG[:mv] * 0.5 if KGMod::CFG[:mv] > 0
+    s
   end
 end
 
@@ -740,25 +1003,39 @@ class Window_KGMod < Window_Base
     ['Player', [[:god, 'God Mode'], [:mp, 'Infinite MP'], [:ap, 'Infinite AP'], [:lvup, 'Level Up Party (+1)'],
                 [:lvup10, 'Level Up Party (+10)'], [:stats, 'Max All Stats'],
                 [:skills, 'Learn All Skills'], [:states, 'Remove All States']]],
-    ['Economy', [[:gold, 'Infinite Gold'], [:setgold, 'Set Gold']]],
+    ['Party', [[:heal, 'Heal Party'], [:exp, 'Give EXP'], [:addactor, 'Add Party Member'],
+               [:delactor, 'Remove Party Member'], [:psize, 'Party Size Limit'],
+               [:setstat, 'Set Stat (All Members)']]],
+    ['Economy', [[:gold, 'Infinite Gold'], [:setgold, 'Set Gold'], [:setsins, 'Set Sins']]],
     ['Items', [[:give, 'Give Item'], [:items, 'Add 99 All Items'],
-               [:equips, 'Add 99 All Weapons/Armor'], [:reset, 'Reset Inventory']]],
+               [:equips, 'Add 99 All Weapons/Armor'], [:keys, 'Give All Key Items'],
+               [:candy, 'Add 99 Candy'], [:synth, 'Cheap Synthesis'], [:reset, 'Reset Inventory']]],
     ['Combat', [[:ohk, 'One Hit Kill'], [:noenc, 'No Encounters'],
-                [:kill, 'Kill Enemies (In Battle)'], [:win, 'Instant Win']]],
+                [:kill, 'Kill Enemies (In Battle)'], [:win, 'Instant Win'],
+                [:hp1, 'Enemies HP To 1'], [:eap, 'Enemy AP Lock'], [:startap, 'Full AP At Battle Start'],
+                [:escape, 'Always Escape'], [:chant, 'Instant Chant'],
+                [:atb, 'ATB Speed Boost'], [:setatb, 'ATB Speed Multiplier'],
+                [:enatb, 'Slow Enemy ATB'], [:setenatb, 'Enemy ATB Speed %'],
+                [:reward, 'Reward Multiplier']]],
     ['Movement', [[:wall, 'Noclip (Walk Through Walls)'], [:speed, 'Fast Walk'],
-                   [:savepos, 'Save Position'], [:gopos, 'Load Position']]],
+                  [:dash, 'Always Dash'], [:setmv, 'Move Speed Bonus'],
+                  [:nosym, 'Ignore Enemy Symbols'], [:tp, 'Teleport To Map'],
+                  [:savepos, 'Save Position'], [:gopos, 'Load Position']]],
     ['World', [[:gspeed, 'Game Speed'], [:setspeed, 'Set Game Speed'],
-               [:savea, 'Save Anywhere'], [:menua, 'Menu Anywhere']]],
+               [:savea, 'Save Anywhere'], [:menua, 'Menu Anywhere'],
+               [:setvar, 'Set Variable'], [:setsw, 'Set Switch']]],
     ['Settings', [[:lang, 'Language'], [:key, 'Menu Key'], [:color, 'Menu Color'],
                   [:auto, 'Auto Config Save'], [:hot, 'Hotkeys (Ctrl + 1-8)']]]
   ]
+  VIS = 10
 
   def initialize
     w = [580, Graphics.width - 16].min
-    h = LH * 9 + 32
+    h = LH * (VIS + 1) + 32
     super((Graphics.width - w) / 2, (Graphics.height - h) / 2, w, h)
     @sec = 0
     @index = 0
+    @top = 0
     create_contents
     KGMod.tint(self)
     refresh
@@ -774,12 +1051,16 @@ class Window_KGMod < Window_Base
 
   def move(d)
     @index = (@index + d) % entries.size
+    @top = @index if @index < @top
+    @top = @index - VIS + 1 if @index >= @top + VIS
+    @top = 0 if @top < 0
     refresh
   end
 
   def switch(d)
     @sec = (@sec + d) % SECTIONS.size
     @index = 0
+    @top = 0
     refresh
   end
 
@@ -795,6 +1076,16 @@ class Window_KGMod < Window_Base
       t + ': ' + KGMod.t(KGMod::PAL[KGMod::CFG[:color]][0])
     elsif sym == :setspeed
       t + ': ' + KGMod::CFG[:spd].to_s + 'x'
+    elsif sym == :setatb
+      t + ': ' + KGMod::CFG[:atbm].to_s + 'x'
+    elsif sym == :setenatb
+      t + ': ' + KGMod::CFG[:enm].to_s + '%'
+    elsif sym == :reward
+      t + ': ' + KGMod::CFG[:rw].to_s + 'x'
+    elsif sym == :setmv
+      t + ': ' + KGMod::CFG[:mv].to_s
+    elsif sym == :psize
+      t + ': ' + (KGMod::CFG[:psize] > 0 ? KGMod::CFG[:psize].to_s : KGMod.t('Default'))
     else
       t
     end
@@ -803,7 +1094,7 @@ class Window_KGMod < Window_Base
   def refresh
     contents.clear
     cw = contents.width / SECTIONS.size
-    contents.font.size = 16
+    contents.font.size = SECTIONS.size > 7 ? 14 : 16
     SECTIONS.each_with_index do |sc, i|
       if i == @sec
         contents.fill_rect(i * cw + 2, 0, cw - 4, LH, KGMod.hl)
@@ -813,11 +1104,16 @@ class Window_KGMod < Window_Base
     contents.fill_rect(0, LH + 2, contents.width, 1, Color.new(255, 255, 255, 120))
     contents.font.size = 18
     entries.each_with_index do |it, i|
-      y = (i + 1) * LH + 6
+      next if i < @top || i >= @top + VIS
+      y = (i - @top + 1) * LH + 6
       if i == @index
         contents.fill_rect(0, y, contents.width, LH, Color.new(255, 255, 255, 70))
       end
       contents.draw_text(6, y, contents.width - 12, LH, label(it[0], it[1]))
+    end
+    if entries.size > VIS
+      contents.font.size = 12
+      contents.draw_text(0, LH + 4, contents.width - 6, 14, (@index + 1).to_s + '/' + entries.size.to_s, 2)
     end
   end
 end
@@ -922,7 +1218,34 @@ class Scene_KGMod < Scene_Base
     end
     Sound.play_ok
     @confirm = false unless k == :reset
+    if KGMod::NUMACT[k]
+      if k == :tp && !KGMod.map_ready?
+        say(KGMod.t('Only on map'))
+        return
+      end
+      KGMod.numreq = KGMod::NUMACT[k]
+      push(Scene_KGNumber)
+      @win.refresh
+      refresh_note
+      return
+    end
     case k
+    when :heal
+      KGMod.heal_party
+      say(KGMod.t('Party healed'))
+    when :keys
+      say(KGMod.t('Key items given: ') + KGMod.give_keys.to_s)
+    when :candy
+      say(KGMod.give_candy ? KGMod.t('Candy added') : KGMod.t('Not found'))
+    when :synth
+      say(KGMod.cheap_synth ? KGMod.t('Synthesis made cheap') : KGMod.t('Not found'))
+    when :hp1
+      if in_battle?
+        KGMod.enemy_hp1
+        say(KGMod.t('Enemy HP set to 1'))
+      else
+        say(KGMod.t('Only in battle'))
+      end
     when :savepos
       if KGMod.save_pos
         say(KGMod.t('Position saved'))
@@ -1061,12 +1384,22 @@ class Scene_KGNumber < Scene_Base
     KGMod.ui_enter
     kg_background
     @kind = KGMod.numreq
-    @max = @kind == :gold ? KGMod::MAX_GOLD : KGMod::MAX_SPEED
+    @spec = KGMod::NUMS[@kind]
+    @fields = @spec[1]
+    @fi = 0
+    @vals = []
     w = [420, Graphics.width - 16].min
-    @win = Window_Base.new((Graphics.width - w) / 2, (Graphics.height - 120) / 2, w, 120)
+    @win = Window_Base.new((Graphics.width - w) / 2, (Graphics.height - 140) / 2, w, 140)
     @win.create_contents
     KGMod.tint(@win)
-    @buf = (@kind == :gold ? $game_party.gold : KGMod::CFG[:spd]).to_s
+    set_field
+  end
+
+  def set_field
+    f = @fields[@fi]
+    @max = f[1]
+    @min = f[2]
+    @buf = KGMod.num_init(@kind, @fi, @vals).to_s
     @fresh = true
     draw
   end
@@ -1082,10 +1415,11 @@ class Scene_KGNumber < Scene_Base
     c = @win.contents
     c.clear
     c.font.size = 18
-    c.draw_text(4, 0, c.width - 8, 24, KGMod.t(@kind == :gold ? 'Set Gold' : 'Set Game Speed'))
+    c.draw_text(4, 0, c.width - 8, 24, KGMod.t(@spec[0]))
     v = @buf.empty? ? '0' : @buf
-    lab = KGMod.t(@kind == :gold ? 'Gold' : 'Speed')
-    c.draw_text(4, 32, c.width - 8, 24, lab + ': ' + v + '_')
+    f = @fields[@fi]
+    pre = KGMod.num_preview(@kind, @fi, v.to_i)
+    c.draw_text(4, 32, c.width - 8, 24, KGMod.t(f[0]) + ': ' + v + '_' + (pre.empty? ? '' : '   ' + pre))
     c.font.size = 14
     c.draw_text(4, 62, c.width - 8, 20,
                 KGMod.t('Type digits   Enter: confirm   Esc: cancel') + '   ' + KGMod.t('Max: ') + @max.to_s)
@@ -1115,18 +1449,16 @@ class Scene_KGNumber < Scene_Base
         draw
       end
       if Input.trigger?(Input::C)
-        n = [@buf.to_i, @max].min
-        if @kind == :gold
-          $game_party.instance_variable_set(:@gold, n)
-          KGMod.note = KGMod.t('Gold set to ') + n.to_s
-        else
-          n = 1 if n < 1
-          KGMod::CFG[:spd] = n
-          KGMod.save
-          KGMod.note = KGMod.t('Speed set to ') + n.to_s + 'x'
-        end
+        n = [[@buf.to_i, @max].min, @min].max
+        @vals.push(n)
         Sound.play_ok
-        finish
+        if @fi + 1 < @fields.size
+          @fi += 1
+          set_field
+        else
+          KGMod.note = KGMod.apply_num(@kind, @vals)
+          finish
+        end
       elsif Input.trigger?(Input::B)
         Sound.play_cancel
         finish
@@ -1261,6 +1593,115 @@ class Scene_KGGive < Scene_Base
       KGMod.log(e)
       finish
     end
+  end
+end
+
+if Object.const_defined?(:ATB)
+  class Game_Battler < Game_BattlerBase
+    if method_defined?(:ap_gain_point)
+      alias kg_ap_gain_point ap_gain_point
+      def ap_gain_point
+        r = kg_ap_gain_point
+        begin
+          if actor?
+            r = r * KGMod::CFG[:atbm] if KGMod::OPT[:atb]
+          elsif enemy?
+            r = r * KGMod::CFG[:enm] / 100.0 if KGMod::OPT[:enatb]
+          end
+        rescue Exception
+        end
+        r
+      end
+    end
+    if method_defined?(:set_chant)
+      alias kg_set_chant set_chant
+      def set_chant(object)
+        kg_set_chant(object)
+        begin
+          @chant_count = @max_chant_count if KGMod::OPT[:chant] && actor? && @max_chant_count
+        rescue Exception
+        end
+      end
+    end
+  end
+end
+
+class << BattleManager
+  if method_defined?(:make_battlers_ap)
+    alias kg_make_battlers_ap make_battlers_ap
+    def make_battlers_ap
+      kg_make_battlers_ap
+      begin
+        if KGMod::OPT[:startap] && Object.const_defined?(:ATB)
+          $game_party.members.each { |m| m.ap = ATB::MAX_AP }
+        end
+      rescue Exception
+      end
+    end
+  end
+  if method_defined?(:make_escape_ratio)
+    alias kg_make_escape_ratio make_escape_ratio
+    def make_escape_ratio
+      kg_make_escape_ratio
+      @escape_ratio = 1.0 if KGMod::OPT[:escape]
+    end
+  end
+end
+
+class Game_Troop < Game_Unit
+  alias kg_exp_total exp_total
+  def exp_total
+    r = kg_exp_total
+    m = KGMod::CFG[:rw]
+    m > 1 ? r * m : r
+  end
+  alias kg_gold_total gold_total
+  def gold_total
+    r = kg_gold_total
+    m = KGMod::CFG[:rw]
+    m > 1 ? r * m : r
+  end
+  alias kg_make_drop_items make_drop_items
+  def make_drop_items
+    r = kg_make_drop_items
+    m = KGMod::CFG[:rw]
+    if m > 1
+      all = []
+      m.times { all += r }
+      return all
+    end
+    r
+  end
+end
+
+class Game_Party
+  alias kg_max_battle_members max_battle_members
+  def max_battle_members
+    n = KGMod::CFG[:psize]
+    n > 0 ? n : kg_max_battle_members
+  end
+end
+
+class Game_Event < Game_Character
+  if method_defined?(:active_symbol_encount?)
+    alias kg_active_symbol_encount active_symbol_encount?
+    def active_symbol_encount?
+      return false if KGMod::OPT[:nosym]
+      kg_active_symbol_encount
+    end
+  end
+end
+
+class Game_Player
+  alias kg_dash_q dash?
+  def dash?
+    begin
+      if KGMod::OPT[:dash] && !@move_route_forcing && !$game_map.disable_dash? && !vehicle
+        return true
+      end
+    rescue Exception
+    end
+    kg_dash_q
   end
 end
 end

@@ -22,14 +22,24 @@ Durum: Menu acilisi kullanici tarafindan dogrulandi. Diger tum ozellikler oyunda
 - Learn All Skills. %70
 - Remove All States. %85
 
+### Party
+- Heal Party: recover_all. %85
+- Give EXP: yazilan miktar tum uyelere gain_exp. %80
+- Add Party Member / Remove Party Member: Actor ID yazilir, isim onizlemesi gosterilir; son uye cikarilamaz. %75
+- Party Size Limit: max_battle_members kancasi (0 = varsayilan). Savas ekraninin duzeni 4'ten fazlayi tasimayabilir. %60
+- Set Stat (All Members): stat ID (0 MaxHP, 1 MaxMP, 2 Atk, 3 Def, 4 Mag, 5 MagDef, 6 Agi, 7 Luck) + deger, add_param ile. %72
+
 ### Economy
 - Infinite Gold (toggle): 99,999,999'da tutulur, lose_gold da engellenir. %88
 - Set Gold: rakam yazarak (en fazla 99,999,999). %85
-  Not: ekrandaki "Sins" ayri sistemse etkilenmez.
+- Set Sins: oyun degiskeni 38 (Prico::Var_Num) yazilir. %80
 
 ### Items
 - Give Item: kategori, esya, adet (1-99). %85
 - Add 99 All Items / All Weapons and Armor. %80
+- Give All Key Items (itype_id 2). %78
+- Add 99 Candy (esya 49, sentez malzemesi). %85
+- Cheap Synthesis: WD_itemsynthesis_ini tariflerinde ucret 0, malzeme adedi 1. Oyun tarifleri baska yerde okuyorsa etkisiz kalabilir. %60
 - Reset Inventory (onayli): takili ekipman kalir. %85
 
 ### Combat
@@ -37,16 +47,29 @@ Durum: Menu acilisi kullanici tarafindan dogrulandi. Diger tum ozellikler oyunda
 - No Encounters (toggle): encounter ve encounter_none? kancalari. %82
 - Kill Enemies (In Battle). %80
 - Instant Win. %75
+- Enemies HP To 1 (savasta, buton). %80
+- Enemy AP Lock (toggle): dusman AP'si her karede 0, dusman hareket edemez. %72
+- Full AP At Battle Start (toggle): make_battlers_ap kancasi. %78
+- Always Escape (toggle): make_escape_ratio sonrasi 1.0. %78
+- Instant Chant (toggle): set_chant sonrasi buyu sayaci tam. %68
+- ATB Speed Boost + ATB Speed Multiplier (1-20x): ap_gain_point carpani. %72
+- Slow Enemy ATB + Enemy ATB Speed % (1-100): dusman AP kazanimi yuzdesi. %72
+- Reward Multiplier (1-100x): EXP, altin ve dusen esya carpani. %70
 
 ### Movement
 - Noclip (toggle): player passable? true doner; @through ayarlanmaz, boylece dusmanlar/olaylar oyuncuya dokunup savas/olay tetikleyebilir. %85
 - Fast Walk (toggle). %80
+- Always Dash (toggle): dash? kancasi. %78
+- Move Speed Bonus (0-10): real_move_speed'e +0.5 x deger. %72
+- Ignore Enemy Symbols (toggle): active_symbol_encount? false, sembol dusmanlar seni fark etmez. %70
+- Teleport To Map: Map ID, X, Y; harita dosyasi yoksa uyarir. Sadece haritada. %75
 - Save Position / Load Position: haritada konum (harita, x, y, yon) kaydeder; ayni haritada aninda, baska haritadan reserve_transfer ile doner; savasta calismaz, oyun kapaninca silinir. %78
 
 ### World
 - Game Speed (toggle) + Set Game Speed (1x - 100x, yazarak): Graphics.update atlanarak hizlanir; menu acikken devre disi. Cok yuksek degerde ekran/ses takilabilir. %75
 - Save Anywhere. %80
 - Menu Anywhere. %80
+- Set Variable / Set Switch: ID ve deger yazilir (anahtar 0/1). %85
 
 ### Settings
 - Language: English / Turkce / Russkiy. %75
@@ -55,11 +78,4 @@ Durum: Menu acilisi kullanici tarafindan dogrulandi. Diger tum ozellikler oyunda
 - Auto Config Save (toggle, varsayilan KAPALI): kapaliyken kg_menu.cfg yazilmaz. %85
 - Hotkeys: Ctrl+1 God, 2 MP, 3 Gold, 4 OHK, 5 No Encounters, 6 Noclip, 7 Fast Walk, 8 Game Speed (sadece oyun penceresi odaktayken). %78
 
-## Eklenebilecek ozellikler (menude yok)
-- Heal Party (HP/MP full + durumlar). %85
-- Gain EXP (+1000 / +100000). %75
-- Stat editoru (tek tek). %70
-- Switch / Variable editoru. %65
-- Teleport (harita ve koordinat). %60
-- Gold / EXP / Drop carpani. %45-55
-- Encounter rate ayari. %70
+Not: Combat bolumu 10 satirdan uzun, ok tuslariyla kayar. Hicbir ozellik gercek oyunda denenmedi, yuzdeler tahmindir.
