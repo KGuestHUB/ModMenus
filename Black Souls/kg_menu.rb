@@ -364,53 +364,19 @@ module KGMod
     end
   end
 
-  AP_MAX = [:max_ap, :mmap, :ap_max, :mxap, :maxap, :mapp]
-
   def self.fill_ap
-    found = false
+    return false unless Object.const_defined?(:ATB) && ATB.const_defined?(:MAX_AP)
+    return false unless $game_party && $game_party.in_battle
+    mx = ATB::MAX_AP
     $game_party.members.each do |a|
       begin
-        cur = nil
-        if a.respond_to?(:ap)
-          cur = a.ap
-        elsif a.instance_variable_defined?(:@ap)
-          cur = a.instance_variable_get(:@ap)
-        end
-        next unless cur.is_a?(Numeric)
-        found = true
-        mx = nil
-        AP_MAX.each do |m|
-          if a.respond_to?(m)
-            v = a.send(m)
-            if v.is_a?(Numeric) && v > 0
-              mx = v
-              break
-            end
-          end
-        end
-        if mx.nil?
-          [:@max_ap, :@ap_max, :@mmap, :@maxap].each do |iv|
-            if a.instance_variable_defined?(iv)
-              v = a.instance_variable_get(iv)
-              if v.is_a?(Numeric) && v > 0
-                mx = v
-                break
-              end
-            end
-          end
-        end
-        mx = 100 if mx.nil?
-        next if cur >= mx
-        if a.respond_to?(:ap=)
-          a.ap = mx
-        else
-          a.instance_variable_set(:@ap, mx)
-        end
+        next unless a.alive?
+        a.ap = mx if a.ap.is_a?(Numeric) && a.ap < mx
       rescue Exception => ex
         log(ex)
       end
     end
-    found
+    true
   end
 
   def self.ap_found?
@@ -503,18 +469,7 @@ module KGMod
         end
       end
     end
-    if OPT[:ap] && @modal == 0
-      @apc = (@apc || 0) + 1
-      if @apc >= 10
-        @apc = 0
-        run = false
-        begin
-          run = $game_map && $game_map.interpreter.running?
-        rescue Exception
-        end
-        fill_ap unless run
-      end
-    end
+    fill_ap if OPT[:ap] && @modal == 0
     if OPT[:gold]
       g = MAX_GOLD - $game_party.gold
       $game_party.gain_gold(g) if g > 0
@@ -553,7 +508,7 @@ class Scene_Base
     kg_update_basic
     begin
       KGMod.tick
-      if !@kg_main && !KGMod.modal? && is_a?(Scene_Map)
+      if !KGMod.modal? && ((!@kg_main && is_a?(Scene_Map)) || (Object.const_defined?(:Scene_Battle) && is_a?(Scene_Battle)))
         if KGMod.menu_pressed?
           Sound.play_ok
           KGMod.run_modal(Scene_KGMod)
@@ -731,6 +686,15 @@ module KGScene
 
   def done?
     @done
+  end
+
+  def terminate
+    if @modal
+      dispose_all_windows
+      dispose_main_viewport
+    else
+      super
+    end
   end
 
   def finish

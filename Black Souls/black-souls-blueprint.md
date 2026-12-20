@@ -5,9 +5,9 @@ Tur: Internal (oyunun icinde calisan Ruby scripti)
 Kurulum (bagimsiz paket): 1_INSTALL.bat (Windows'un kendi PowerShell'i + C#; Python, .NET SDK, Java gerekmez). Yedek: Game.rgss3a.kgbak. Kaldirma: 2_UNINSTALL.bat (yedegi geri yukler, yedek yoksa veya yedek de yamaliysa Game.rgss3a icinden KG Mod Menu scriptini siler). Yedek yol: 1B_INSTALL_dotnet.bat (sadece .NET 8 SDK varsa)
 KG Trainer PC 1.28.0: Steam kutuphanelerinde otomatik yol bulma, Open'da otomatik patch + oyunu baslatma, Trash/Remove'da orijinal Game.rgss3a geri yuklenir, "Remove mods on exit" acikken cikista geri yuklenir
 Tus: Insert (menuden degistirilebilir: Insert, Home, End, Delete, F6, F7, F8)
-Kontrol: Yukari/Asagi sec, Sol/Sag bolum, Enter/Z kullan, Insert/X kapat (Insert'i 0.5 sn basili tutmak her ekranda zorla kapatir; (bekci thread kaldirildi, savasta donmayi artiriyor olabilir); sayi giris ekrani da Insert ile kapanir)
+Kontrol: Yukari/Asagi sec, Sol/Sag bolum, Enter/Z kullan, Insert/X kapat (Insert'i 0.5 sn basili tutmak her ekranda zorla kapatir; menu modal kapanirken Scene_Base#terminate'in Graphics.freeze'i atlanir (ekran donuk kaliyordu, donma sebebi buydu); sayi giris ekrani da Insert ile kapanir)
 Dil: English / Turkce / Russkiy
-Savas, harita ve cutscene/olay beklemelerinde acilir ve kapanir (menu artik her zaman kendi dongusunde calisir, sahne yigininda beklemez). Savasta menu savas baslangic mesajinda (Appeared) acilmaz, savas ana dongusune gecince acilir (baslangic mesajinda acilinca donuyordu). Script iki kez yuklenirse ikinci yukleme yok sayilir.
+Savas, harita ve cutscene/olay beklemelerinde acilir ve kapanir (menu artik her zaman kendi dongusunde calisir, sahne yigininda beklemez). Savasta menu ATB bekleme dongusunun icinde de acilir. Script iki kez yuklenirse ikinci yukleme yok sayilir.
 Hata kaydi: kg_error.txt (sadece hata olursa, oyun klasorunde Game.exe'nin yaninda). Gecici teshis: kg_trace.txt (menu her acildiginda ilk adimlari yazar; savasta donma sebebi bulununca kaldirilacak)
 Durum: Menu acilisi kullanici tarafindan dogrulandi. Diger tum ozellikler oyunda DENENMEDI; sahte oyun ortaminda (stub) test edildi. Yuzdeler "oyunda calisma ihtimali"dir. KG Trainer WPF entegrasyonu bu ortamda derlenemedi/denenemedi (Core.cs ve patcher derlendi).
 
@@ -18,7 +18,7 @@ Durum: Menu acilisi kullanici tarafindan dogrulandi. Diger tum ozellikler oyunda
 - Infinite MP (toggle). %85
 - Level Up Party +1 / +10. %80
 - Max All Stats: tum parametrelere +500, HP/MP full. %75
-- Infinite AP (toggle): AP degerini 10 karede bir maksimumda tutar (menu aciksa ve olay/cutscene calisirken dokunmaz); oyundaki AP'nin ismi bilinmedigi icin ap/max_ap/mmap gibi olasi adlara bakar, bulamazsa 'AP not found' yazar. %60
+- Infinite AP (toggle): oyun ATB savas sistemi kullanir (AP 0..ATB::MAX_AP=4000, Game_Battler#ap); savasta her karede takim uyelerinin AP'si 4000'e (%100) cekilir. Menu aciksa dokunmaz. %80
 - Learn All Skills. %70
 - Remove All States. %85
 
