@@ -180,13 +180,46 @@ module KGMod
     @modal > 0
   end
 
+  class KGForce < Exception
+  end
+
+  def self.start_dog
+    return if @dog
+    @beat = Time.now.to_f
+    @forced = false
+    @dog = Thread.new do
+      held = 0
+      loop do
+        begin
+          sleep 0.1
+          if @modal > 0 && down?(menu_vk)
+            held += 1
+          else
+            held = 0
+          end
+          if held >= 20
+            held = 0
+            if @modal > 0 && Time.now.to_f - @beat > 0.8
+              @forced = true
+              Thread.main.raise(KGForce, 'watchdog')
+            end
+          end
+        rescue Exception
+        end
+      end
+    end
+  end
+
   def self.run_modal(cls)
+    start_dog
     sc = cls.new
     sc.modal = true
     @modal += 1
+    @forced = false
     begin
       sc.start
-      until sc.done?
+      until sc.done? || @forced
+        @beat = Time.now.to_f
         f = Graphics.frame_count
         pk = down?(menu_vk)
         sc.update
@@ -199,7 +232,10 @@ module KGMod
           Input.update
         end
       end
+    rescue KGForce
+      log(RuntimeError.new('watchdog forced close'))
     ensure
+      @forced = false
       begin
         sc.terminate
       rescue Exception => e
@@ -482,7 +518,18 @@ module KGMod
         end
       end
     end
-    fill_ap if OPT[:ap]
+    if OPT[:ap] && @modal == 0
+      @apc = (@apc || 0) + 1
+      if @apc >= 10
+        @apc = 0
+        run = false
+        begin
+          run = $game_map && $game_map.interpreter.running?
+        rescue Exception
+        end
+        fill_ap unless run
+      end
+    end
     if OPT[:gold]
       g = MAX_GOLD - $game_party.gold
       $game_party.gain_gold(g) if g > 0
