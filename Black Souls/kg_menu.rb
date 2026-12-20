@@ -1,4 +1,6 @@
 # encoding: utf-8
+unless defined?(KGMod_Loaded)
+KGMod_Loaded = true
 module KGMod
   OPT = {
     :god => false, :mp => false, :ap => false, :gold => false, :ohk => false,
@@ -568,7 +570,7 @@ class Scene_Base
     kg_update_basic
     begin
       KGMod.tick
-      if !@kg_main && !KGMod.modal? && (is_a?(Scene_Map) || (Object.const_defined?(:Scene_Battle) && is_a?(Scene_Battle)))
+      if !@kg_main && !KGMod.modal? && is_a?(Scene_Map)
         if KGMod.menu_pressed?
           Sound.play_ok
           KGMod.run_modal(Scene_KGMod)
@@ -1313,4 +1315,5 @@ class Scene_KGGive < Scene_Base
       finish
     end
   end
+end
 end

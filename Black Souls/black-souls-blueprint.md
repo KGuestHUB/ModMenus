@@ -7,7 +7,7 @@ KG Trainer PC 1.28.0: Steam kutuphanelerinde otomatik yol bulma, Open'da otomati
 Tus: Insert (menuden degistirilebilir: Insert, Home, End, Delete, F6, F7, F8)
 Kontrol: Yukari/Asagi sec, Sol/Sag bolum, Enter/Z kullan, Insert/X kapat (Insert'i 0.5 sn basili tutmak her ekranda zorla kapatir; menu dongusu donsa bile bekci thread Insert 2 sn basili tutulunca menuyu zorla kapatir (kg_error.txt'ye 'watchdog forced close' yazar); sayi giris ekrani da Insert ile kapanir)
 Dil: English / Turkce / Russkiy
-Savas, harita ve cutscene/olay beklemelerinde acilir ve kapanir (menu artik her zaman kendi dongusunde calisir, sahne yigininda beklemez)
+Savas, harita ve cutscene/olay beklemelerinde acilir ve kapanir (menu artik her zaman kendi dongusunde calisir, sahne yigininda beklemez). Savasta menu savas baslangic mesajinda (Appeared) acilmaz, savas ana dongusune gecince acilir (baslangic mesajinda acilinca donuyordu). Script iki kez yuklenirse ikinci yukleme yok sayilir.
 Hata kaydi: kg_error.txt (sadece hata olursa)
 Durum: Menu acilisi kullanici tarafindan dogrulandi. Diger tum ozellikler oyunda DENENMEDI; sahte oyun ortaminda (stub) test edildi. Yuzdeler "oyunda calisma ihtimali"dir. KG Trainer WPF entegrasyonu bu ortamda derlenemedi/denenemedi (Core.cs ve patcher derlendi).
 
