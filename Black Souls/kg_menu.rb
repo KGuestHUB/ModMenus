@@ -115,7 +115,7 @@ module KGMod
     'Sins set to ' => 'Sins ayarlandı: ', 'EXP given: ' => 'EXP verildi: ', 'Added: ' => 'Eklendi: ',
     'Removed: ' => 'Çıkarıldı: ', 'Invalid ID' => 'Geçersiz ID', 'Party needs 1 member' => 'Takımda en az 1 üye olmalı',
     'Stat set' => 'Stat ayarlandı', 'Map not found' => 'Harita bulunamadı', 'Teleporting' => 'Işınlanıyor',
-    'Party healed' => 'Takım iyileşti', 'Enemy HP set to 1' => 'Düşman canı 1 yapıldı',
+    'Party healed' => 'Takım iyileşti', 'Fix Black Screen' => 'Siyah Ekranı Düzelt', 'Screen fixed' => 'Ekran düzeltildi', 'Enemy HP set to 1' => 'Düşman canı 1 yapıldı',
     'Key items given: ' => 'Anahtar eşya verildi: ', 'Candy added' => 'Candy eklendi',
     'Synthesis made cheap' => 'Sentez ucuzlatıldı', 'Not found' => 'Bulunamadı', 'Saved' => 'Kaydedildi',
     'Variable set' => 'Değişken ayarlandı', 'Switch set' => 'Anahtar ayarlandı', 'Setting saved' => 'Ayar kaydedildi'
@@ -197,7 +197,7 @@ module KGMod
     'Sins set to ' => 'Sins задано: ', 'EXP given: ' => 'Опыт выдан: ', 'Added: ' => 'Добавлен: ',
     'Removed: ' => 'Убран: ', 'Invalid ID' => 'Неверный ID', 'Party needs 1 member' => 'Нужен хотя бы 1 герой',
     'Stat set' => 'Стат задан', 'Map not found' => 'Карта не найдена', 'Teleporting' => 'Телепорт',
-    'Party healed' => 'Отряд вылечен', 'Enemy HP set to 1' => 'HP врагов = 1',
+    'Party healed' => 'Отряд вылечен', 'Fix Black Screen' => 'Исправить чёрный экран', 'Screen fixed' => 'Экран исправлен', 'Enemy HP set to 1' => 'HP врагов = 1',
     'Key items given: ' => 'Ключевых предметов: ', 'Candy added' => 'Candy добавлено',
     'Synthesis made cheap' => 'Синтез удешевлён', 'Not found' => 'Не найдено',
     'Variable set' => 'Переменная задана', 'Switch set' => 'Переключатель задан'
@@ -320,6 +320,53 @@ module KGMod
     @pend
   end
 
+  def self.scr
+    return $game_map.screen if $game_map && $game_map.respond_to?(:screen)
+    $game_screen
+  end
+
+  def self.fix_screen
+    s = scr
+    if s
+      s.clear_fade
+      s.clear_flash
+      s.clear_shake
+      s.clear_tone
+      s.clear_pictures
+    end
+    Graphics.brightness = 255
+    @watch = nil
+  end
+
+  def self.snap_tone
+    tn = scr.tone
+    [tn.red, tn.green, tn.blue, tn.gray]
+  rescue Exception
+    nil
+  end
+
+  def self.watch_tick
+    return unless @watch
+    return if @pend
+    @watch[1] += 1
+    if @watch[1] > 36000
+      @watch = nil
+      return
+    end
+    return if @watch[1] < 40
+    return unless $game_map && $game_player && $game_message
+    return if $game_map.interpreter.running? || $game_message.busy? || $game_player.transfer?
+    tone = @watch[0]
+    @watch = nil
+    s = scr
+    s.clear_fade
+    s.clear_flash
+    s.clear_shake
+    s.clear_pictures
+    s.tone.set(Tone.new(tone[0], tone[1], tone[2], tone[3])) if tone
+    Graphics.brightness = 255
+  end
+
   def self.pend_tick
     return unless @pend
     @pend[3] += 1
@@ -342,10 +389,12 @@ module KGMod
     return t('Only on map') unless map_ready?
     if it[1] == :ce
       $game_temp.reserve_common_event(it[2])
+      @watch = [snap_tone, 0]
       return t('Playing')
     end
     ip = $game_map.interpreter
     return t('Event is running') if ip.running?
+    @watch = [snap_tone, 0]
     if $game_map.map_id == it[5]
       ip.setup(it[3], it[2])
     else
@@ -882,6 +931,7 @@ class Scene_Map
     end
     begin
       KGMod.pend_tick
+      KGMod.watch_tick
     rescue Exception => e
       KGMod.log(e)
     end
@@ -1106,7 +1156,8 @@ class Window_KGMod < Window_Base
                   [:nosym, 'Ignore Enemy Symbols'], [:tp, 'Teleport To Map'],
                   [:savepos, 'Save Position'], [:gopos, 'Load Position']]],
     ['World', [[:gspeed, 'Game Speed'], [:setspeed, 'Set Game Speed'],
-               [:savea, 'Save Anywhere'], [:menua, 'Menu Anywhere']]],
+               [:savea, 'Save Anywhere'], [:menua, 'Menu Anywhere'],
+               [:fixscreen, 'Fix Black Screen']]],
     ['Cutscene', [[:cutscene, 'Play Cutscene'], [:animcut, 'Play Animated Cutscene']]],
     ['Settings', [[:lang, 'Language'], [:key, 'Menu Key'], [:color, 'Menu Color'],
                   [:auto, 'Auto Config Save'], [:hot, 'Hotkeys (Ctrl + 1-8)']]]
@@ -1341,6 +1392,9 @@ class Scene_KGMod < Scene_Base
         push(Scene_KGCut)
         refresh_note
       end
+    when :fixscreen
+      KGMod.fix_screen
+      say(KGMod.t('Screen fixed'))
     when :heal
       KGMod.heal_party
       say(KGMod.t('Party healed'))
