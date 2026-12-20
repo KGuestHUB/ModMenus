@@ -1,7 +1,7 @@
 # encoding: utf-8
 module KGMod
   OPT = {
-    :god => false, :mp => false, :gold => false, :ohk => false,
+    :god => false, :mp => false, :ap => false, :gold => false, :ohk => false,
     :noenc => false, :wall => false, :speed => false, :gspeed => false,
     :savea => false, :menua => false, :auto => false
   }
@@ -36,7 +36,11 @@ module KGMod
   TR_TR = {
     'Player' => 'Oyuncu', 'Economy' => 'Ekonomi', 'Items' => 'Eşyalar',
     'Combat' => 'Savaş', 'Movement' => 'Hareket', 'World' => 'Dünya', 'Settings' => 'Ayarlar',
-    'God Mode' => 'God Modu', 'Infinite MP' => 'Sınırsız MP',
+    'God Mode' => 'God Modu', 'Infinite MP' => 'Sınırsız MP', 'Infinite AP' => 'Sınırsız AP',
+    'Save Position' => 'Konumu Kaydet', 'Load Position' => 'Konuma Dön',
+    'Position saved' => 'Konum kaydedildi', 'Position loaded' => 'Konuma dönüldü',
+    'No saved position' => 'Kayıtlı konum yok', 'Only on map' => 'Sadece haritada',
+    'AP not found' => 'AP değeri bulunamadı',
     'Level Up Party (+1)' => 'Takımı Yükselt (+1)',
     'Level Up Party (+10)' => 'Takımı Yükselt (+10)',
     'Max All Stats' => 'Tüm Statları Maksimuma Çıkar',
@@ -81,7 +85,11 @@ module KGMod
   TR_RU = {
     'Player' => 'Игрок', 'Economy' => 'Экономика', 'Items' => 'Предметы',
     'Combat' => 'Бой', 'Movement' => 'Движение', 'World' => 'Мир', 'Settings' => 'Настройки',
-    'God Mode' => 'Режим бога', 'Infinite MP' => 'Бесконечная мана',
+    'God Mode' => 'Режим бога', 'Infinite MP' => 'Бесконечная мана', 'Infinite AP' => 'Бесконечные AP',
+    'Save Position' => 'Сохранить позицию', 'Load Position' => 'Вернуться на позицию',
+    'Position saved' => 'Позиция сохранена', 'Position loaded' => 'Возвращено на позицию',
+    'No saved position' => 'Нет сохранённой позиции', 'Only on map' => 'Только на карте',
+    'AP not found' => 'AP не найдены',
     'Level Up Party (+1)' => 'Повысить уровень (+1)',
     'Level Up Party (+10)' => 'Повысить уровень (+10)',
     'Max All Stats' => 'Макс. все параметры',
@@ -335,6 +343,99 @@ module KGMod
     end
   end
 
+  AP_MAX = [:max_ap, :mmap, :ap_max, :mxap, :maxap, :mapp]
+
+  def self.fill_ap
+    found = false
+    $game_party.members.each do |a|
+      begin
+        cur = nil
+        if a.respond_to?(:ap)
+          cur = a.ap
+        elsif a.instance_variable_defined?(:@ap)
+          cur = a.instance_variable_get(:@ap)
+        end
+        next unless cur.is_a?(Numeric)
+        found = true
+        mx = nil
+        AP_MAX.each do |m|
+          if a.respond_to?(m)
+            v = a.send(m)
+            if v.is_a?(Numeric) && v > 0
+              mx = v
+              break
+            end
+          end
+        end
+        if mx.nil?
+          [:@max_ap, :@ap_max, :@mmap, :@maxap].each do |iv|
+            if a.instance_variable_defined?(iv)
+              v = a.instance_variable_get(iv)
+              if v.is_a?(Numeric) && v > 0
+                mx = v
+                break
+              end
+            end
+          end
+        end
+        mx = 100 if mx.nil?
+        next if cur >= mx
+        if a.respond_to?(:ap=)
+          a.ap = mx
+        else
+          a.instance_variable_set(:@ap, mx)
+        end
+      rescue Exception => ex
+        log(ex)
+      end
+    end
+    found
+  end
+
+  def self.ap_found?
+    return false unless $game_party
+    $game_party.members.any? do |a|
+      begin
+        (a.respond_to?(:ap) && a.ap.is_a?(Numeric)) ||
+          (a.instance_variable_defined?(:@ap) && a.instance_variable_get(:@ap).is_a?(Numeric))
+      rescue Exception
+        false
+      end
+    end
+  end
+
+  def self.map_ready?
+    begin
+      return false unless $game_player && $game_map
+      return false if battle_scene?
+      true
+    rescue Exception
+      false
+    end
+  end
+
+  def self.save_pos
+    return false unless map_ready?
+    @pos = [$game_map.map_id, $game_player.x, $game_player.y, $game_player.direction]
+    true
+  end
+
+  def self.load_pos
+    return false unless @pos && map_ready?
+    mid, x, y, d = @pos
+    if mid == $game_map.map_id
+      $game_player.moveto(x, y)
+      $game_player.set_direction(d)
+      if $game_player.respond_to?(:followers) && $game_player.followers.respond_to?(:synchronize)
+        $game_player.followers.synchronize(x, y, d)
+      end
+      $game_player.straighten if $game_player.respond_to?(:straighten)
+    else
+      $game_player.reserve_transfer(mid, x, y, d)
+    end
+    true
+  end
+
   def self.kill_enemies
     n = 0
     return 0 unless battle_scene?
@@ -381,6 +482,7 @@ module KGMod
         end
       end
     end
+    fill_ap if OPT[:ap]
     if OPT[:gold]
       g = MAX_GOLD - $game_party.gold
       $game_party.gain_gold(g) if g > 0
@@ -642,7 +744,7 @@ end
 class Window_KGMod < Window_Base
   LH = 24
   SECTIONS = [
-    ['Player', [[:god, 'God Mode'], [:mp, 'Infinite MP'], [:lvup, 'Level Up Party (+1)'],
+    ['Player', [[:god, 'God Mode'], [:mp, 'Infinite MP'], [:ap, 'Infinite AP'], [:lvup, 'Level Up Party (+1)'],
                 [:lvup10, 'Level Up Party (+10)'], [:stats, 'Max All Stats'],
                 [:skills, 'Learn All Skills'], [:states, 'Remove All States']]],
     ['Economy', [[:gold, 'Infinite Gold'], [:setgold, 'Set Gold']]],
@@ -650,7 +752,8 @@ class Window_KGMod < Window_Base
                [:equips, 'Add 99 All Weapons/Armor'], [:reset, 'Reset Inventory']]],
     ['Combat', [[:ohk, 'One Hit Kill'], [:noenc, 'No Encounters'],
                 [:kill, 'Kill Enemies (In Battle)'], [:win, 'Instant Win']]],
-    ['Movement', [[:wall, 'Noclip (Walk Through Walls)'], [:speed, 'Fast Walk']]],
+    ['Movement', [[:wall, 'Noclip (Walk Through Walls)'], [:speed, 'Fast Walk'],
+                   [:savepos, 'Save Position'], [:gopos, 'Load Position']]],
     ['World', [[:gspeed, 'Game Speed'], [:setspeed, 'Set Game Speed'],
                [:savea, 'Save Anywhere'], [:menua, 'Menu Anywhere']]],
     ['Settings', [[:lang, 'Language'], [:key, 'Menu Key'], [:color, 'Menu Color'],
@@ -659,7 +762,7 @@ class Window_KGMod < Window_Base
 
   def initialize
     w = [580, Graphics.width - 16].min
-    h = LH * 8 + 32
+    h = LH * 9 + 32
     super((Graphics.width - w) / 2, (Graphics.height - h) / 2, w, h)
     @sec = 0
     @index = 0
@@ -821,11 +924,26 @@ class Scene_KGMod < Scene_Base
       KGMod.toggle(k)
       Sound.play_ok
       @win.refresh
+      say(KGMod.t('AP not found')) if k == :ap && KGMod::OPT[:ap] && !KGMod.ap_found?
       return
     end
     Sound.play_ok
     @confirm = false unless k == :reset
     case k
+    when :savepos
+      if KGMod.save_pos
+        say(KGMod.t('Position saved'))
+      else
+        say(KGMod.t('Only on map'))
+      end
+    when :gopos
+      if !KGMod.map_ready?
+        say(KGMod.t('Only on map'))
+      elsif KGMod.load_pos
+        say(KGMod.t('Position loaded'))
+      else
+        say(KGMod.t('No saved position'))
+      end
     when :lang
       KGMod::CFG[:lang] = (KGMod::CFG[:lang] + 1) % KGMod::LANGS.size
       KGMod.save
