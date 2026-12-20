@@ -492,10 +492,7 @@ module KGMod
       $game_system.menu_disabled = false if OPT[:menua]
     end
     if $game_player
-      if OPT[:wall]
-        $game_player.instance_variable_set(:@through, true)
-        @thru = true
-      elsif @thru
+      if @thru
         $game_player.instance_variable_set(:@through, false)
         @thru = false
       end

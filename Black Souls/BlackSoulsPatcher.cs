@@ -69,10 +69,45 @@ namespace KGTrainer.BlackSouls
             string arc = Path.Combine(gameDir, "Game.rgss3a");
             string bak = arc + ".kgbak";
             RemoveLoose(gameDir);
-            if (!File.Exists(bak)) return "Nothing to restore.";
-            if (File.Exists(arc)) File.Delete(arc);
-            File.Move(bak, arc);
-            return "Original Game.rgss3a restored.";
+            string msg;
+            if (File.Exists(bak))
+            {
+                if (File.Exists(arc)) File.Delete(arc);
+                File.Move(bak, arc);
+                msg = "Original Game.rgss3a restored.";
+            }
+            else
+            {
+                msg = "No backup found.";
+            }
+            if (File.Exists(arc) && StripMenu(arc))
+                msg += " KG menu script removed from Game.rgss3a.";
+            else if (!File.Exists(bak) && msg == "No backup found.")
+                msg = "Nothing to restore.";
+            return msg;
+        }
+
+        static bool StripMenu(string arc)
+        {
+            uint seed;
+            List<ArcEntry> entries = ReadArchive(arc, out seed);
+            int si = -1;
+            for (int i = 0; i < entries.Count; i++)
+            {
+                if (string.Equals(NameOf(entries[i]), ScriptsPath, StringComparison.OrdinalIgnoreCase)) { si = i; break; }
+            }
+            if (si < 0) return false;
+            List<ScriptEntry> scripts = LoadScripts(entries[si].Data);
+            int n = scripts.RemoveAll(delegate (ScriptEntry e) { return Encoding.UTF8.GetString(e.Name) == MenuName; });
+            if (n == 0) return false;
+            entries[si].Data = DumpScripts(scripts);
+            entries[si].FileKey = 0x5A5A1234;
+            byte[] outArc = WriteArchive(entries, seed);
+            string tmp = arc + ".kgtmp";
+            File.WriteAllBytes(tmp, outArc);
+            File.Delete(arc);
+            File.Move(tmp, arc);
+            return true;
         }
 
         public static bool IsInstalled(string gameDir)

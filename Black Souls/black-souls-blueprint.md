@@ -2,7 +2,7 @@
 
 Oyun: BLACK SOULS (RPG Maker VX Ace, Steam AppID 3755860, Game.rgss3a, RGSS301)
 Tur: Internal (oyunun icinde calisan Ruby scripti)
-Kurulum (bagimsiz paket): 1_INSTALL.bat (Windows'un kendi PowerShell'i + C#; Python, .NET SDK, Java gerekmez). Yedek: Game.rgss3a.kgbak. Kaldirma: 2_UNINSTALL.bat. Yedek yol: 1B_INSTALL_dotnet.bat (sadece .NET 8 SDK varsa)
+Kurulum (bagimsiz paket): 1_INSTALL.bat (Windows'un kendi PowerShell'i + C#; Python, .NET SDK, Java gerekmez). Yedek: Game.rgss3a.kgbak. Kaldirma: 2_UNINSTALL.bat (yedegi geri yukler, yedek yoksa veya yedek de yamaliysa Game.rgss3a icinden KG Mod Menu scriptini siler). Yedek yol: 1B_INSTALL_dotnet.bat (sadece .NET 8 SDK varsa)
 KG Trainer PC 1.28.0: Steam kutuphanelerinde otomatik yol bulma, Open'da otomatik patch + oyunu baslatma, Trash/Remove'da orijinal Game.rgss3a geri yuklenir, "Remove mods on exit" acikken cikista geri yuklenir
 Tus: Insert (menuden degistirilebilir: Insert, Home, End, Delete, F6, F7, F8)
 Kontrol: Yukari/Asagi sec, Sol/Sag bolum, Enter/Z kullan, Insert/X kapat (Insert'i 0.5 sn basili tutmak her ekranda zorla kapatir; sayi giris ekrani da Insert ile kapanir)
@@ -18,6 +18,7 @@ Durum: Menu acilisi kullanici tarafindan dogrulandi. Diger tum ozellikler oyunda
 - Infinite MP (toggle). %85
 - Level Up Party +1 / +10. %80
 - Max All Stats: tum parametrelere +500, HP/MP full. %75
+- Infinite AP (toggle): AP degerini her karede maksimumda tutar; oyundaki AP'nin ismi bilinmedigi icin ap/max_ap/mmap gibi olasi adlara bakar, bulamazsa 'AP not found' yazar. %60
 - Learn All Skills. %70
 - Remove All States. %85
 
@@ -38,8 +39,9 @@ Durum: Menu acilisi kullanici tarafindan dogrulandi. Diger tum ozellikler oyunda
 - Instant Win. %75
 
 ### Movement
-- Noclip (toggle). %85
+- Noclip (toggle): player passable? true doner; @through ayarlanmaz, boylece dusmanlar/olaylar oyuncuya dokunup savas/olay tetikleyebilir. %85
 - Fast Walk (toggle). %80
+- Save Position / Load Position: haritada konum (harita, x, y, yon) kaydeder; ayni haritada aninda, baska haritadan reserve_transfer ile doner; savasta calismaz, oyun kapaninca silinir. %78
 
 ### World
 - Game Speed (toggle) + Set Game Speed (1x - 100x, yazarak): Graphics.update atlanarak hizlanir; menu acikken devre disi. Cok yuksek degerde ekran/ses takilabilir. %75
