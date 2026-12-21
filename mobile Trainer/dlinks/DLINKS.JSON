@@ -521,15 +521,32 @@
    "nm": "Hırt Simulator",
    "col": "#E53935",
    "pk": "com.fetaone.hirtsimulator",
-   "p": 1,
-   "gv": "1.0.7",
+   "p": 0,
+   "gv": "1.0.8.1",
    "tr": "~jdXJupD2g9pVa4piMI324beYt5lt61O79UCDSajPvDLe4oTlP3zc8ecOCkXF7oPV4Xj1E5/Hzth+tGrcPNixHnFXI5uBvBw4T6SPtkneXx6QX/mrlbpJX5HXfJfTJqJPayIYmUpp3yEHkV17Zcam++MDxJf31GIqVP3rpSWOdzU=",
    "en": "~f6qHtqiT/FUKe+c9yX58wl+mxx6i14EAQQnMcEMeKtPxWvLAtwYRamLk0R+mCs//SQwRH6phEXbmRupBZpC9trKlLtQ/hheP7YEUKqcvpEYM92TPLF5/0uCrQGsCtLEJ0qlhBWg613QuUbhiFGlB5A==",
    "ru": "~HTPCnuhJ9XovUxam+vz4Jgpn0HCznWY7lEzD237YIb4GpSKHTDK1rYvHgOewPXS9fQ3R/6phMbnMr6JFJkllWDCNsX3yu6zgA07mWNXzMjG3zabMvqLagHxuU6ZuKiJZDtMLhHXfTz6T7PdXYzq/XLy7PMDc/08TZYsvAScYE6idM7bJfn2/FzWgePaHb8OOEdlIu9Xt3/lrPqltIHfyhbqhkDA+KLO0fgZjWINmK2I=",
    "f": [
-    "~aGkmY4wjbV8kajLQ/2wrRrbEEPTZu8+VQlNTAibDuzM7FO10xC0KEeIbld3bIMKkQdooNa7EdTz3LICjB1cjVA=="
+    "God Mode, Infinite Health, Energy, Hunger and Thirst, Character Size",
+    "Walk Speed, Spin Bot, Noclip, Fly",
+    "Infinite Fuel, Motorcycle Boost, Remove Speed Limit",
+    "Money, Freeze Time, Game Speed",
+    "Freeze NPCs, Bring NPC, Kill All NPCs",
+    "Never Wanted, Wanted Level",
+    "One Hit Kill, Infinite Ammo and Range, Wallbang, No Recoil, Rapid Fire",
+    "Silent Aim, Auto Shoot, Show FOV",
+    "Camera FOV, Height, Distance",
+    "Bullet Tracer, Impact Flash, Custom Crosshair"
    ],
-   "img": "Image 24.png"
+   "img": "Image 24.png",
+   "l": "VhtVw3j4ENtdeerrkny2E7akWTadRNRBkhT8Pp1m96oyNDtjBDDuCZiiLX2kc9B+fR+kHvkx4kqhkXREQFf/rpHhHzhjbmZzrWoVACkn/nSzwtZUCaDKwkvH5Wu8F12T",
+   "v": "v1",
+   "b": 1,
+   "n": 82,
+   "log": [
+    "v1: First release - Player, Movement, Vehicle, Economy, World, NPCs, Police, Weapons, Silent Aim, Camera, Visuals (Bullet Tracer, Impact, Crosshair), Misc"
+   ],
+   "d": "2026-12-21"
   }
  ]
 }
