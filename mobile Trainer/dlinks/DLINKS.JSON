@@ -540,11 +540,11 @@
    ],
    "img": "Image 24.png",
    "l": "VhtVw3j4ENtdeerrkny2E7akWTadRNRBkhT8Pp1m96oyNDtjBDDuCZiiLX2kc9B+fR+kHvkx4kqhkXREQFf/rpHhHzhjbmZzrWoVACkn/nSzwtZUCaDKwkvH5Wu8F12T",
-   "v": "v1",
-   "b": 1,
+   "v": "v9",
+   "b": 9,
    "n": 82,
    "log": [
-    "v1: First release - Player, Movement, Vehicle, Economy, World, NPCs, Police, Weapons, Silent Aim, Camera, Visuals (Bullet Tracer, Impact, Crosshair), Misc"
+    "v9: Visuals tab added (Bullet Tracer, Impact Flash, Custom Crosshair), Silent Aim, Spin Bot, Remove Speed Limit, Infinite Range, NPC spawner"
    ],
    "d": "2026-12-21"
   }
