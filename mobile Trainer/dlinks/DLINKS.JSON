@@ -550,6 +550,29 @@
     "v9: Visuals tab added (Bullet Tracer, Impact Flash, Custom Crosshair), Silent Aim, Spin Bot, Remove Speed Limit, Infinite Range, NPC spawner"
    ],
    "d": "2026-12-21"
+  },
+  {
+   "c": "PVZ",
+   "i": "plantsvszombies",
+   "nm": "Plants vs Zombies",
+   "col": "#43A047",
+   "pk": "com.ea.game.pvzfree_row",
+   "p": 1,
+   "gv": "3.19.0",
+   "tr": "~grVJUMc8pzW4PPLs/lRLUfdnOrfdmyPVC21/YSs/Pa+JuSxEuqRmacVEYZ/FNVrrEcRjBRzMXkXvRIn0e+gWVvlcrxDVXgp+Q0l4/yjBJd5YaQyVM9cH7+eulvkJDjEEakelLSynCxSlKo9z0oo04w==",
+   "en": "~BsZ/kPw5yBOfC3Lfyinxyv9V055XNo0J+KICUyzwZU5PwRA+F87JZuq6ksKJRWnxAQcyWrnfZvf2iboTXUdomsPbWcNBjXsfwi+wOKZq2dtEldlRXCbF4ocKhkDNVS6g",
+   "ru": "~09jpozVwEzP6KijkrTYn1mNOLvNDAi9gX+qZLNMVTpYUzr1JDVzG1Gxp4AWYg75Cojd8zvI7K3GfALBeNR8n1sKYTpQXiPGonyCs4/VIJCVJsr98HVfsFRJ7ua8DPOxEoatOH4grU6W9Sj3nMEMj12rSDT8LmmlgUwTC6Ub6VQDBxttUqDN3r6AoptuUvhQC",
+   "f": [
+    "~SYJSrcXibwOxEw+eTfECpCgrij8MK20WZyaOF+eJOCD2dsaBVAzr2Za7E0UyUcfn4wJ2se9OlnqRnIywzLmMx7ssYKswIYAQ8XswWLNjmTWSROi+9sDqH7boTkdjl9vx",
+    "~lUghorIGbqlfRJb5d/Gw8vzcWQyO9oZm49tVKShspznD5Rf4JV3XHBC/brDjbCFd4qoh8uZ6ibcV9TC+rR+6Lmr8S7+2LNwseyLcxVmxDuM=",
+    "~lLoasuoGDblw4NRyGHGSJgXlvPh0ZH1PRdqFZFo7pj1+5SEDNFLFUIgM2wpkxJqqbnJ8wNfLDofVWo/S840z8IBHoBYbzjFKot2kDE8AZjo=",
+    "~VIgYu4fSNtH9e/mP6URtwFTCl8IRHbVnRc6spLd/QqmWvUY9mpaYq04j1dl5Ox94Kr6/fbSAFQCMQ4HfRoSK51tmCk8jGhWsDGA0nuiBR6aO/Iz+1lPQDtMX0H5uW3//",
+    "~sRxXKbZjchgJ4+CEEnoXDXTI+vXOlj2OAZccPpTn5c8hgZZp6UvrORzJPLaGzjlBbRJedTubxfH58rT7S/exB5QoJ66Q161IximEc9YndkQ=",
+    "~SW+/kzuLmVQfgJIB3SashKHEi43x57YMYsu/NpzLHbGFETbNCLrMbWBH19TdL+rgk6mC8bfF5PClwxSZkYa/LA==",
+    "~ArMSOE7YvQ96VZtaIwCnRm2RGowT1ChuhKyC8et9bzR3sP8ROMQqf+EDpNIXwoZ9StsAtcSD4Q7H63dmJLyLn/wXYcDekCpyHOUNU1wU1bfmQ8kImnlGw7+qvLztI6O2",
+    "~yM64Ju+DNcPiLZ+drDaIAIRHkkPUlLFo3BhWrJjf6TPjtPvMYXhpZAcMvKJDJbralIIhC2+4irjiJYQnFFz7IA=="
+   ],
+   "img": "Image 25.png"
   }
  ]
 }
