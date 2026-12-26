@@ -581,21 +581,30 @@
    "nm": "Beat the Ragdoll 3D",
    "col": "#8E24AA",
    "pk": "no.evensoft.beattheragdoll3d",
-   "p": 1,
+   "p": 0,
    "gv": "10",
    "tr": "~g/WmW6zx0i0z/yglm9Ytoarg9W1oX3Q3kbDsstOTI4hUi5QJyxndV/eCU050O0nOpYXl0ik61ihnrDmhx0nkvm7Mq+XT7NjSiCLHYkUOfxbqIqXqXOTeNZ32Y6zE2a3JovCJ96kqP/w/WlFPX/UpJA==",
    "en": "~BMnzWbcM/sO9dDtS08J4rVregUv+xHbW1mY4eMvGkmwBTOFU0QFuetrwJK9Ox/T9nggkLuagIvzhH/O6BDPmNVlkCBrrodZ766z44mNEyfEe6di6Y4kz12satUnLp8bY",
    "ru": "~6UKiTe0NkSnCJ4B5VVCStvUT3YW/Nntmswy5rh4NBlQPKesoBoi55EnqzJMhKyWNhk0TK3QELyWOOMnCn8JPA/meht8QzIkLxHqR9OCNtIwdpGPv1CYzgKkH1xRmGFzojr3gGBfVRCGXBJoxVa0tj27pCEb/MfiZsYJXBmGGvHm/wHxvrktVlqfdPCpiUEMAdhWKIIW+rDtEl06Gy15WAQ==",
    "f": [
-    "~sXcEhZnUoGWQYLgzoM1twmreug1ky3vkGPBTgtPZPHx3/Si5na8s1jWaJ8KnaYb9qYcvGhXoj0oWgKxazgKvOpLmVnxTKX2nD/Cs1YhjTktrY+m7AUvrR0VDmY593D0c",
-    "~HWA+PciCJhVg+Gpbe6g5IV2m+rkSE4aZvnD4ZILFoZYj8f9qfWNcsMUoPrCrg5/5oj7uK5I/xh65D6xqlHYVnQ==",
-    "~x5NB5ADhg2GP3bj9Hlf46lnIz7gsAVqoLSPuIAKeZmW+F+IFvZjPfR31DFesKppL/19VtZBULnnStStMaafJOVAte/EZQ1hQkV7BV1mPIxB24SDJGjSwevNnB7SGVY41E92/oNJuiyv4T/NADWPlTQ==",
-    "~4ziMcxxznqe87rZj2dpwuON2hbLNF+dGY4hk7r9ZG0tRCOjxfR8UpPGM1VVRl+SEibgDjB6o/H5odt4yCrOEEA==",
-    "~g/qpLm4J7TQvwapQlFrxzXzC7uMUSjGgXhhbziQjh2u6+iFpRSoBOjqaGHmjEOKZL+9fUcjz8W1AoqtxJJXyB3kuPblp85kt5W9RLyZNGjY=",
-    "~wjyX8NfFK00QiLJO7/DkJ0dnrk2GR4E798SB2p9hgkaXIXrd44m0Ohp7EJT6jk5TYkq4V+wW3vNs3+K2mQsHkg==",
-    "~SYL7/B48ARForOcsBheQwt6k3TnPx44zarkxcPdW7CMGJeHIQWpFeS8ZgRE7YoIi"
+    "~Yld08W4d6tGgJef/AeSx1OsKSJWONPVVPpOmhDK58sUtkMGprXFAszJZD7b06yxN/ruQNK86Ka5GjdWxQyWl3nPTvZM0fKWgArZNOy5F5catlDjH0rPdZ4WjFotkEF9UvvuYj+op2lo5yDi41TUgX7Vj60+8sv7XW3X5+vRHZPc=",
+    "~imwWzHFPYKORNTaqcHGJDLU0AB1bwBvpJ1WrhS/Ug+moaSahwvxvhchaQc64TBuaXoHntWC9tttIhN7lGG13XC6Y0eZGniJy/T51gfNEpB9mv2rsSgXC3PaYJRYJr8va",
+    "~fk7I1j6dtjkT1tLgUz2HJtKrZDlIWHff9dL5DbFYC8aKTnvXkebJTkftUZnqnzDEWsszTa67GTGaH2t97qWytsl24/V3nb7j17Tjb3W4hAoQKOCtyYGm8T+XrRFoUZgm8IF5WsImWmPzk8j2gdX+6+DjuLrtoRQNfgoi5mU95Ks=",
+    "~4E31Bohf1nVlaBP5vWoHWjKAZ8IUVdA/NUfwtA4UmgxupXKt+J5d3d9pDJRGEGetQbwf7givX5TlOmnZDg6+k17NumI6I6cwFI5QLNqBoLAz8LBaFKGxWqcHXTzQhjlx",
+    "~4pPNS+/tVegh733vqbwY5PuTUcnbYmIRFgUgOJoe3pV6YpFM24Hzlqp/7LgjOvqRsMP7hDhsXfbQer6JgReKO2j2EM7JegNO3HyqaHVRNjY2/+4Ns8OcCI4J8yDBNeOA",
+    "~hIkKtRMdgDZkwRQLxuPnc8YJox9hcfbkULmTSMh1KcuMhlPu+pvfwHLxAsLlzYI+dGbaQZd8uWfUkucEmplYlg==",
+    "~LKtkJsWRMQcRvilJ7cVgeJEq+5WY5SX+VavxcG/F6tnXjudOuCTRs5bbiSbFwJswSA67dAjW6q+K3ibKhR6LOiZUQ93kS3RFXysLCrFUz86GXI6Eyu+fehrWzM3wT2nG",
+    "~HWIi/8yAWJu5cQrG3iNZmjyQiccjfw1R1britmHSjaxMcsNnRtUbHlaNOtIC2W6D+/Gl8bBF/66H7pSdatx+TvOicM2dhlK/790eAcNRY4U="
    ],
-   "img": "Image 26.png"
+   "img": "Image 26.png",
+   "v": "v1",
+   "b": 1,
+   "n": 48,
+   "d": "2026-12-26",
+   "l": "mDhLrznpoIP7KrhKmMW5Srb7tmd7drAKJbYbwIvML2ABwdHwnp9qsLTdzgygcDWeIDRo12tjcv2GFOFbDOmdTVsKykEAYP81l7F7brpIsYtZekVzwVF7vj/z+aa4jAzB",
+   "log": [
+    "~c9XwRMLAKtFqEg3ODnLRgNngkCtB17zYrP6jDrN+toIvw1gmipKLdzUiq2LAbozjQ2FsY1ajuqY2+Lt4m8aBGUSv4J5aRSfF4ZEQafk13PtM46m8rSdTGSBSzKspqKXP1FrXBuxnm9kwB/DTLApeBrF0RoEkd241Xk213PNXQUws5XqUSo+OOwOh2QvsIjg5"
+   ]
   },
   {
    "c": "MRB",
