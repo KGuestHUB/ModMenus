@@ -574,6 +574,47 @@
     "~yM64Ju+DNcPiLZ+drDaIAIRHkkPUlLFo3BhWrJjf6TPjtPvMYXhpZAcMvKJDJbralIIhC2+4irjiJYQnFFz7IA=="
    ],
    "img": "Image 25.png"
+  },
+  {
+   "c": "BTR3D",
+   "i": "beattheragdoll3d",
+   "nm": "Beat the Ragdoll 3D",
+   "col": "#8E24AA",
+   "pk": "no.evensoft.beattheragdoll3d",
+   "p": 1,
+   "gv": "10",
+   "tr": "~g/WmW6zx0i0z/yglm9Ytoarg9W1oX3Q3kbDsstOTI4hUi5QJyxndV/eCU050O0nOpYXl0ik61ihnrDmhx0nkvm7Mq+XT7NjSiCLHYkUOfxbqIqXqXOTeNZ32Y6zE2a3JovCJ96kqP/w/WlFPX/UpJA==",
+   "en": "~BMnzWbcM/sO9dDtS08J4rVregUv+xHbW1mY4eMvGkmwBTOFU0QFuetrwJK9Ox/T9nggkLuagIvzhH/O6BDPmNVlkCBrrodZ766z44mNEyfEe6di6Y4kz12satUnLp8bY",
+   "ru": "~6UKiTe0NkSnCJ4B5VVCStvUT3YW/Nntmswy5rh4NBlQPKesoBoi55EnqzJMhKyWNhk0TK3QELyWOOMnCn8JPA/meht8QzIkLxHqR9OCNtIwdpGPv1CYzgKkH1xRmGFzojr3gGBfVRCGXBJoxVa0tj27pCEb/MfiZsYJXBmGGvHm/wHxvrktVlqfdPCpiUEMAdhWKIIW+rDtEl06Gy15WAQ==",
+   "f": [
+    "~sXcEhZnUoGWQYLgzoM1twmreug1ky3vkGPBTgtPZPHx3/Si5na8s1jWaJ8KnaYb9qYcvGhXoj0oWgKxazgKvOpLmVnxTKX2nD/Cs1YhjTktrY+m7AUvrR0VDmY593D0c",
+    "~HWA+PciCJhVg+Gpbe6g5IV2m+rkSE4aZvnD4ZILFoZYj8f9qfWNcsMUoPrCrg5/5oj7uK5I/xh65D6xqlHYVnQ==",
+    "~x5NB5ADhg2GP3bj9Hlf46lnIz7gsAVqoLSPuIAKeZmW+F+IFvZjPfR31DFesKppL/19VtZBULnnStStMaafJOVAte/EZQ1hQkV7BV1mPIxB24SDJGjSwevNnB7SGVY41E92/oNJuiyv4T/NADWPlTQ==",
+    "~4ziMcxxznqe87rZj2dpwuON2hbLNF+dGY4hk7r9ZG0tRCOjxfR8UpPGM1VVRl+SEibgDjB6o/H5odt4yCrOEEA==",
+    "~g/qpLm4J7TQvwapQlFrxzXzC7uMUSjGgXhhbziQjh2u6+iFpRSoBOjqaGHmjEOKZL+9fUcjz8W1AoqtxJJXyB3kuPblp85kt5W9RLyZNGjY=",
+    "~wjyX8NfFK00QiLJO7/DkJ0dnrk2GR4E798SB2p9hgkaXIXrd44m0Ohp7EJT6jk5TYkq4V+wW3vNs3+K2mQsHkg==",
+    "~SYL7/B48ARForOcsBheQwt6k3TnPx44zarkxcPdW7CMGJeHIQWpFeS8ZgRE7YoIi"
+   ],
+   "img": "Image 26.png"
+  },
+  {
+   "c": "MRB",
+   "i": "mrbullet",
+   "nm": "Mr Bullet - Spy Puzzles",
+   "col": "#F9A825",
+   "pk": "com.lionstudios.mrbullet",
+   "p": 1,
+   "gv": "5.58",
+   "tr": "~b+L9QNsobrrr5IOUjAYHU5pvCNWoR3gs2BdLJTVn7Q7w4oy2P57NpMCBpF0S6ILan9vmTMYFDzLPgwnco3BgXCMmwVKSX5KVpcvQPwJ40I8Ya6H3OqE9T5BYtoSQbdyovcepWag5KZ6JktVXXQNo2A==",
+   "en": "~2chTApNqKDvrzz/FHE4dQHRgKcauelXxpR+hjKaP4Dl9Kn0wWuL/gU7Djx241T9+SH+fDE1T+U9xtIqioKHrMgo2rrIEyNTiRw914PoHVyptDxQ+rsWFdiHYU590s5Zi",
+   "ru": "~MbsLlmj6ZvSKVtHlShRHA8XzCnKTa2ccMAFGHpI6S3g7ZsIoXrDATdf4a4O1hXgY5sdkRo6tdRBCT/kFb9TRKfKLlj5R6R5k9J9iKueyMwg23V67UoUcyMvK+5VyQcZqWEX+ZPTueZlRYd9C4M5IZsnEFvbO6FyCJYMsBFu6oJgiFN+wjdUTnbti8gYrSEkK",
+   "f": [
+    "~1AmPHFWP873cysli2koKpganj8rY5Fgt7TXlA2SpNYh3aosAJ6uersM0BIyTRQAwRbvTa6+bp2TY0Sg7VCwOlw==",
+    "~DzRqBb6u7U1XQiipz4owbB5cW3Z4k9LaGWuvC5WtFyA8ITisgj4gaFqMcgJKqGGZ",
+    "~mUxu9hXXQtWHyI9+9fx+otX9IWjKqT67q6ALTZW1qsLq5zF5oE1x4H7wqJCE50Dz",
+    "~XO86BVo4+mUg/4CActbDjfHX3Mh5tvW6fqc3fGaFPxY="
+   ],
+   "img": "Image 27.png"
   }
  ]
 }
