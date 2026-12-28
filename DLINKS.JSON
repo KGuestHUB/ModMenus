@@ -533,7 +533,7 @@
    "col": "#E53935",
    "pk": "com.fetaone.hirtsimulator",
    "p": 0,
-   "gv": "1.0.8.1",
+   "gv": "1.0.9.5",
    "tr": "~jdXJupD2g9pVa4piMI324beYt5lt61O79UCDSajPvDLe4oTlP3zc8ecOCkXF7oPV4Xj1E5/Hzth+tGrcPNixHnFXI5uBvBw4T6SPtkneXx6QX/mrlbpJX5HXfJfTJqJPayIYmUpp3yEHkV17Zcam++MDxJf31GIqVP3rpSWOdzU=",
    "en": "~f6qHtqiT/FUKe+c9yX58wl+mxx6i14EAQQnMcEMeKtPxWvLAtwYRamLk0R+mCs//SQwRH6phEXbmRupBZpC9trKlLtQ/hheP7YEUKqcvpEYM92TPLF5/0uCrQGsCtLEJ0qlhBWg613QuUbhiFGlB5A==",
    "ru": "~HTPCnuhJ9XovUxam+vz4Jgpn0HCznWY7lEzD237YIb4GpSKHTDK1rYvHgOewPXS9fQ3R/6phMbnMr6JFJkllWDCNsX3yu6zgA07mWNXzMjG3zabMvqLagHxuU6ZuKiJZDtMLhHXfTz6T7PdXYzq/XLy7PMDc/08TZYsvAScYE6idM7bJfn2/FzWgePaHb8OOEdlIu9Xt3/lrPqltIHfyhbqhkDA+KLO0fgZjWINmK2I=",
@@ -555,7 +555,8 @@
    "b": 9,
    "n": 82,
    "log": [
-    "v9: Visuals tab added (Bullet Tracer, Impact Flash, Custom Crosshair), Silent Aim, Spin Bot, Remove Speed Limit, Infinite Range, NPC spawner"
+    "v9: Visuals tab added (Bullet Tracer, Impact Flash, Custom Crosshair), Silent Aim, Spin Bot, Remove Speed Limit, Infinite Range, NPC spawner",
+    "v9: Updated for game version 1.0.9.5 (all addresses checked, Spin Bot and facing fixed)"
    ],
    "d": "2026-12-21"
   },
