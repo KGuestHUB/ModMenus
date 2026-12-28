@@ -641,6 +641,47 @@
    "log": [
     "~Un7I2LZInCW9AI4x8CtMOr/uLOnoWRC8xaOeiCFY0HXYMIaVC8kBu5Iu2lg3lePaPLx2LVQReTO8YEBCv6yomKaE75O7sV7CLEpUfzXSnXBZPen9w7+Boff9ftyBs8D2tH6D27L5c2YeihkZJE/GuMi2YKfGFmSLwANVVPt3XBM="
    ]
+  },
+  {
+   "c": "SF2",
+   "i": "shadowfight2",
+   "nm": "Shadow Fight 2",
+   "col": "#E53935",
+   "pk": "com.nekki.shadowfight",
+   "p": "1",
+   "gv": "2.46.0",
+   "tr": "~N/4A0HIqaX4inLDOTsosNMunPk5hLOn00H+HvPZK/y7YMMEkkvE3lLMxppGE6XOg1fiDZqH557SWR79mVTte5CHroXiYAoj0zv16ytER69XbiyUjH5KDZTfC5FVM44cqt+gQ281/juPAUHD5D98xDg==",
+   "en": "~dCS10XMkhRP9B4wpjKVy/0Sjs6gkeTU8ePnqMqmTMIW0rNvoq0uWIsv87AZzmyPioWVt5p9DysImvK82mJ8B9+Ynlf1C7Qv3yFd81k7A9SCyaczgooxz9zSYTfquTRqU",
+   "ru": "~5O1knOxzcbbfiM6GsSif/5HwNFMokw8H3WU40n9pxL/42755y7Y4vaRHpHqEsrh0w+fVWXco1xBJzvpyyLW5NM7RPkn2/F1dDrfEvek7yjmDN5Gh6zaU12qS2hvt5OMPHZ41NKaNsld374ObsoENuIqQ5JQTD0v257b+l/b8WRBwG6kvw+ehhiHACgjlL6Z5y4snJZeTdcOG45aiZJfDMg==",
+   "f": [
+    "~iZqbhg3JSPu3ayNhUQRjPUx152PmLIp2alG4CpBa01YOFgixG+jVbIl+vxZlzRNaZy50zTirPZ8lpgIgak6AdYLPRufcBFHm0EJh45JqsrQ=",
+    "~OvHmHmzHnlDW8OygR6sNjNWgcIAqBTPXfe+TXSlxyu0j/A2XAtbCS6XlseLm/0MzMNgq0mkap4DU9+JBSqcsl3N7FpcEjCnkM9VxY9uiJ4Q=",
+    "~lyCB47VcK+kLUUN27yrG/5lI6uJLa4+snvxp2nKWxtr0796MczdwM9dAcYHdGvvq",
+    "~lRSUmiiZAfOg28VDJzTWSx80+SG61Oyv3aaTSSewD4hKrH5fo1iIWyI0f3DrYxtMW6hFTtrKvHT3aKJTbqraakNPXk35eT/Dj8Tl43z9z1Q="
+   ],
+   "img": "Image 28.png"
+  },
+  {
+   "c": "AOW2",
+   "i": "ageofwar2",
+   "nm": "Age of War 2",
+   "col": "#FB8C00",
+   "pk": "com.maxgames.aow2",
+   "p": "1",
+   "gv": "2026.1.1",
+   "tr": "~O7k7AABeyIY+J2GSf0TCpoiuguaIWykIg4HsTZqqpLvdftD4VV3kg20la+1AxipzAwXE21S6BHolD9CIjtGhb2XlPeEInKOxazGj8zaKetSHdI40gLkBj0ZQAxiIe+sihQEuWJKhjsscZLynbM4PZw==",
+   "en": "~PWz3jlJBE24hVXSyBLMnYw9Hhh6J9Z7BmuUqzbyV7/e7VWNkDgmZrhSAPMgztKWzdNUW4fP1+fEhCnmbFnhzsamqz7WAOL3tJppzfVfU72xDuQu71XLx9kiAVBbJcc2M",
+   "ru": "~3o1X5ulg7UrKTIjGIZUVXV3fuTiWJBSOs21ETH6sjhk5KVQuFg/BiaiMp2eQSo/yizhkCkN40SOQHZ0Rk17pKl2LHIbg6gn4B/0qDoAR+ujuhu+snhxseoWLRZXjHOKqkx5tUuIskkeW13i/0HtXSe2xoKPvhoxpky7tm02EHqyP8e54zdSaaCV0xxxUlm8j",
+   "f": [
+    "~T8Z23RnsIqb+R0K8DfHDeg3v80nItGGddjugovlvCUN0UgoahL7tK8qK7ZH38b07ww+L+WDm3b3IvHH0ZWu0QdvKM0FPZSQEveSUFqAW7Z4=",
+    "~10DPivVdCRyQi2bYXWRKuBEJ6kwdkynx9APk+9yaTeEuQOHAm9PXPizf9KmcxOxSkTgdRGDBzM51CNauGFdUJ9Ti6DQDPylDxnSnevM7/E6KbJUVYGUbqTaPwW7pCtW/jMCLM3IQoY41mJQ22wt9ZA==",
+    "~CVOp1AZ2wcmwJfjQxV7L3Fe1AAFt3gS5gcy5Cf4jPtZOOWCJrITsd9QIebI0iuJL4T8yNTHi6eeXLZybYikajPtS7jkpjASYktkiHU73HFg=",
+    "~SE41KhAq197hqJO9bXiAxMi5qVGIz1cjqWVfTs1TuNWJSj79r6dmHpq11DMI3nrRK6ilgbM3pZtBG86QHtm5Sw==",
+    "~23Czwm/jKJFa49V+98/o0zy/3X1TvlKazSip1ZszKscOgS+BQHtFO4GHKi1Mqj/Us/zCacApO833nchKYoiQGg==",
+    "~3on/Jl/C51rcrOD5dDeaLog7rmt+RYth4SUjKgF/hND5Ga00JVNt4RFTIoWiD2VuTKid/e5KR2r5fW2bKgGuZA==",
+    "~/zQ3Dg9DY0kCJjL6+xdYlKOCYwPRweOJfg4oDMYxs9G7udN584PcpSXUbkGHAO8r+pR7PD31OjtNMogS6UksRsEhK6P4SrGFP+GBftQMsE4="
+   ],
+   "img": "Image 29.png"
   }
  ]
 }
