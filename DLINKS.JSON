@@ -550,7 +550,7 @@
     "Bullet Tracer, Impact Flash, Custom Crosshair"
    ],
    "img": "Image 24.png",
-   "l": "VhtVw3j4ENtdeerrkny2E7akWTadRNRBkhT8Pp1m96oyNDtjBDDuCZiiLX2kc9B+fR+kHvkx4kqhkXREQFf/rpHhHzhjbmZzrWoVACkn/nSzwtZUCaDKwkvH5Wu8F12T",
+   "l": "~h1iDRJDxSXNvHR6mDVLKd63OLp5Owun+4Xssvwf9jHLLi3yhLvTKICKAeIeLSAW6ziAU/A9uNBMo0Bh/AAeFTR1sGajb+R3CzD9+02p21SnzeR8WRqi3lojtbrSmutA7",
    "v": "v9",
    "b": 9,
    "n": 82,
@@ -558,7 +558,7 @@
     "v9: Visuals tab added (Bullet Tracer, Impact Flash, Custom Crosshair), Silent Aim, Spin Bot, Remove Speed Limit, Infinite Range, NPC spawner",
     "v9: Updated for game version 1.0.9.5 (all addresses checked, Spin Bot and facing fixed)"
    ],
-   "d": "2026-12-21"
+   "d": "2026-12-29"
   },
   {
    "c": "PVZ",
