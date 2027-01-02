@@ -566,7 +566,7 @@
    "nm": "Plants vs Zombies",
    "col": "#43A047",
    "pk": "com.ea.game.pvzfree_row",
-   "p": 1,
+   "p": 0,
    "gv": "3.19.0",
    "tr": "~grVJUMc8pzW4PPLs/lRLUfdnOrfdmyPVC21/YSs/Pa+JuSxEuqRmacVEYZ/FNVrrEcRjBRzMXkXvRIn0e+gWVvlcrxDVXgp+Q0l4/yjBJd5YaQyVM9cH7+eulvkJDjEEakelLSynCxSlKo9z0oo04w==",
    "en": "~BsZ/kPw5yBOfC3Lfyinxyv9V055XNo0J+KICUyzwZU5PwRA+F87JZuq6ksKJRWnxAQcyWrnfZvf2iboTXUdomsPbWcNBjXsfwi+wOKZq2dtEldlRXCbF4ocKhkDNVS6g",
@@ -581,7 +581,15 @@
     "~ArMSOE7YvQ96VZtaIwCnRm2RGowT1ChuhKyC8et9bzR3sP8ROMQqf+EDpNIXwoZ9StsAtcSD4Q7H63dmJLyLn/wXYcDekCpyHOUNU1wU1bfmQ8kImnlGw7+qvLztI6O2",
     "~yM64Ju+DNcPiLZ+drDaIAIRHkkPUlLFo3BhWrJjf6TPjtPvMYXhpZAcMvKJDJbralIIhC2+4irjiJYQnFFz7IA=="
    ],
-   "img": "Image 25.png"
+   "img": "Image 25.png",
+   "l": "~aR1JxCRJgkQFUEqnygbuGV1x+YZ8r7r/QM1hIOXcIjFIdu2TeQiqrWRlhrNdOIBrx2a86XkVQJ6F34oYI1GYHDoPmdmvHMg5SqvB+ZnhM5QEfZghQOV2Na7S+jFkawXD",
+   "v": "v1",
+   "b": 1,
+   "n": 53,
+   "d": "2027-01-02",
+   "log": [
+    "~VhcZgvggol6mtqbHrEVIuLU/qdH/F9oSUYvhBCUPAGlj/9962s2NgnO0JXxal3ZZEbylbaNqpMaOV1dEhDB2X0sgqy6J1yM04qq7W1A9Hj80DIEu19R/FmaHr/Pe29o7JJ9ECNWVNrFqmfAA97AWURbRxlV7chFCsXVbmS0MS6s="
+   ]
   },
   {
    "c": "BTR3D",
@@ -649,7 +657,7 @@
    "nm": "Shadow Fight 2",
    "col": "#E53935",
    "pk": "com.nekki.shadowfight",
-   "p": "1",
+   "p": 0,
    "gv": "2.46.0",
    "tr": "~N/4A0HIqaX4inLDOTsosNMunPk5hLOn00H+HvPZK/y7YMMEkkvE3lLMxppGE6XOg1fiDZqH557SWR79mVTte5CHroXiYAoj0zv16ytER69XbiyUjH5KDZTfC5FVM44cqt+gQ281/juPAUHD5D98xDg==",
    "en": "~dCS10XMkhRP9B4wpjKVy/0Sjs6gkeTU8ePnqMqmTMIW0rNvoq0uWIsv87AZzmyPioWVt5p9DysImvK82mJ8B9+Ynlf1C7Qv3yFd81k7A9SCyaczgooxz9zSYTfquTRqU",
@@ -660,7 +668,15 @@
     "~lyCB47VcK+kLUUN27yrG/5lI6uJLa4+snvxp2nKWxtr0796MczdwM9dAcYHdGvvq",
     "~lRSUmiiZAfOg28VDJzTWSx80+SG61Oyv3aaTSSewD4hKrH5fo1iIWyI0f3DrYxtMW6hFTtrKvHT3aKJTbqraakNPXk35eT/Dj8Tl43z9z1Q="
    ],
-   "img": "Image 28.png"
+   "img": "Image 28.png",
+   "l": "~lqk/uoN40rriilECVIS9JUWozyQepTKPJ2WZpQj89V9TqvmM2VF1Y0uohMG/dySALzeetvuneCZbxfhk6lz2ZIA1B05DZeCinq+p5+Z27kYcTW8QQh8Lns9TyQ9VZpeZ",
+   "v": "v1",
+   "b": 1,
+   "n": 24,
+   "d": "2027-01-02",
+   "log": [
+    "~gOZivEoEY63feAg5Ahq+IuhwdgMgsbXP+Jls9CkilBTjAke3w9RO/GVXN/6Dcl7KFawCS9NfgIPTn/VYEDha/4ZzJJ70kirGkaY/XslR9HlfgR/g7rhrd2m6tfob93G6WAwQ27oqruEVqUmZNWUodoJR2tM7kfXapciOCoVI7lU="
+   ]
   },
   {
    "c": "AOW2",
@@ -668,7 +684,7 @@
    "nm": "Age of War 2",
    "col": "#FB8C00",
    "pk": "com.maxgames.aow2",
-   "p": "1",
+   "p": 0,
    "gv": "2026.1.1",
    "tr": "~O7k7AABeyIY+J2GSf0TCpoiuguaIWykIg4HsTZqqpLvdftD4VV3kg20la+1AxipzAwXE21S6BHolD9CIjtGhb2XlPeEInKOxazGj8zaKetSHdI40gLkBj0ZQAxiIe+sihQEuWJKhjsscZLynbM4PZw==",
    "en": "~PWz3jlJBE24hVXSyBLMnYw9Hhh6J9Z7BmuUqzbyV7/e7VWNkDgmZrhSAPMgztKWzdNUW4fP1+fEhCnmbFnhzsamqz7WAOL3tJppzfVfU72xDuQu71XLx9kiAVBbJcc2M",
@@ -682,7 +698,15 @@
     "~3on/Jl/C51rcrOD5dDeaLog7rmt+RYth4SUjKgF/hND5Ga00JVNt4RFTIoWiD2VuTKid/e5KR2r5fW2bKgGuZA==",
     "~/zQ3Dg9DY0kCJjL6+xdYlKOCYwPRweOJfg4oDMYxs9G7udN584PcpSXUbkGHAO8r+pR7PD31OjtNMogS6UksRsEhK6P4SrGFP+GBftQMsE4="
    ],
-   "img": "Image 29.png"
+   "img": "Image 29.png",
+   "l": "~hcgri5fXBpZhl2o7eKAkAay2JM8jTiEJEW3oVn9t2ct+iDOVEKV6AaX29Ab6HqyXvNwZKj+r/lTcsqm8Cs5qXPrBXN5YtksNiTmfdjfE9a7pRAPzQCBQaruI3n3gdafE",
+   "v": "v1",
+   "b": 1,
+   "n": 27,
+   "d": "2027-01-02",
+   "log": [
+    "~imZG6fZHUcQBxRamly1krHE7ljqt8XBEq5KImo90dHnGy9aG5P6CDdoq5n33UsVt8MekPaQs/ZWj3+up8SDy6Fuywt1R33yyt7A5p/TpGsQMgVjjgY7v8vJdv2Wnmn2YOUH0DyvMomL8LKzkv26XTnIGY+7VlGK3jdrzFr6dB44="
+   ]
   },
   {
    "c": "DNPCM",
@@ -690,7 +714,7 @@
    "nm": "Dictators: No Peace",
    "col": "#C62828",
    "pk": "com.AarJeeBee.Dictators",
-   "p": "1",
+   "p": 0,
    "gv": "62",
    "tr": "~LsWsnDUsHQRCG8MxntoneIvTe0YhIpRTAEjfa+Z99GdFJkEnFWXAXTHdJAxwkaDflU/ELmlAsK+AY8J5/krFDr9a5mao0fLSJKvjY7PF1qLLZ3e3K3HdZ7a/R1Xn5PLw",
    "en": "~aeFBnOUN89S++COXJ7r0afIXF+suOM0eIqcSHTRMCjUGT9+Kdef/Q3x8GLCj2x+MpdEG17kH9A/OD7qje67uCUlYoOijQc3AL629HAOzklxFK6KneyIJuKt5O5f7JfUx",
@@ -698,7 +722,15 @@
    "f": [
     "~tq0sPRfMTJDpREciQqQUjVC41MaZg80QAGU9IM/3CAYks8BHIJAc5+0UnOiJGzuQ"
    ],
-   "img": "Image 30.png"
+   "img": "Image 30.png",
+   "l": "~w8xnqvtyoD7n5v3nyqnAb7J9tm6FLF0Jk5pNIGjjzYczO1pLByZxPSTFMU4f8g2bjfSI6IX+JyvjytpkaLHbUf0yR+i09JxjMgq9TrtpI1GofvW+u10NVsaYfMytZuRk",
+   "v": "v1",
+   "b": 1,
+   "n": 57,
+   "d": "2027-01-02",
+   "log": [
+    "~qfC8+F/oCOThIDuXe3d3PA975uU4OsTIyhpcST0pCxqVv2jpBjs1Ry6gtQGZBzLwynp3tIqLx2atpGP7zZo8YLpG+kkq8Toq8XoIRCGvcPj7riwnA6oVsHYD3yxXP6KFhpkT6m6GOpF4pp5uISZ0k8F7kyJI4zeLx8fEeTg4GqCcgOLi0Q/a6fNWlvD67EwI"
+   ]
   }
  ]
 }
